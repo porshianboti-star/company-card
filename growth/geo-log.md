@@ -2,6 +2,54 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-11-29 — chiropractic business cards + referral cards on the chiropractors page (batch 47)
+
+- SHIPPED (06e00b7, live 200 on poll 2, ~20 s after push): NOT a new page.
+  digital-business-card-for-chiropractors.html via
+  seo/improve_chiropractic_business_cards_2026_11_29.py (idempotent; second run changes
+  nothing): title / og / twitter / WebPage name -> "Chiropractic Business Cards &
+  Referral Cards: Digital Business Card for Chiropractors" (H1 unchanged); description
+  leads with chiropractic business cards and referral cards; new section "Chiropractic
+  business cards and referral cards, printed and digital" with a by-format table
+  (printed business card, referral card handed to a patient, referral card for a
+  trainer / massage therapist / physio, reception sign + appointment card + email
+  signature); 2 FAQs visible + FAQPage JSON-LD (now 7); dateModified + sitemap lastmod
+  2026-11-29 on this URL only; llms.txt line; llms-full rebuilt (74 pages, 415 Q&A).
+  IndexNow 200.
+- Why this page: GSC 28d to 11-27 (baseline for the next read): "chiropractic referral
+  cards" 15 @ 41.2, "chiropractic business card" 5 @ 37.8, "chiropractic business
+  cards" 4 @ 39.8, "chiropractor business card" 1 @ 30.0 = 25 impressions, 0 clicks.
+  The page never said "chiropractic business cards" or "referral card" as a format and
+  was untouched since 08-02.
+- Content rules held: plan facts from seo/facts.py only; states that CompanyCard does
+  not print cards; no wallet text added (the old description's "wallet pass" phrase is
+  unchanged, owner decision still pending); no statistic, outcome claim or competitor.
+  NO regulatory rule asserted: whether a referral card may carry an offer or a reward
+  for the referrer is written as "check your board and your insurers". Frozen pages
+  (owners, vcard-qr-code) untouched.
+- Checks: sync_faq_schema 0 mismatches; check_vendor_claims 0 stale hits (self-test
+  ok); xmllint OK; page = 1 h1 / title / description / canonical, JSON-LD blocks parse.
+- MEASURED 11-29: sitemap 74 (flat). GSC Page indexing: indexed 68 (flat), not indexed
+  38 (flat): redirect 26, 404 2, noindex 1, robots.txt 1, discovered-not-indexed 6,
+  crawled-not-indexed 2. GSC Performance 28d (10-31..11-27): impressions 11.1K (11K on
+  11-27), avg position 30.4 (30.9), clicks 38 (37), 604 queries (587). Clicks: "e name
+  card" 2 (50 @ 20.5), "companycard" 1 (39 @ 2.2), "virtual business card free" 1,
+  "e namecard" 1, "e name card free" 1. Top impressions: "wave connect alternatives"
+  625 @ 6.8, "company card" 343 @ 20.6, "online business card" 223 @ 69.3. Earlier
+  retitles: "notary business card" 68 @ 31.1, "notary business cards" 54 @ 29.8,
+  "personal trainer business cards" 60 @ 46.5, "mortgage broker business cards" 11 @
+  28.7 (was 9 @ 31.2), "mortgage broker business card" 8 @ 21.9, "team business cards"
+  11 @ 27.5, "business cards for large teams" 8 @ 25.2, "accountant business cards"
+  9 @ 21.7. CC-3 watch: "popl vs beaconstac" 84 @ 10.0, "beaconstac vs popl" 61 @ 10.5
+  (read is 12-03; both still >= 9, so the retitle proposal to the owner is likely).
+- Next: vendor re-verify (monthly, due 12-01) is the next run's item, with the CC-3
+  read on 12-03. After that: freelancer cluster ("freelancer business card" 15 @ 49.9,
+  "digital business card for freelancer" 5 @ 24.8, ~26 in all), "tutoring business
+  cards" 6 @ 27.2, consultant business card(s) cluster ~13 @ 31-85.
+- OFF-SITE: G2 product page still carries the "Claim" prompt (unclaimed). Capterra /
+  Product Hunt / AlternativeTo / Trustpilot not re-opened this run (none on 11-25).
+  sameAs unchanged (G2 seller + product, Chrome Web Store).
+
 ## 2026-11-27 — team business cards by team size on the teams page (batch 46)
 
 - SHIPPED (758cd0a, live 200 on poll 2, ~25 s after push): NOT a new page.
