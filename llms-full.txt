@@ -70,7 +70,7 @@
 - Digital business card for cleaners & cleaning businesses: https://company-card.com/digital-business-card-for-cleaners.html
 - Digital business card for landscapers & gardeners: https://company-card.com/digital-business-card-for-landscapers.html
 - Digital business card for dentists & dental practices: https://company-card.com/digital-business-card-for-dentists.html
-- Digital business card for chiropractors: https://company-card.com/digital-business-card-for-chiropractors.html
+- Chiropractic business cards and referral cards: digital business card for chiropractors (conditions treated, first-visit booking link, fees, referrers' line, QR code for printed chiropractic business cards and refer-a-friend cards): https://company-card.com/digital-business-card-for-chiropractors.html
 - Digital business card for event & wedding planners: https://company-card.com/digital-business-card-for-event-planners.html
 
 ## Guides
@@ -1159,9 +1159,9 @@ A: Yes. The QR code and link point to the card, not to a snapshot of it. Close t
 Q: Can a dentist put specialist titles and qualifications on the card?
 A: Only what your dental board or council allows. Many boards reserve titles such as orthodontist for dentists registered in that specialty, and some restrict degree letters or require a registration number on marketing. Check your board's guidance before you publish; if it changes, edit the card once and every printed QR code follows.
 
-### Digital Business Card for Chiropractors | CompanyCard
+### Chiropractic Business Cards & Referral Cards: Digital Business Card for Chiropractors | CompanyCard
 URL: https://company-card.com/digital-business-card-for-chiropractors.html
-Description: A digital business card for chiropractors: QR code, link and wallet pass carrying your booking link, what you treat and fees — editable forever, no app needed.
+Description: Chiropractic business cards and referral cards that stay current: a digital business card for chiropractors: QR code, link and wallet pass carrying your booking link, what you treat and fees — editable forever, no app needed.
 Q: What should a chiropractor put on a digital business card?
 A: Your name with the title your board permits, clinic name and address, licence or registration number, the conditions you treat, your techniques, how you charge, what a first visit involves, hours, whether you are taking new patients, and a first-visit booking link. Check your state or national chiropractic board's advertising rule before adding specialist titles or outcome claims.
 Q: How do chiropractors get more referrals from gyms, trainers and massage therapists?
@@ -1172,6 +1172,10 @@ Q: Can a patient book a first chiropractic visit from the card?
 A: Yes, if you add your booking link. The card is not a scheduler; it links to the online booking your clinic already uses, so tapping the button opens your live diary.
 Q: Can I change fees, insurance panels or hours after the QR code is printed on my reception sign?
 A: Yes. The QR code and link open the card, not a snapshot of it, so edits appear on the reception sign, the gym noticeboard and the message a patient forwarded last year. Raise a fee, add Saturday hours, bring in an associate or switch booking systems, and every copy shows the current version.
+Q: What should a chiropractic business card say?
+A: Your name with the title your board permits, the word chiropractor, your clinic, your licence or registration number, the front-desk phone and a QR code. Details that change, such as fees, hours, the insurers you work with and your booking link, are better kept on the digital card the QR code opens, so a card printed today is still right after you raise a fee or move clinic. Leave outcome claims off, and check your board's advertising rule before printing.
+Q: What is a chiropractic referral card, and can it be digital?
+A: It is a card a clinic gives to patients, or to trainers and massage therapists, to pass on to someone who needs a chiropractor. It can be printed, digital or both: have a short referral card printed with the QR code from your CompanyCard on it, or let the patient forward the card link by text. Either way the friend opens your current details and first-visit booking link. Whether the card may carry an offer or a reward for the referrer depends on your board and insurers, so check before printing one. CompanyCard does not print cards.
 
 ### Digital Business Card for Event & Wedding Planners | CompanyCard
 URL: https://company-card.com/digital-business-card-for-event-planners.html
