@@ -1,3 +1,7 @@
+# SUPERSEDED IN PART, 2026-12-01: the Uniqode figures in this generator (Team $6 on the pricing page,
+# "we do not offer monthly plans", "remain free forever") are no longer on uniqode.com/pricing. The live
+# pages were corrected by seo/refresh_verified_dec2026.py - do not rebuild from this file without
+# applying the same corrections.
 # -*- coding: utf-8 -*-
 """Batch 18: popl-vs-uniqode.html — the second vendor-vs-vendor page.
 
@@ -154,9 +158,7 @@ PAGE = {
     "2026) — so there is no free plan to compare against. You will find out the number on a call."),
    ("How much does Uniqode cost, and does it bill monthly?",
     "As of " + VERIFIED + " Uniqode's first digital business card is free, additional seats are "
-    "on the Team plan at $6 per user per month, and Business+ is custom-priced. Billing is annual "
-    "only: Uniqode states \"No, we do not offer monthly plans, and it is not possible to change "
-    "your subscription from an annual to a monthly plan.\" It offers a 30-day money-back "
+    "on the Team plan at $6 per user per month, and Business+ is custom-priced. Its pricing page quotes its plans billed yearly, with no monthly price shown (1 December 2026). It offers a 30-day money-back "
     "guarantee. Check uniqode.com/pricing before deciding — terms change."),
    ("What happens to a Uniqode card if I stop paying?",
     "Uniqode draws the line at the free plan. Its pricing page states that \"Digital business "
@@ -168,7 +170,7 @@ PAGE = {
     "It loses on the headline team price: Uniqode's Team plan is $6 per user per month against "
     "our $12 Business, so for a team that is happy to pay annually Uniqode is cheaper and we will "
     "not pretend otherwise. What we have against this pair is narrow and checkable — we "
-    "bill monthly where Uniqode states it does not offer monthly plans, we publish our rates "
+    "bill monthly where Uniqode's pricing page quotes every plan billed yearly, with no monthly price shown, we publish our rates "
     "where Popl publishes none, and our free plan is one working card rather than a trial. Note "
     "our free card carries a small CompanyCard credit."),
  ],
@@ -200,7 +202,7 @@ PAGE["sections"] = [
     "first card is free, and additional seats are $6 per user per month. The catch is commercial "
     "rather than functional: paid subscriptions are annual only.",
     "<b>If you are one person or a business of three, look again at both.</b> Popl will not quote "
-    "you without a meeting, and Uniqode will not bill you monthly. Those are the two friction "
+    "you without a meeting, and Uniqode's pricing page shows no monthly price. Those are the two friction "
     "points that send people to a third option.",
   ]),
   block("Side by side", table(
@@ -216,7 +218,7 @@ PAGE["sections"] = [
        "1 card, QR &amp; link sharing, Apple and Google Wallet — carries a small CompanyCard credit"],
       ["<b>Monthly billing</b>",
        "Not published",
-       "<b>No</b> — “we do not offer monthly plans”; annual only",
+       "None shown — every plan priced on its pricing page is “billed yearly”",
        "Monthly or annual"],
       ["<b>How you start</b>",
        "Request pricing, then a call",
@@ -251,7 +253,7 @@ PAGE["sections"] = [
     "the same account is a real operational advantage rather than a feature-list one. The 30-day "
     "money-back guarantee takes some of the sting out of the annual commitment.",
     "<b>The thing neither publishes is a monthly, single-seat price.</b> Popl publishes no price at "
-    "all; Uniqode publishes one but will not bill it monthly. If you want to spend $8 this month "
+    "all; Uniqode's pricing page prices its plans by the year. If you want to spend $8 this month "
     "and decide again next month, that is the shape neither of them sells.",
   ]),
   prose("Where CompanyCard fits — and where it does not", [
@@ -264,7 +266,7 @@ PAGE["sections"] = [
     "removing that is part of Pro. Our Business plan is not self-serve either; the pricing page "
     "says “Talk to us about teams”.",
     "<b>Where we hold up.</b> Three things, all checkable on the three pricing pages linked above. "
-    "We bill monthly, where Uniqode states it does not offer monthly plans. We publish our rates, "
+    "We bill monthly, where Uniqode's pricing page quotes every plan billed yearly, with no monthly price shown. We publish our rates, "
     "where Popl publishes none and quotes over a meeting. And our free tier is a complete working "
     "card — QR code, sharing link, profile and socials, Apple and Google Wallet pass — "
     "rather than a trial that expires.",

@@ -1,3 +1,7 @@
+# SUPERSEDED IN PART, 2026-12-01: the Uniqode figures in this generator (Team $6 on the pricing page,
+# "we do not offer monthly plans", "remain free forever") are no longer on uniqode.com/pricing. The live
+# pages were corrected by seo/refresh_verified_dec2026.py - do not rebuild from this file without
+# applying the same corrections.
 # -*- coding: utf-8 -*-
 """SUPERSEDED IN PART, 2026-11-14. No script renders this file any more and the live HTML is the source of truth: do not render it with build_pages.write_pages or re-run it. seo/fix_vendor_claims_2026_11_14.py re-read hihello.com/pricing and blinq.me/pricing on 2026-11-14 and copied the corrected competitor lines from the live page (HiHello: 2 free cards, 8 on Professional, Business 4 cards and 50 scans per user a month pooled, unlimited only on Enterprise; Blinq: scanner on Free, 'Remove Blinq branding' on Premium, a separate Pro tier, Business per card from 5 cards). Stamps, CompanyCard's own prices and other text in this file are NOT guaranteed to match the live page.
 
@@ -98,7 +102,7 @@ FREEPLANS["sections"] = [
     [["<b>CompanyCard</b>", "1", "Apple &amp; Google", "None", "Small CompanyCard credit", "None", "$8/mo Pro"],
      ["<b>Blinq</b>", "2", "Apple &amp; Google", "None listed", "Yes — Premium lists “Remove Blinq branding”", "5 team cards", "$7.33/mo Premium billed yearly ($9.99/mo billed monthly)"],
      ["<b>HiHello</b>", "2", "Apple &amp; Google", "5 paper-card &amp; badge scans / month (its scanner; your own card is not capped)", "None listed", "5 users (Business)", "$6/mo Professional billed yearly ($8/mo billed monthly)"],
-     ["<b>Uniqode</b>", "1 (single user)", NS, NS, NS, "2 seats, annual only", "$6/user/mo (annual)"],
+     ["<b>Uniqode</b>", "1 (single user)", NS, NS, NS, "2 seats, annual only", "Team “starting at $6 per user per month” (card page only)"],
      ["<b>Mobilo</b>", "Free card offered; count " + NS, NS, NS, NS, "None stated", "$3/mo Pro"],
      ["<b>Popl</b>", "No free plan", "—", "—", "—", NS, "Not published"]],
     note='Verified ' + VERIFIED + ' from: <a href="https://blinq.me/pricing" target="_blank" rel="noopener nofollow">blinq.me</a> · '

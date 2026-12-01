@@ -1,3 +1,7 @@
+# SUPERSEDED IN PART, 2026-12-01: the Uniqode figures in this generator (Team $6 on the pricing page,
+# "we do not offer monthly plans", "remain free forever") are no longer on uniqode.com/pricing. The live
+# pages were corrected by seo/refresh_verified_dec2026.py - do not rebuild from this file without
+# applying the same corrections.
 # -*- coding: utf-8 -*-
 """SUPERSEDED IN PART, 2026-11-14. No script renders this file any more and the live HTML is the source of truth: do not render it with build_pages.write_pages or re-run it. seo/fix_vendor_claims_2026_11_14.py re-read hihello.com/pricing and blinq.me/pricing on 2026-11-14 and copied the corrected competitor lines from the live page (HiHello: 2 free cards, 8 on Professional, Business 4 cards and 50 scans per user a month pooled, unlimited only on Enterprise; Blinq: scanner on Free, 'Remove Blinq branding' on Premium, a separate Pro tier, Business per card from 5 cards). Stamps, CompanyCard's own prices and other text in this file are NOT guaranteed to match the live page.
 
@@ -156,7 +160,7 @@ COST = {
        "Yes — your first digital business card",
        "None — the first paid tier is the team plan",
        "Team $6 per user/mo",
-       "“We do not offer monthly plans” — billing is annual only, and you cannot switch to monthly later"],
+       "Its pricing page no longer shows a Team price: digital business cards are “Available only on Business+”, which is custom-priced, and every plan it does price is “billed yearly”"],
       ["<b>Wave Connect</b>",
        "Yes",
        "Pro $7/mo",
@@ -181,7 +185,7 @@ COST = {
 
   block("Four things that make the real price differ from the headline price", checklist([
     ("Annual-only billing",
-     "Uniqode states plainly that it does not offer monthly plans and that you cannot move an "
+     "Uniqode's pricing page quotes every plan billed yearly, with no monthly price shown and that you cannot move an "
      "annual subscription to monthly. Mobilo prints its Teams and Business prices as “billed "
      "annually”. A $6 monthly-looking number that can only be bought a year at a time is a "
      "commitment, not a subscription — and it is the single most common thing people miss when "
@@ -237,9 +241,7 @@ COST = {
    "The cheapest option overall is a free plan, which is enough for most self-employed people."),
 
   ("Why are some digital business cards annual-only?",
-   "Annual billing locks in revenue for the vendor and is usually presented as a discount. Uniqode "
-   "states that it does not offer monthly plans and that an annual subscription cannot be switched "
-   "to monthly. Mobilo prices its Teams and Business plans as billed annually. It matters when you "
+   "Annual billing locks in revenue for the vendor and is usually presented as a discount. Uniqode quotes every plan on its pricing page as billed yearly and shows no monthly price. Mobilo prices its Teams and Business plans as billed annually. It matters when you "
    "compare: a plan advertised at $6 a month that can only be bought for a year costs $72 up "
    "front, not $6."),
 

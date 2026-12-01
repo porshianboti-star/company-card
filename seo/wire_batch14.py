@@ -77,7 +77,7 @@ ll = open("llms.txt", encoding="utf-8").read()
 
 STALE = ("- Uniqode alternative (Uniqode is annual-only with a 2-seat minimum): "
          + BASE + "uniqode-alternative.html")
-FIXED = ("- Uniqode alternative (Uniqode does not offer monthly plans — billing is annual only; "
+FIXED = ("- Uniqode alternative (Uniqode's pricing page quotes its plans billed yearly; "
          "Team is $6 per user per month, verified 22 August 2026): "
          + BASE + "uniqode-alternative.html")
 if STALE in ll:

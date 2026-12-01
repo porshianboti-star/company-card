@@ -1,3 +1,7 @@
+# SUPERSEDED IN PART, 2026-12-01: the Uniqode figures in this generator (Team $6 on the pricing page,
+# "we do not offer monthly plans", "remain free forever") are no longer on uniqode.com/pricing. The live
+# pages were corrected by seo/refresh_verified_dec2026.py - do not rebuild from this file without
+# applying the same corrections.
 # -*- coding: utf-8 -*-
 """Batch 5: Uniqode + Mobilo alternatives, and digital vs NFC cards.
 
@@ -48,8 +52,7 @@ UNIQODE = {
  "sections": [],
  "faqs": [
    ("Why look for a Uniqode alternative?",
-    "The two structural reasons are billing and seats. As of " + VERIFIED + " Uniqode states it does "
-    "not offer monthly plans — paid subscriptions are annual only — and its Team plan requires at "
+    "The two structural reasons are billing and seats. As of " + VERIFIED + " Uniqode quotes every plan on its pricing page billed yearly — paid subscriptions are annual only — and its Team plan requires at "
     "least two seats. For a solo professional or a business that wants to pay month to month, that "
     "is a commitment decision before it is a product decision."),
    ("Does Uniqode have a free plan?",
@@ -76,8 +79,7 @@ UNIQODE["sections"] = [
   prose("Where Uniqode and CompanyCard actually differ", [
     "Uniqode is a capable platform with a broader QR-code product line, and its free tier — one card "
     "for a single user, free forever as of " + VERIFIED + " — is a reasonable starting point.",
-    "The friction people run into is commercial rather than functional. Uniqode states plainly that "
-    "it does not offer monthly plans: paid subscriptions are annual, and its Team plan starts at two "
+    "The friction people run into is commercial rather than functional. Uniqode quotes every plan on its pricing page billed yearly: paid subscriptions are annual, and its Team plan starts at two "
     "seats. If you are a sole trader, or a business that would rather test something for a month "
     "before committing a year of budget, that is the decision point.",
     "CompanyCard bills monthly, has no seat minimum, and publishes its rates. That is the whole of "
@@ -85,10 +87,10 @@ UNIQODE["sections"] = [
   ]),
   block("Side by side", table(
     ["What to check", "Uniqode (verified " + VERIFIED + ")", "CompanyCard"],
-    [["<b>Billing terms</b>", "Annual subscriptions only", "Monthly or annual"],
+    [["<b>Billing terms</b>", "Published plans are quoted “billed yearly”", "Monthly or annual"],
      ["<b>Team seat minimum</b>", "2 seats on Team", "None"],
      ["<b>Free plan</b>", "1 card, single user, free forever", "1 card, wallet pass, unlimited edits"],
-     ["<b>Published paid rate</b>", "$6/user/mo (annual) Team", "$7.99/mo Pro · $12/user/mo Business"],
+     ["<b>Published paid rate</b>", "Team “starting at $6 per user per month” (card page only) Team", "$7.99/mo Pro · $12/user/mo Business"],
      ["<b>Money-back</b>", "30-day guarantee on paid plans", "Free plan — try before paying at all"]],
     note='Read from <a href="https://www.uniqode.com/pricing" target="_blank" rel="noopener nofollow">uniqode.com/pricing</a> in '
          + VERIFIED + '. Terms change — check before deciding.')),

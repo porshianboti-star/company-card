@@ -16,6 +16,9 @@ Facts it encodes (re-read 2026-11-14, evidence in the run's card-evidence/1114/)
     branding"; enrichment and CSV export moved to a separate Pro tier; Business is
     "per card, from 5 cards"; no "20+" CRM count on the page.
   * Our own retracted framing: "no monthly cap on scans" as an edge over HiHello.
+  * Uniqode (re-read 2026-12-01): uniqode.com/pricing no longer carries a Team plan, a $6 figure,
+    "we do not offer monthly plans" or "remain free forever"; digital business cards are "Available
+    only on Business+" (custom). The $6 Team figure survives only on uniqode.com/digital-business-card.
 Monthly re-verifies should run this after their own edits and READ every hit; a
 pass means none of these retired strings is present, not that the pages are right.
 
@@ -83,6 +86,11 @@ PATTERNS = [
     ("HiHello 101+ / verified badges", re.compile(r"101\+ users|verified badges", re.I)),
     ("Blinq does not meter", re.compile(r"does not meter", re.I)),
     ("several free cards", re.compile(r"several free cards", re.I)),
+    ("Uniqode retired pricing-page wording (2026-12-01)", re.compile(
+        r"does not offer monthly plans|do not offer monthly plans(?!\S*,? and it is not possible[^.\n]*\. That sentence)|"
+        r"sells annual subscriptions only|annual[- ]only subscriptions|Annual subscriptions only|Annual billing only|"
+        r"bills annually only|will not bill (?:you|it) monthly|\$6/user/mo \(annual\)|"
+        r"first card,? free(?:,| and) free forever|\$6 per user Team plan is bought online", re.I)),
     ("Blinq Premium as the personal ceiling", re.compile(r"top out" + W + r"{0,60}?\$9\.99|"
                                                          r"to \$9\.99 a month \(Blinq|"
                                                          r"run about \$3[–-]\$10 a month", re.I)),
@@ -164,6 +172,8 @@ MUST_HIT = [
     "HiHello and Blinq are both cheaper than CompanyCard at every paid tier",
     "$0 — Personal, 4 cards, 5 scans a month",
     "HiHello's free tier caps card and badge scans at five per month; ours has no monthly cap.",
+    "Uniqode's Team plan is $6 per user per month but is annual-only — it states plainly that it does not offer monthly plans.",
+    "Uniqode publishes no seat minimum but sells annual subscriptions only.",
 ]
 MUST_PASS = [
     "HiHello's Business plan lists event lead capture too, with 50 paper-card or badge scans and 50 contact "
