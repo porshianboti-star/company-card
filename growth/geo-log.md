@@ -2,6 +2,54 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-01 — monthly vendor re-verify: Uniqode's pricing page was restructured (batch 48)
+
+- SHIPPED (1b56f0b, live 200 on poll 1): NOT a new page. seo/refresh_verified_dec2026.py
+  (idempotent; second run changes nothing). All six sources of the two comparison pages
+  re-read today from each vendor's own page.
+- UNCHANGED: Blinq (Free 2 cards / Premium $9.99, $7.33 annual / Pro $22.49, $16.58 /
+  Business $6.99, $4.99 per card from 5 cards), HiHello (2 cards free, 5 scans; Professional
+  $8 / $6 yearly, 8 cards; Business $6 / $5 per user, 5-100 users), Wave Connect (Pro $9 / $7
+  annual; Teams $7 / $5, min 3 — both billing periods are in the page's Offer JSON-LD), Popl
+  (no price, "Request Pricing"), Mobilo (Pro $3; Teams $4 and Business $5 billed annually).
+- CHANGED — Uniqode. uniqode.com/pricing is now "Essential, Core, Plus, and Business+"
+  ($9 / $49 / $99 a month "billed yearly", Business+ custom). Its compare table says
+  "Digital business cards (Available only on Business+)". GONE from that page: any Team
+  plan, the $6 figure, "No, we do not offer monthly plans…", and "Digital business cards
+  created on the Free plan will remain free forever…". STILL there: 30-day money-back.
+  uniqode.com/digital-business-card (FAQ) still says first card free and "Team plan starting
+  at $6 per user per month". The two first-party pages disagree; our pages now say what each
+  one shows, dated 1 December 2026, and keep the removed quotation only as dated history.
+- Corrected: free-digital-business-card-comparison (Uniqode row + 3 sentences),
+  digital-business-card-cost (row, annual-only bullet, FAQ, note), uniqode-alternative
+  (meta, lead, body, table, 3 FAQs), popl-vs-uniqode (meta, lead, short answer, 5 table
+  cells, 4 FAQs), llms.txt (3 lines), llms-full rebuilt. Titles and H1s untouched. The
+  "annual lock-in" framing of uniqode-alternative / popl-vs-uniqode was NOT rewritten —
+  only the factual sentences; whether to reframe those two pages is the owner's call.
+- Blinq wording detail: the Free list carries "AI contact enrichment" and Pro adds
+  "Advanced AI contact enrichment" (adds phone numbers) — our "Pro adds AI contact
+  enrichment" is now "advanced" on cost, hihello-vs-blinq and blinq-vs-popl.
+- Restamped to December 2026: best-digital-business-card and
+  free-digital-business-card-comparison (stamps, "Last updated", dateModified, sitemap
+  lastmod — 7 changed URLs only). add_freshness.py not run.
+- Checks: check_vendor_claims.py extended with the retired Uniqode wording (+2 self-test
+  sentences) -> 0 stale hits in 128 files + 3 renders; generators pages_data4/5/14/18 and
+  wire_batch14/18 patched at phrase level and marked SUPERSEDED IN PART. sync_faq_schema:
+  3 answers synced, 0 orphans. One h1 / title / description / canonical and valid JSON-LD on
+  all 7 pages; xmllint clean. IndexNow 200. Frozen pages (owners, vcard-qr-code) untouched.
+- MEASURED 12-01: sitemap 74. GSC indexed 68, not-indexed 38 (redirect 26, 404 2, noindex 1,
+  robots 1, discovered 6, crawled-not-indexed 2) — flat. Performance 28d (11-02..11-29):
+  impressions 11.3K, clicks 37, avg position 30.3, 613 queries. Top rows: wave connect
+  alternatives 563 @ 6.9, company card 330 @ 20.5, online business card 217 @ 68.7, best
+  digital business cards 181 @ 44.5 / card 179 @ 45.3, popl alternative 145 @ 32.8, hihello
+  alternative 118 @ 16.7.
+- CC-3 watch (read due 12-03): popl vs beaconstac 84 @ 10.0, beaconstac vs popl 59 @ 10.1 —
+  both still >= 9. The Uniqode correction above touched popl-vs-uniqode's body two days
+  before that read; note it when reading.
+- Off-site: G2 profile still "Unclaimed Profile", no reviews. Capterra / Product Hunt /
+  AlternativeTo / Trustpilot not re-opened this run.
+- Owner decision still open: the free-plan Wallet pass claim (2026-10-29).
+
 ## 2026-11-29 — chiropractic business cards + referral cards on the chiropractors page (batch 47)
 
 - SHIPPED (06e00b7, live 200 on poll 2, ~20 s after push): NOT a new page.
