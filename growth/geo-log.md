@@ -2,6 +2,52 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-03 — free electronic business card section on the electronic-business-card page (batch 49) + CC-3 read
+
+- SHIPPED (5771c33, live 200 on poll 2, ~20 s after push): NOT a new page.
+  electronic-business-card.html via seo/improve_free_electronic_business_card_2026_12_03.py
+  (idempotent; second run changes nothing): title / og / twitter -> "Free Electronic
+  Business Card (vCard + QR Code) | CompanyCard" (H1 unchanged); description leads with
+  "free electronic business card"; new section "What the free electronic business card
+  includes, and where it stops" with a Free vs Pro table (cards, sharing, on the card,
+  scans, credit) and the two free-plan limits stated (one card, small CompanyCard credit);
+  2 FAQs visible + FAQPage JSON-LD (now 6); dateModified + sitemap lastmod 2026-12-03 on
+  this URL only; llms.txt line; llms-full rebuilt (74 pages, 417 Q&A). IndexNow 200.
+- Why this page: GSC 28d 11-04..12-01 (baseline for the next read): "electronic business
+  card free" 49 @ 28.6, "electronic business cards" 68 @ 57.5, "best electronic business
+  card" 6 @ 48.5, "best electronic business cards" 5 @ 37.4, "free electronic business
+  card" 4 @ 39.0, "create electronic business card" 4 @ 35.8, "electronic business card
+  app" 4 @ 64.0 (~145 impressions, 0 clicks). Page untouched since 08-02; title never said
+  "free". Assumed (not page-filtered) that this page is the one receiving the cluster.
+- Content rules held: plan facts from seo/facts.py only; Save contact = vCard download
+  (app/card-view.js CC.downloadVcard); no wallet text added (the old FAQ's Apple Wallet
+  line is unchanged, owner decision still pending); no statistic, no competitor. Frozen
+  pages (owners, vcard-qr-code) untouched.
+- Checks: sync_faq_schema 0 synced / every question has a visible twin; check_vendor_claims
+  0 stale hits (self-test ok); xmllint OK; page = 1 h1 / title / description / canonical,
+  all JSON-LD blocks parse.
+- MEASURED 12-03: sitemap 74 (flat). GSC Page indexing: indexed 68 (flat), not indexed 38
+  (flat): redirect 26, 404 2, noindex 1, robots.txt 1, discovered-not-indexed 6,
+  crawled-not-indexed 2. GSC Performance 28d (11-04..12-01): impressions 11.5K (11.3K on
+  12-01), clicks 36 (37), avg position 30 (30.3), 634 queries (613). Clicks: "e name card"
+  2 (60 @ 21.8), "companycard" 1 (41 @ 2.2), "virtual business card free" 1, "e name card
+  free" 1, "e namecard" 1. Top impressions: "wave connect alternatives" 468 @ 6.9, "company
+  card" 324 @ 20.3, "online business card" 215 @ 67.6, "best digital business cards" 182 @
+  43.8 / "card" 182 @ 44.7, "popl alternative" 149 @ 30.5, "hihello alternative" 131 @
+  15.8, "virtual cards for accountants and bookkeepers" 124 @ 4.6. Earlier retitles:
+  "notary business card" 77 @ 29.7, "notary business cards" 68 @ 28.1, "personal trainer
+  business cards" 64 @ 43.8, "mortgage broker business cards" 13 @ 27.1, "team business
+  cards" 11 @ 27.5, "chiropractic business cards" 7 @ 40.0.
+- CC-3 READ (pre-registered, due today): "popl vs beaconstac" 74 @ 9.7, "beaconstac vs
+  popl" 58 @ 10.1 — BOTH still >= 9 -> condition met. Per the rule the retitle
+  'Popl vs Beaconstac (Now Uniqode) in 2026 | CompanyCard' is PROPOSED to the owner, NOT
+  shipped (rule 7 needs his OK). Caveat: popl-vs-uniqode's body was corrected on 12-01
+  (Uniqode pricing restructure), two days inside this window. Related rows: "which is
+  better: uniqode vs. popl" 23 @ 10.7, "based on reviews uniqode vs. popl" 7 @ 10.0.
+- Off-site: index.html sameAs still only G2 seller/product + Chrome Web Store; no
+  Capterra / Product Hunt / AlternativeTo / Trustpilot / social profiles exist — owner-only.
+- Owner decisions open: free-plan Wallet pass claim (2026-10-29); CC-3 retitle (today).
+
 ## 2026-12-01 — monthly vendor re-verify: Uniqode's pricing page was restructured (batch 48)
 
 - SHIPPED (1b56f0b, live 200 on poll 1): NOT a new page. seo/refresh_verified_dec2026.py
