@@ -82,7 +82,7 @@
 ## Use-case pages
 - Digital business card: https://company-card.com/digital-business-card.html
 - Virtual business card: https://company-card.com/virtual-business-card.html
-- Electronic business card (vCard): https://company-card.com/electronic-business-card.html
+- Free electronic business card (vCard + QR code; what the $0 plan includes and its two limits: one card, small CompanyCard credit): https://company-card.com/electronic-business-card.html
 - E-name card / digital name card — the same product under the term used in Singapore and Malaysia ("name card" rather than "business card"); also covers carrying a name in two scripts on one card: https://company-card.com/e-name-card.html
 - QR code business card: https://company-card.com/qr-code-business-card.html
 - vCard QR code — what is encoded inside one, which properties the vCard spec requires (RFC 6350 / RFC 2426), and why adding fields raises the QR version and the printed size needed to scan it: https://company-card.com/vcard-qr-code.html
@@ -239,9 +239,9 @@ A: Your wallet pass and QR code display offline on your phone; the receiver need
 Q: Can my whole team use virtual business cards?
 A: Yes. Admins invite employees from one dashboard, lock the brand template, and every team member gets a matching card, email signature and video-call background.
 
-### Electronic Business Card — Modern vCard for Professionals | CompanyCard
+### Free Electronic Business Card (vCard + QR Code) | CompanyCard
 URL: https://company-card.com/electronic-business-card.html
-Description: Create an electronic business card that saves straight to any phone's contacts. QR, link and vCard included — free to start, built for individuals and teams.
+Description: Create a free electronic business card that saves straight to any phone's contacts: vCard, QR code and link on the $0 plan, one card, unlimited edits. Pro removes the small credit.
 Q: What is an electronic business card?
 A: A business card in digital form — usually a web page plus a vCard (.vcf) file — that can be shared by link or QR code and saved directly to a phone's contacts.
 Q: How do I create an electronic business card on iPhone?
@@ -250,6 +250,10 @@ Q: What's the difference between a digital and an electronic business card?
 A: Nothing meaningful — they're two names for the same idea. 'Electronic' often emphasises the vCard file that saves to contacts, while 'digital' emphasises the online profile.
 Q: Can I send an electronic business card by email?
 A: Yes — link it from your email signature or attach the vCard. CompanyCard builds a signature block for you automatically.
+Q: Is there a free electronic business card?
+A: Yes. CompanyCard's free plan is $0 with no credit card and no end date, and it includes one electronic business card with a QR code, a sharing link, a Save contact button that downloads your details as a vCard, your profile, links and socials, and unlimited edits, with no scan cap. The free card carries a small clickable CompanyCard credit under it; Pro, at $4.99 a month or $3.99 a month billed yearly, removes it.
+Q: Do the people I send my electronic business card to need an app?
+A: No. Your card opens in any phone or computer browser from the link or the QR code, and the Save contact button hands their contacts app a vCard file with your name, numbers, email and links. Nobody has to install anything or sign up to receive or save your card.
 
 ### QR Code Business Card Generator — Free, Live QR, No Signup | CompanyCard
 URL: https://company-card.com/qr-code-business-card.html

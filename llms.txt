@@ -82,7 +82,7 @@
 ## Use-case pages
 - Digital business card: https://company-card.com/digital-business-card.html
 - Virtual business card: https://company-card.com/virtual-business-card.html
-- Electronic business card (vCard): https://company-card.com/electronic-business-card.html
+- Free electronic business card (vCard + QR code; what the $0 plan includes and its two limits: one card, small CompanyCard credit): https://company-card.com/electronic-business-card.html
 - E-name card / digital name card — the same product under the term used in Singapore and Malaysia ("name card" rather than "business card"); also covers carrying a name in two scripts on one card: https://company-card.com/e-name-card.html
 - QR code business card: https://company-card.com/qr-code-business-card.html
 - vCard QR code — what is encoded inside one, which properties the vCard spec requires (RFC 6350 / RFC 2426), and why adding fields raises the QR version and the printed size needed to scan it: https://company-card.com/vcard-qr-code.html
