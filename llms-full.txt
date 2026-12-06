@@ -40,7 +40,7 @@
 ## Pages by audience
 - Digital business card for small business: https://company-card.com/digital-business-card-for-small-business.html
 - Business card for the owner of a company — what job title to use when you own the business (Owner, Founder, Director and Principal all read correctly; Director is commonly a registry-filed role; Sole Proprietor and Managing Member are legal forms, best kept for bank and contract paperwork; LLC/Ltd belongs on the business-name line, not after your name, so it should only be claimed if held), how two or more co-owners should split cards (one card each on the same design, not one shared two-name card), and what may go on a card before the business is registered (trade under your own name; no Ltd/LLC/Inc, company number or registered address you do not have). States plainly that CompanyCard's free plan is one card per account, so two co-owners need two free accounts or a paid plan: https://company-card.com/business-card-for-business-owners.html
-- Digital business card for freelancers & the self-employed (also solopreneurs and sole traders): https://company-card.com/digital-business-card-for-freelancers.html
+- Freelancer business card, free (freelancers, the self-employed, solopreneurs and sole traders; where the link, QR code and printed card each go): https://company-card.com/digital-business-card-for-freelancers.html
 - Team business cards: digital business cards for teams and employees (one locked company template, a card per employee, Business plan list price by team size from 2 to 100 people with no seat minimum, Enterprise for large teams, QR code for printed employee cards): https://company-card.com/digital-business-cards-for-teams.html
 - Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro and Business, brand and template lock, CRM sync and no seat minimum on Business): https://company-card.com/digital-business-card-for-sales-teams.html
 - Digital business card for recruiters (candidates save the recruiter in one tap at career fairs and on calls, sectors placed and where to send a CV, lead capture on Pro, matching agency cards on Business): https://company-card.com/digital-business-card-for-recruiters.html
@@ -519,9 +519,9 @@ A: Attach it to the business name, not to your own name: “Sam Okafor, Owner”
 Q: Do I need to put LLC on my business card?
 A: It depends on where the business is registered. Some jurisdictions expect the registered name, suffix included, wherever the business presents itself; others let a registered company trade under a shorter name as long as the legal name is disclosed somewhere. Check with your own registrar before you print it. If you include it, it belongs to the business name — “Okafor Bookkeeping LLC” — not to your own name, and if the business is not registered yet, leave LLC off.
 
-### Digital Business Card for Freelancers & Self-Employed | CompanyCard
+### Freelancer Business Card: Free Digital Business Card for the Self-Employed | CompanyCard
 URL: https://company-card.com/digital-business-card-for-freelancers.html
-Description: A free digital business card for freelancers, self-employed professionals and solopreneurs. Share by QR code or link, update it any time, and look established without a design budget.
+Description: A free freelancer business card for the self-employed and solopreneurs: QR code, link and Save contact on the $0 plan, unlimited edits. Where to use it, printed and digital.
 Q: Is this a freelancer's business card or a business credit card?
 A: A business card: the contact card you send a client or an agency producer, not a credit card or financing product. Searches for self-employed business card return both; CompanyCard replaces the paper card in your wallet, not the payment card.
 Q: What should a freelancer's digital business card include?
@@ -530,6 +530,10 @@ Q: Can I change my rates, niche or availability after the QR code is printed on 
 A: Yes. The QR code and link point to the card, not to a snapshot of it. Change the positioning line, mark yourself booked until a given month or swap the portfolio link, and every proposal, invoice, sticker and closing slide already out there shows the current version. Edits are unlimited.
 Q: Can a sole trader put a trading name on the card instead of their own name?
 A: Put the trading name as the company and your own name as the name, so a client searching an inbox for either finds you. Some registrars and tax offices expect the legal name or a registration number on business correspondence, so check their rules. If you incorporate later, edit the card once and every printed QR code shows the new name.
+Q: Do freelancers still need business cards?
+A: You need a way to hand over your details in one step; paper is optional. A digital freelancer business card is a link and a QR code that open your card in any browser, with a Save contact button that puts you in the other person's phone. If you also print cards, put the card's QR code on them, so a printed card never goes out of date when your rates or availability change.
+Q: Is the freelancer business card free?
+A: Yes. CompanyCard's free plan is $0 with no credit card and no end date: one card with a QR code, a sharing link, a Save contact button, up to five links and unlimited edits, with no scan cap. The free card carries a small clickable CompanyCard credit under it; Pro, at $4.99 a month or $3.99 a month billed yearly, removes it.
 
 ### HiHello Alternative for Small Business & Teams (2026) | CompanyCard
 URL: https://company-card.com/hihello-alternative.html
