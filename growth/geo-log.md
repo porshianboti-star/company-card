@@ -2,6 +2,42 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-06 — freelancer business cards by situation on the freelancers page (batch 50)
+
+- SHIPPED (e78e62a, live 200 on poll 2, ~15 s after push): NOT a new page.
+  digital-business-card-for-freelancers.html via seo/improve_freelancer_business_card_2026_12_06.py
+  (idempotent; second run changes nothing): title / og / twitter / WebPage name ->
+  "Freelancer Business Card: Free Digital Business Card for the Self-Employed | CompanyCard"
+  (H1 unchanged); description leads with "free freelancer business card"; new section
+  "Freelancer business cards: where each version goes" with a by-situation table (in person,
+  proposals/invoices, email, freelance marketplaces, printed cards); 2 FAQs visible + FAQPage
+  JSON-LD (now 6); dateModified + sitemap lastmod 2026-12-06 on this URL only; llms.txt line;
+  llms-full rebuilt (74 pages, 419 Q&A). IndexNow 200.
+- Why this page: GSC 28d 11-07..12-04 (baseline for the next read): "freelancer business card"
+  16 @ 47.8, "digital business card for freelancer" 5 @ 31.6, "virtual cards for freelancers..."
+  3 @ 30.3, "freelance card" 2 @ 35.5, "digital business card freelancer" 2 @ 41.5, 4 more single
+  rows = 32 impressions @ 42.3, 0 clicks. Page untouched since 08-02.
+- Content rules held: plan facts from seo/facts.py; free cap of 5 links checked against
+  app/product.js (Pro gate "More than 5 links on a card"); states CompanyCard does not print
+  cards; marketplaces named generically ("read the platform's terms"), no competitor, no
+  statistic; no wallet text added (owner decision still pending). Frozen pages untouched.
+- Checks: sync_faq_schema 0 synced / every question has a visible twin; check_vendor_claims 0
+  stale hits (self-test ok); xmllint OK; page = 1 h1 / title / description / canonical, 3
+  JSON-LD blocks parse.
+- MEASURED 12-06: sitemap 74 (flat). GSC Page indexing (last update 11-30): indexed 68 (flat),
+  not indexed 38 (flat): redirect 26, 404 2, noindex 1, robots.txt 1, discovered-not-indexed 6,
+  crawled-not-indexed 2. GSC Performance 28d (11-07..12-04): impressions 11.9K (11.5K on 12-03),
+  clicks 38 (36), avg position 29.4 (30.0), 673 queries (634). Clicks: "e name card" 4 (72 @
+  23.9), "companycard" 2 (48 @ 2.1), "virtual business card free" 1 (13 @ 30.7), "e name card
+  free" 1 (11 @ 5.6). Top impressions: "wave connect alternatives" 328 @ 7.0 (was 468),
+  "company card" 325 @ 20.0, "online business card" 212 @ 65.4, "best digital business card"
+  192 @ 43.6, "best digital business cards" 186 @ 41.6, "popl alternative" 157 @ 28.3.
+- Off-site: index.html sameAs still only G2 seller/product + Chrome Web Store; no Capterra /
+  Product Hunt / AlternativeTo / Trustpilot / social profiles — owner-only.
+- Owner decisions open: free-plan Wallet pass claim (2026-10-29); CC-3 popl-vs-uniqode retitle
+  (proposed 12-03).
+- Next candidates: "tutoring business cards" 6 @ 27.2; consultant business card(s) cluster.
+
 ## 2026-12-03 — free electronic business card section on the electronic-business-card page (batch 49) + CC-3 read
 
 - SHIPPED (5771c33, live 200 on poll 2, ~20 s after push): NOT a new page.
