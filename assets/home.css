@@ -310,6 +310,8 @@
 .gtile .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* CTA tile */
 .gtile.cta { background: #F5654A; justify-content: center; }
+/* 2026-12-07: the Wallet tile is gone, so the CTA tile closes the second row on the 4-column grid */
+@media (min-width: 981px) { .gallery .gtile.cta { grid-column: span 2; } }
 .gtile.cta .cta-in { padding: 32px; }
 .gtile.cta h3 { color: #fff; font-size: 1.9rem; line-height: 1.05; }
 .gtile.cta .arrow { background: #fff; color: var(--ink); margin-top: 20px; }

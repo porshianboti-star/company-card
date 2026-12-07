@@ -31,18 +31,18 @@ The digital business card for small business owners and self-employed profession
 
 **Short (under 250 chars):**
 ```
-CompanyCard is a digital business card for small business owners, self-employed professionals and small teams. Share by QR code, link or Apple/Google Wallet — no app for the person receiving it. Free plan available; no seat minimum on team plans.
+CompanyCard is a digital business card for small business owners, self-employed professionals and small teams. Share by QR code or link — no app for the person receiving it. Free plan available; no seat minimum on team plans.
 ```
 
 **Long:**
 ```
 CompanyCard is a digital business card built for small businesses and self-employed professionals.
 
-Share your details in one tap — by QR code, sharing link, Apple or Google Wallet pass, or email signature. The person receiving your card needs no app: it opens in any phone browser and saves your contact in one tap.
+Share your details in one tap — by QR code, sharing link or email signature. The person receiving your card needs no app: it opens in any phone browser and saves your contact in one tap.
 
 Your link and QR code are permanent. Change your number, role, prices or logo and every code you've already printed on a van, a window, an invoice or a business card keeps working and shows the new details — nothing to reprint.
 
-The free plan is a full working card: one digital business card, QR code and sharing link, profile, links and socials, an Apple and Google Wallet pass, and unlimited edits. Free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro ($4.99/month, or $3.99/month billed yearly).
+The free plan is a full working card: one digital business card, QR code and sharing link, profile, links and socials, and unlimited edits. Free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro ($4.99/month, or $3.99/month billed yearly).
 
 For teams, Business ($4.99/user/month, or $3.99 billed yearly) adds a central admin dashboard, brand and template lock, CRM sync, team analytics and SSO — with no minimum number of seats, so a two-person business can run branded cards without paying for five.
 ```

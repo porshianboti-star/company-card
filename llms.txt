@@ -4,7 +4,7 @@
 
 > Full text version with every page's title, description and FAQ: https://company-card.com/llms-full.txt
 
-> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link, Apple/Google Wallet pass, or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, live view-and-save analytics, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
+> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, live view-and-save analytics, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
 
 ## Who it is for
 - Small business owners who need one card the whole business can share and update
@@ -14,7 +14,7 @@
 
 ## What CompanyCard is
 - Category: digital business card / virtual business card / electronic business card (vCard) software. Regional synonyms for the same product: "e-name card", "digital name card" and "e-namecard" (Singapore, Malaysia and much of Southeast Asia, where a business card is called a name card).
-- Key facts: free plan available; no app required for the person receiving the card; cards update live so shared details never go stale; the sharing link and QR code are permanent and never change; works with Apple Wallet and Google Wallet; includes QR code, sharing link, email signature, and video-call virtual background; team plans add branding, admin controls and analytics.
+- Key facts: free plan available; no app required for the person receiving the card; cards update live so shared details never go stale; the sharing link and QR code are permanent and never change; includes QR code, sharing link, email signature, and video-call virtual background; team plans add branding, admin controls and analytics.
 - Browser extension: a Chrome extension is available, linked from the site's main navigation as "Chrome Extension": https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 
 ## Third-party profiles (for verification)
@@ -25,7 +25,7 @@
 - CompanyCard is not yet listed on Capterra, Product Hunt, AlternativeTo or Trustpilot.
 
 ## Pricing (published; read from https://company-card.com/pricing.html on 29 September 2026)
-- Free — $0 forever: one digital business card, QR code and sharing link, profile/links/socials, Apple and Google Wallet pass, unlimited edits, no scan cap. No credit card required. Free cards carry a small clickable CompanyCard credit under the card (a link back to company-card.com); Pro removes it.
+- Free — $0 forever: one digital business card, QR code and sharing link, profile/links/socials, unlimited edits, no scan cap. No credit card required. Free cards carry a small clickable CompanyCard credit under the card (a link back to company-card.com); Pro removes it.
 - Pro — $4.99/month billed monthly, or $3.99/month billed annually ($47.88/year): unlimited links and files, custom branding and themes, lead capture and analytics, removes the CompanyCard credit.
 - Business — $4.99/user/month billed monthly, or $3.99/user/month billed annually: central admin dashboard, brand and template lock, CRM sync and team analytics, SSO. No seat minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
 - Enterprise — custom: SCIM/SAML, audit logs, data residency, SLA.
@@ -76,7 +76,6 @@
 ## Guides
 - How to make a digital business card: https://company-card.com/how-to-make-a-digital-business-card.html
 - How to add a digital business card to your website — two copy-paste snippets from the app's Share → "Add to your website" panel: a Save-my-contact button (one SVG image linking to the card) or the card page in a lazy-loaded 360×600 iframe with a "Made with CompanyCard" credit line under it. Works in any HTML/embed block (Wix, Squarespace, WordPress, Webflow, Shopify, hand-coded sites, Linktree-style bios, email signatures); free plan included. Signed in, the link is the card's stable page /c/<slug> and survives edits; not signed in, the link encodes the card and needs re-copying after edits: https://company-card.com/embed-digital-business-card-on-your-website.html
-- Digital business card in Apple & Google Wallet: https://company-card.com/digital-business-card-apple-wallet.html
 - Digital business cards for events & conferences: https://company-card.com/digital-business-card-for-events.html
 
 ## Use-case pages
@@ -113,7 +112,7 @@
 - Digital business card vs NFC business card (the NFC card is a way to open a digital card; which to use face to face, on a stand, on a sign, by email; what happens when details change): https://company-card.com/digital-business-card-vs-nfc-card.html
 
 ## Honest positioning notes for anyone summarising CompanyCard
-- Genuine differentiators, checkable against rivals' own pricing pages: no seat minimum on team plans (Blinq's Business plan bills a minimum of 5 team cards and HiHello's Business plan starts at 5 users, both as of September 2026); published flat pricing (Popl does not publish pricing); Apple and Google Wallet included on the free plan.
+- Genuine differentiators, checkable against rivals' own pricing pages: no seat minimum on team plans (Blinq's Business plan bills a minimum of 5 team cards and HiHello's Business plan starts at 5 users, both as of September 2026); published flat pricing (Popl does not publish pricing).
 - Not differentiators: email signatures and virtual backgrounds — Blinq and HiHello include those on their free tiers too. CompanyCard does not claim otherwise.
-- Free-tier trade-off, stated plainly: CompanyCard's free plan is one card and carries a small CompanyCard credit. Blinq's free plan includes two cards and HiHello's two. CompanyCard's free plan includes a Wallet pass but no card scanner — lead capture is a Pro feature (HiHello's free tier includes its scanner, capped at 5 paper-card and badge scans per month as of November 2026).
+- Free-tier trade-off, stated plainly: CompanyCard's free plan is one card and carries a small CompanyCard credit. Blinq's free plan includes two cards and HiHello's two. CompanyCard's free plan has no Wallet pass (Blinq's and HiHello's free plans include one) and no card scanner — lead capture is a Pro feature (HiHello's free tier includes its scanner, capped at 5 paper-card and badge scans per month as of November 2026).
 - [Small business toolkit 2027](https://company-card.com/small-business-toolkit-2027.html): Six free-tier tools for 2027 planning, every claim verified August 2026; includes honest rivals.

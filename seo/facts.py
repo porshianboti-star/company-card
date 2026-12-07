@@ -28,7 +28,7 @@ PLANS = [
     # name, monthly, yearly, seats, includes/limits
     ("Free", "$0", "$0", "1 person",
      "One digital business card, QR code and sharing link, profile, links and "
-     "socials, Apple and Google Wallet pass, unlimited edits, no scan cap, no "
+     "socials, unlimited edits, no scan cap, no "
      "credit card. Carries a small clickable CompanyCard credit under the card."),
     ("Pro", "$4.99", "$3.99 a month ($47.88 a year)", "1 person",
      "Everything in Free, plus unlimited links and files, custom branding and "
@@ -64,8 +64,8 @@ FACTS_PARAGRAPH = (
     f"<b>CompanyCard facts, verified {VERIFIED_HUMAN} from our "
     f"<a href=\"pricing.html\">pricing page</a> (prices in US dollars):</b> "
     "the free plan is $0 forever and includes one digital business card, a QR "
-    "code and sharing link, your profile, links and socials, an Apple and "
-    "Google Wallet pass and unlimited edits, with no scan cap and no credit "
+    "code and sharing link, your profile, links and socials, and unlimited "
+    "edits, with no scan cap and no credit "
     "card; free cards carry a small clickable CompanyCard credit under the "
     "card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a "
     "year), and removes the credit while adding custom branding, unlimited "
@@ -80,8 +80,8 @@ FACTS_PLAIN = (
     f"CompanyCard facts, verified {VERIFIED_HUMAN} from "
     "https://company-card.com/pricing.html (prices in US dollars): "
     "the free plan is $0 forever and includes one digital business card, a QR "
-    "code and sharing link, your profile, links and socials, an Apple and "
-    "Google Wallet pass and unlimited edits, with no scan cap and no credit "
+    "code and sharing link, your profile, links and socials, and unlimited "
+    "edits, with no scan cap and no credit "
     "card; free cards carry a small clickable CompanyCard credit under the "
     "card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a "
     "year), and removes the credit while adding custom branding, unlimited "
@@ -103,7 +103,7 @@ LEAD_PRICING = (
 LEAD_QR = (
     "A QR code business card is a QR code that opens your live digital business "
     "card, so whoever scans it sees your details and saves them in one tap. With "
-    "CompanyCard the QR code, sharing link and Apple and Google Wallet pass are "
+    "CompanyCard the QR code and sharing link are "
     "included on the free plan ($0 forever, one card, with a small clickable "
     "CompanyCard credit under the card); a branded QR code with your logo and "
     "colours is part of Pro at $4.99 a month, or $3.99 a month billed yearly."
@@ -113,7 +113,7 @@ LEAD_DBC = (
     "you share a link or QR code and your full contact details, photo and links "
     "land in the other person’s phone with a one-tap save — no app on "
     "their side. CompanyCard’s free plan is $0 forever for one card, with a "
-    "QR code, sharing link and Apple and Google Wallet pass, and a small "
+    "QR code and sharing link, and a small "
     "clickable CompanyCard credit under the card; Pro at $4.99 a month, or "
     "$3.99 a month billed yearly, removes it."
 )

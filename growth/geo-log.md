@@ -2,6 +2,37 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-07 — Wallet-pass claim removed site-wide (owner decision)
+
+- SHIPPED: the site said the free plan includes an Apple and Google Wallet pass. The product
+  has none (a card is shared by QR code, link and vCard). Found 2026-10-29; the owner decided
+  "remove" on 2026-12-07. seo/remove_wallet_claim_2026_12_07.py (idempotent; second run changes
+  nothing): 75 pages + llms.txt + the app/builder.html description rewritten;
+  digital-business-card-apple-wallet.html deleted and 301'd to /digital-business-card.html
+  (both /slug and /slug.html), its sitemap entry, llms.txt line and the links to it on 17 pages
+  removed; features.html title "QR, Wallet, Signatures & More" -> "QR, Signatures & More";
+  homepage Wallet tile, features Wallet card and the pricing/homepage plan bullets removed
+  (assets/home.css: the CTA tile spans 2 columns on desktop so the gallery row stays closed);
+  seo/facts.py (PLANS, FACTS_PARAGRAPH, FACTS_PLAIN, LEAD_QR, LEAD_DBC) updated; llms-full
+  rebuilt (73 pages, 415 Q&A); growth/off-site-listing-kit.md 3 lines.
+- Honest replacements rather than silence: the features FAQ "Does it work with Apple Wallet and
+  Google Wallet?" now answers No; comparison tables keep the Wallet row/column and say "No" /
+  "No wallet pass" for CompanyCard; the free-plan "catch" FAQ lists it as a third trade-off;
+  hihello-vs-blinq and blinq-alternative say both rivals have it and we do not.
+- Kept (true): what Blinq, HiHello, Wave and Popl list on their own pricing pages, and
+  buyer-advice lines that name no vendor.
+- Frozen pages: business-card-for-business-owners.html and vcard-qr-code.html WERE touched,
+  wallet phrases only (4 mentions each -> 0: HowTo step, app description, two facts sentences,
+  footer link). Title, H1, meta description and every H2 are byte-identical. Declared
+  confounder for the 12-24 read.
+- New guard: `python3 seo/check_no_wallet_claim.py` must exit 0 before every commit. Do not add
+  wallet text for CompanyCard until the product ships a pass. Not touched: app/mobile.html demo
+  "Add to Wallet" buttons and the homepage "Apple Watch" tile (owner's call).
+- No dateModified / sitemap lastmod bump: a claim was removed, no content was added.
+- Checks: wallet guard 0; sync_faq_schema 0 synced / every question has a visible twin;
+  check_vendor_claims 0; tag balance and JSON-LD parse identical on all 75 edited pages.
+- Owner decisions open: CC-3 popl-vs-uniqode retitle. (Wallet: closed.)
+
 ## 2026-12-07 — consultant business cards by situation on the consultants page (batch 51)
 
 - SHIPPED (7a3f461, live 200 on poll 2, ~15 s after push): NOT a new page.
