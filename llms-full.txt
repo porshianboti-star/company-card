@@ -48,7 +48,7 @@
 ## Pages by profession
 - Digital business card for realtors & real estate agents (open houses, brokerage and licence details, a six-point checklist for choosing the best card for an agent): https://company-card.com/digital-business-card-for-realtors.html
 - Digital business card for property managers (one QR code and link for owners, tenants and contractors, labelled tenant repair link and emergency line, details stay current in every welcome pack): https://company-card.com/digital-business-card-for-property-managers.html
-- Digital business card for consultants & coaches: https://company-card.com/digital-business-card-for-consultants.html
+- Consultant business cards, free (consultants, coaches and consulting firms; where the link, QR code, Book a call link and printed card each go): https://company-card.com/digital-business-card-for-consultants.html
 - Digital business card for contractors & trades: https://company-card.com/digital-business-card-for-contractors.html
 - Digital business card for handymen (QR code for the van and the invoice, tap to call or text, photos of finished work and reviews one tap away, details editable without reprinting, no app for customers): https://company-card.com/digital-business-card-for-handymen.html
 - Digital business card for photographers: https://company-card.com/digital-business-card-for-photographers.html
@@ -585,9 +585,9 @@ A: No. The card opens in any browser from a QR code or a link, and saving you to
 Q: Is it free for an independent property manager?
 A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, an Apple and Google Wallet pass, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
 
-### Digital Business Card for Consultants & Coaches | CompanyCard
+### Consultant Business Cards: Digital Business Card for Consultants & Coaches | CompanyCard
 URL: https://company-card.com/digital-business-card-for-consultants.html
-Description: A digital business card for consultants and coaches — lead with your positioning, link to your work and let prospects book you from the same page. Free plan, no app for the recipient.
+Description: Consultant business cards that keep up with your positioning: a free digital business card for consultants and coaches with QR code, link, Book a call and Save contact.
 Q: What should a consultant's digital business card include?
 A: Your name and trading entity, a one-line statement of who you help and with what, links to two or three case studies, a booking link for an intro call, your LinkedIn profile and a note on when you are next available. If you show a credential such as CMC, PMP or an ICF mark, check that body's display rules, and if you advise on financial, tax or insurance matters, check your regulator's rules on marketing material too.
 Q: Can a prospect book a discovery call straight from a consultant's card?
@@ -598,6 +598,10 @@ Q: I coach as well as consult. Should I split them on the card?
 A: Usually not. One card with a positioning line that covers both, separate links to your consulting case studies and your coaching page, and one booking link for either kind of intro call is easier for a referrer to forward than two cards they may mix up.
 Q: Is the free plan enough for a solo consultant?
 A: For most solo practices, yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, an Apple and Google Wallet pass, and unlimited edits — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro, which matters if your card sits in proposals to enterprise buyers.
+Q: Do consultants still need printed business cards?
+A: You need a way to hand over your details in one step; paper is optional. A digital consultant business card is a link and a QR code that open your card in any browser, with a Save contact button and a Book a call link. If you also print cards, put the card's QR code on them, so a printed card never goes out of date when your positioning or rates change.
+Q: Can a consulting firm give every consultant a matching card?
+A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a two-person practice pays for two seats. It adds a central admin dashboard and a brand and template lock, so every consultant's card uses the firm's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Digital Business Card for Contractors & Tradespeople | CompanyCard
 URL: https://company-card.com/digital-business-card-for-contractors.html
