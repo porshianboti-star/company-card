@@ -2,6 +2,26 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-07 — Apple Watch tile and demo Wallet / Watch / widget controls removed (owner decision)
+
+- SHIPPED: follow-up to the wallet sweep below, same owner decision rule (no feature claim
+  without the feature). seo/remove_watch_and_demo_wallet_2026_12_07.py (idempotent): homepage
+  tile "Apple Watch - Share straight from your wrist" removed (there is no watch app); gallery
+  row two is now Live analytics + CTA, two columns each on desktop (assets/home.css).
+  app/mobile.html: the Wallet button on My Cards removed (three actions: Share, Edit, Stats);
+  the Share-grid Wallet button replaced by a real vCard download (CC.downloadVcard); settings
+  switches "Add card to Apple Wallet", "Lock-screen widget" and "Apple Watch face" removed
+  (each only showed an "Enabled (demo)" toast); unused icons dropped; app/sw.js cache
+  companycard-v10 -> v11 so installed apps refetch the shell.
+- Not changed: the "Email signature" settings switch (the feature exists; the switch itself is
+  still a demo toggle).
+- Guard: seo/check_no_wallet_claim.py now also fails on "Apple Watch", "from your wrist",
+  "Lock-screen widget" on any page or app screen, and on any wallet text in app/mobile.html.
+- Checks: guard 0; sync_faq_schema clean; check_vendor_claims 0; mobile screens rendered from a
+  local stub (no live sign-up): actions = share/edit/stats, share grid = Message, Email,
+  WhatsApp, vCard, Video BG, Open card, vCard click calls CC.downloadVcard once.
+- No dateModified / sitemap lastmod bump. Frozen pages untouched by this commit.
+
 ## 2026-12-07 — Wallet-pass claim removed site-wide (owner decision)
 
 - SHIPPED: the site said the free plan includes an Apple and Google Wallet pass. The product

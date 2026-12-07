@@ -57,7 +57,6 @@
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 16V3M8 7l4-4 4 4"/></svg>',
     qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg>',
     edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
-    wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M16 14h2"/></svg>',
     stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
     call: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
@@ -76,8 +75,6 @@
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
     sign: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-9 6-9s3 9 6 9M15 17h6"/></svg>',
-    watch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l.5-3h5l.5 3M9 18l.5 3h5l.5-3"/></svg>',
-    widget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
     help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
     out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
     grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
@@ -140,7 +137,6 @@
       '<div class="hero-actions">' +
         '<button class="ha primary" data-act="share"><span class="ic">' + I.share + '</span>Share</button>' +
         '<button class="ha" data-act="edit"><span class="ic">' + I.edit + '</span>Edit</button>' +
-        '<button class="ha" data-act="wallet"><span class="ic">' + I.wallet + '</span>Wallet</button>' +
         '<button class="ha" data-act="stats"><span class="ic">' + I.stats + '</span>Stats</button>' +
       '</div>' +
       installHintHTML();
@@ -155,7 +151,6 @@
         var a = b.getAttribute("data-act");
         if (a === "share") go("/share/" + active.id);
         else if (a === "edit") location.href = "builder.html?id=" + active.id;
-        else if (a === "wallet") toast("Added to Apple Wallet (demo)");
         else if (a === "stats") { CC.isPro() ? toast("Views 128 · Saves 34 · Taps 71") : toast("Card analytics is a Pro feature"); }
       });
     });
@@ -175,7 +170,7 @@
           '<button class="sg" data-s="msg"><span class="ic">' + I.msg + '</span>Message</button>' +
           '<button class="sg" data-s="mail"><span class="ic">' + I.mail + '</span>Email</button>' +
           '<button class="sg" data-s="wa"><span class="ic">' + I.wa + '</span>WhatsApp</button>' +
-          '<button class="sg" data-s="wallet"><span class="ic">' + I.wallet + '</span>Wallet</button>' +
+          '<button class="sg" data-s="vcf"><span class="ic">' + I.save + '</span>vCard</button>' +
           '<button class="sg" data-s="vbg"><span class="ic">' + I.vbg + '</span>Video BG</button>' +
           '<button class="sg" data-s="open"><span class="ic">' + I.open + '</span>Open card</button>' +
         '</div>' +
@@ -194,7 +189,7 @@
         if (s === "msg") location.href = "sms:?&body=" + encodeURIComponent(txt);
         else if (s === "mail") location.href = "mailto:?subject=" + encodeURIComponent((card.name || "") + " — CompanyCard") + "&body=" + encodeURIComponent(txt);
         else if (s === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
-        else if (s === "wallet") toast("Added to Apple Wallet (demo)");
+        else if (s === "vcf") { CC.downloadVcard(card); toast("vCard file downloaded"); }
         else if (s === "vbg") location.href = "background.html";
         else if (s === "open") window.open(url, "_blank");
       });
@@ -354,7 +349,7 @@
     view.innerHTML =
       '<div class="topbar"><h1>Settings</h1></div>' + profile + upgrade +
       '<div class="section-h">Sharing</div><div class="set-group">' +
-        tog("wallet", I.wallet, "Add card to Apple Wallet") + tog("widget", I.widget, "Lock-screen widget") + tog("watch", I.watch, "Apple Watch face") + tog("sign", I.sign, "Email signature") +
+        tog("sign", I.sign, "Email signature") +
       '</div>' +
       '<div class="section-h">Account</div><div class="set-group">' +
         '<button class="set-row" data-nav="builder.html"><span class="ic">' + I.edit + '</span><span class="lab">Edit my card</span><span class="chev">' + I.chev + '</span></button>' +
