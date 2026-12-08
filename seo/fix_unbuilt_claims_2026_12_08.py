@@ -294,7 +294,8 @@ ALLOW_PHRASE = [
     "which event or placement a view came from", "the names of the people who viewed it",
     # what we say we do NOT have
     "does not sync with a CRM", "not a substitute for a CRM", "CompanyCard has no team-wide analytics",
-    "they are not combined into a report across employees", "Can we see analytics across the team?",
+    "they are not combined into a report across employees",
+    "we do not record who opened the card", "Can we see analytics across the team?",
     "no scanner", "No scanner on free", "no card scanner", "not a badge scanner", "no scanner app needed",
     # Enterprise: a contact point only
     "Enterprise is custom", "Enterprise custom", "Enterprise — custom: everything in Business, with pricing and terms agreed with you",
