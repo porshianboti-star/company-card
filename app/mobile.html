@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=12">
 <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
@@ -35,9 +35,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=12"></script>
 <script>CCAuth.guard("any");</script>
-<script src="product.js"></script>
+<script src="product.js?v=12"></script>
 <script>
 (function () {
   "use strict";
@@ -81,28 +81,18 @@
   };
 
   function initials(s) { return CC.initials(s); }
-  function avatarHTML(photo, name, cls) { return '<div class="avatar ' + (cls || "") + '">' + (photo ? '<img src="' + photo + '" alt="">' : esc(initials(name))) + '</div>'; }
+  function avatarHTML(photo, name, cls) { return '<div class="avatar ' + (cls || "") + '">' + (CC.safeImg(photo) ? '<img src="' + esc(CC.safeImg(photo)) + '" alt="">' : esc(initials(name))) + '</div>'; }
 
   /* ---------- tab bar ---------- */
-  var TABS = [["/cards", "Cards", I.cards], ["/scan", "Scan", I.scan], ["/contacts", "Contacts", I.contacts], ["/settings", "Settings", I.settings]];
+  var TABS = [["/cards", "Cards", I.cards], ["/contact/new", "Add", I.plus], ["/contacts", "Contacts", I.contacts], ["/settings", "Settings", I.settings]];
   function renderTabs(activePath) {
     tabbarEl.innerHTML = TABS.map(function (t) {
       var on = activePath === t[0] || (t[0] === "/cards" && (activePath === "/" || activePath.indexOf("/share") === 0)) ||
-        (t[0] === "/contacts" && activePath.indexOf("/contact") === 0);
+        (t[0] === "/contacts" && activePath.indexOf("/contact") === 0 && activePath !== "/contact/new");
       return '<button class="tab' + (on ? " on" : "") + '" data-go="' + t[0] + '">' + t[2] + "<span>" + t[1] + "</span></button>";
     }).join("");
   }
   tabbarEl.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.getAttribute("data-go")); });
-
-  /* ---------- camera ---------- */
-  var stream = null;
-  function stopCamera() { if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; } }
-  function startCamera(videoEl, onFail) {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { onFail(); return; }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
-      .then(function (s) { stream = s; videoEl.srcObject = s; videoEl.play().catch(function () {}); })
-      .catch(function () { onFail(); });
-  }
 
   /* ---------- new-card gate (free = 1 card) ---------- */
   function newCard() {
@@ -128,7 +118,7 @@
     var active = cards.filter(function (c) { return c.id === activeCardId; })[0] || cards[0];
     activeCardId = active.id;
     var switcher = cards.length > 1 ? '<div class="card-switch">' + cards.map(function (c) {
-      return '<button class="cs' + (c.id === active.id ? " on" : "") + '" data-card="' + c.id + '"><span class="dotc" style="background:' + CC.themeOf(c).solid + '"></span>' + esc(c.name || "Untitled") + "</button>";
+      return '<button class="cs' + (c.id === active.id ? " on" : "") + '" data-card="' + esc(c.id) + '"><span class="dotc" style="background:' + esc(CC.themeOf(c).solid) + '"></span>' + esc(c.name || "Untitled") + "</button>";
     }).join("") + '<button class="cs add" id="cs-add">' + I.plus + ' New</button></div>' : "";
     view.innerHTML =
       '<div class="topbar"><h1>My Cards</h1><span class="sp"></span><button class="ic-btn" id="add-card" aria-label="New card">' + I.plus + '</button></div>' +
@@ -151,10 +141,25 @@
         var a = b.getAttribute("data-act");
         if (a === "share") go("/share/" + active.id);
         else if (a === "edit") location.href = "builder.html?id=" + active.id;
-        else if (a === "stats") { CC.isPro() ? toast("Views 128 · Saves 34 · Taps 71") : toast("Card analytics is a Pro feature"); }
+        else if (a === "stats") showStats(active);
       });
     });
     wireInstallHint();
+  }
+
+  /* Stats: the card's own counters from the account (auth.js cardStats, Pro only).
+     Nothing is shown that the server did not return. */
+  function showStats(card) {
+    if (!window.CCAuth || !CCAuth.cardStats) { toast("Card analytics is a Pro feature"); return; }
+    CCAuth.init().then(function (p) {
+      if (!p || !CCAuth.isPro()) { toast("Card analytics is a Pro feature"); return; }
+      CCAuth.cardStats().then(function (r) {
+        var s = (r.data || []).filter(function (x) { return x && x.slug === card.id; })[0];
+        if (r.error) toast("Couldn\u2019t load the numbers \u2014 try again");
+        else if (!s) toast("No numbers yet \u2014 share the card to start counting");
+        else toast("Views " + Number(s.views) + " \u00b7 Saves " + Number(s.saves) + " \u00b7 Leads " + Number(s.leads));
+      });
+    });
   }
 
   /* ---- Share ---- */
@@ -196,53 +201,15 @@
     });
   }
 
-  /* ---- Scanner ---- */
-  var SCAN_POOL = [
-    { name: "Maya Feldman", title: "Product Lead", company: "Tavor Labs", email: "maya@tavorlabs.com", phone: "+1 555 0182" },
-    { name: "Daniel Roth", title: "Founder & CEO", company: "Brightside", email: "daniel@brightside.io", phone: "+1 555 0177" },
-    { name: "Sara Lindqvist", title: "Head of Growth", company: "Northpeak", email: "sara@northpeak.co", phone: "+1 555 0164" },
-    { name: "Omar Haddad", title: "CTO", company: "Cinder", email: "omar@cinder.dev", phone: "+1 555 0190" }
-  ];
-  var scanMode = "card";
-  function screenScan() {
-    view.innerHTML =
-      '<div class="scanner">' +
-        '<div class="topbar on-dark"><h1>Scan</h1></div>' +
-        '<div class="scan-stage" id="stage">' +
-          '<video id="cam" playsinline muted></video>' +
-          '<div class="scan-fallback" id="fb" hidden><div class="em-ic">' + I.scan + '</div><b style="color:#fff">Camera preview</b><div style="margin-top:6px">Live camera needs the app served over HTTPS or installed.<br>Tap the shutter to simulate a scan.</div></div>' +
-          '<div class="reticle"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>' +
-          '<div class="scan-hint">Point at a business card, badge or QR code</div>' +
-        '</div>' +
-        '<div class="scan-mode" id="modes">' +
-          '<button class="sm' + (scanMode === "card" ? " on" : "") + '" data-m="card">Card</button>' +
-          '<button class="sm' + (scanMode === "qr" ? " on" : "") + '" data-m="qr">QR</button>' +
-          '<button class="sm' + (scanMode === "badge" ? " on" : "") + '" data-m="badge">Badge</button>' +
-        '</div>' +
-        '<div class="scan-bar"><button class="btn btn-ghost" id="manual" style="color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)">Enter manually</button><button class="shutter" id="shot" aria-label="Capture"></button><span style="width:96px"></span></div>' +
-      '</div>';
-    var vid = view.querySelector("#cam"), fb = view.querySelector("#fb");
-    startCamera(vid, function () { vid.style.display = "none"; fb.hidden = false; });
-    view.querySelectorAll("#modes .sm").forEach(function (b) { b.addEventListener("click", function () { scanMode = b.getAttribute("data-m"); view.querySelectorAll("#modes .sm").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); }); });
-    view.querySelector("#manual").addEventListener("click", function () { stopCamera(); go("/contact/new"); });
-    view.querySelector("#shot").addEventListener("click", function () {
-      var p = SCAN_POOL[Math.floor(Math.random() * SCAN_POOL.length)];
-      var c = CC.blankContact(); c.name = p.name; c.title = p.title; c.company = p.company; c.email = p.email; c.phone = p.phone; c.source = scanMode === "qr" ? "qr" : "scan"; c.tags = ["New"];
-      sessionStorage.setItem("cc_scan", JSON.stringify(c));
-      stopCamera(); toast("Scanned — review the details"); go("/contact/new");
-    });
-  }
-
   /* ---- Contacts ---- */
   function screenContacts() {
-    CC.seedContacts();
     var all = CC.contacts(), q = (prefs().csearch || "");
     function rows(list) {
-      if (!list.length) return '<div class="empty" style="padding:48px 28px"><div class="em-ic">' + I.contacts + '</div><h2>No contacts yet</h2><p>Scan a card or add one manually — they\'ll show up here.</p></div>';
+      if (!list.length) return '<div class="empty" style="padding:48px 28px"><div class="em-ic">' + I.contacts + '</div><h2>No contacts yet</h2><p>Add the people you meet — they\'ll show up here.</p></div>';
       return '<div class="list">' + list.map(function (c) {
         var sub = [c.title, c.company].filter(Boolean).join(" · ");
         var tags = (c.tags || []).slice(0, 2).map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("");
-        return '<button class="row" data-id="' + c.id + '">' + avatarHTML(null, c.name) +
+        return '<button class="row" data-id="' + esc(c.id) + '">' + avatarHTML(null, c.name) +
           '<div class="tx"><b>' + esc(c.name || "Unknown") + "</b><span>" + esc(sub) + "</span>" + (tags ? '<div class="tags">' + tags + "</div>" : "") + "</div>" +
           '<div class="meta">' + esc(CC.ago(c.met)) + "</div></button>";
       }).join("") + "</div>";
@@ -310,12 +277,11 @@
   /* ---- Contact edit / new ---- */
   function screenContactEdit(id) {
     var c, isNew = !id;
-    if (isNew) { var scanned = sessionStorage.getItem("cc_scan"); sessionStorage.removeItem("cc_scan"); c = scanned ? JSON.parse(scanned) : CC.blankContact(); }
+    if (isNew) { c = CC.blankContact(); }
     else { c = CC.getContact(id); if (!c) { go("/contacts"); return; } c = JSON.parse(JSON.stringify(c)); }
     function f(id2, label, val, ph, type) { return '<div class="m-field"><label for="' + id2 + '">' + label + '</label><input class="m-input" id="' + id2 + '" type="' + (type || "text") + '" placeholder="' + (ph || "") + '" value="' + esc(val || "") + '"></div>'; }
     view.innerHTML =
       '<div class="topbar"><button class="ic-btn back" data-back>' + I.back + '</button><h1>' + (isNew ? "New contact" : "Edit") + '</h1></div>' +
-      (isNew && c.name ? '<div class="install-hint" style="margin-top:14px">' + I.bolt + ' Captured from your scan — check the details and save.</div>' : '') +
       '<div style="padding-top:6px"></div>' +
       f("e-name", "Name", c.name, "Full name") + f("e-title", "Job title", c.title, "Head of Sales") + f("e-co", "Company", c.company, "Company") +
       f("e-email", "Email", c.email, "name@company.com", "email") + f("e-phone", "Phone", c.phone, "+1 555 0100", "tel") + f("e-web", "Website", c.website, "company.com") +
@@ -334,22 +300,18 @@
   /* ---- Settings ---- */
   function screenSettings() {
     var u = CC.user(), pro = CC.isPro(), p = prefs();
-    function tog(key, ic, label) {
-      return '<div class="set-row" data-tog="' + key + '"><span class="ic">' + ic + '</span><span class="lab">' + label + '</span>' +
-        '<div class="switch' + (p[key] ? " on" : "") + '"><span class="kn"></span></div></div>';
-    }
     var profile = u ?
       '<div class="profile">' + avatarHTML(null, u.name || u.email) + '<div class="tx"><b>' + esc(u.name || u.email.split("@")[0]) + '</b><span>' + esc(u.email) + '</span><br><span class="plan-chip2' + (pro ? "" : " free") + '">' + (pro ? "PRO" : "FREE") + '</span></div></div>'
       : '<div class="profile">' + avatarHTML(null, "Guest") + '<div class="tx"><b>Guest</b><span>Create a free account to sync</span></div></div>' +
         '<div class="m-field"><input class="m-input" id="si-email" type="email" placeholder="you@company.com"></div>' +
         '<div class="stack-btns" style="padding-top:0"><button class="btn btn-primary" id="si-go">Create free account</button></div>';
     var upgrade = pro ?
-      '<div class="up-card"><span class="pp">PRO</span><h3>You\'re on Pro 🎉</h3><p>All premium design tools, branded QR, multiple cards & analytics are unlocked.</p></div>'
-      : '<div class="up-card"><span class="pp">PRO</span><h3>Upgrade to CompanyCard Pro</h3><p>Cover images, custom & brand colours, branded QR, multiple cards and analytics.</p><a class="btn" href="checkout.html?return=' + encodeURIComponent("mobile.html#/settings") + '">Upgrade — from $3.99/mo</a></div>';
+      '<div class="up-card"><span class="pp">PRO</span><h3>You\'re on Pro 🎉</h3><p>Premium design tools, branded QR, multiple cards, the lead form and card analytics are unlocked \u2014 and your card carries no CompanyCard credit.</p></div>'
+      : '<div class="up-card"><span class="pp">PRO</span><h3>Upgrade to CompanyCard Pro</h3><p>Cover images, custom & brand colours, branded QR, multiple cards, a lead form and card analytics.</p><a class="btn" href="checkout.html?return=' + encodeURIComponent("mobile.html#/settings") + '">Upgrade — from $3.99/mo</a></div>';
     view.innerHTML =
       '<div class="topbar"><h1>Settings</h1></div>' + profile + upgrade +
       '<div class="section-h">Sharing</div><div class="set-group">' +
-        tog("sign", I.sign, "Email signature") +
+        '<button class="set-row" data-nav="signature.html"><span class="ic">' + I.sign + '</span><span class="lab">Email signature</span><span class="chev">' + I.chev + '</span></button>' +
       '</div>' +
       '<div class="section-h">Account</div><div class="set-group">' +
         '<button class="set-row" data-nav="builder.html"><span class="ic">' + I.edit + '</span><span class="lab">Edit my card</span><span class="chev">' + I.chev + '</span></button>' +
@@ -361,7 +323,6 @@
       '<div class="muted-foot">CompanyCard · v1.0 · One tap. Every connection.</div>';
     var siGo = view.querySelector("#si-go");
     if (siGo) siGo.addEventListener("click", function () { var em = view.querySelector("#si-email").value.trim(); if (!em) { toast("Enter your email"); return; } CC.signup(em, em.split("@")[0], "email"); toast("Account created"); screenSettings(); });
-    view.querySelectorAll("[data-tog]").forEach(function (r) { r.addEventListener("click", function () { var k = r.getAttribute("data-tog"); setPref(k, !prefs()[k]); r.querySelector(".switch").classList.toggle("on"); toast(prefs()[k] ? "Enabled (demo)" : "Disabled"); }); });
     view.querySelectorAll("[data-nav]").forEach(function (r) { r.addEventListener("click", function () { location.href = r.getAttribute("data-nav"); }); });
     var so = view.querySelector("#signout"); if (so) so.addEventListener("click", function () { CC.signOut(); toast("Signed out"); screenSettings(); });
     var ir = view.querySelector("#install-row"); if (ir) ir.addEventListener("click", function () {
@@ -383,12 +344,11 @@
   /* ---------- router ---------- */
   function parseRoute() { var h = location.hash.slice(1) || "/cards"; var q = "", qi = h.indexOf("?"); if (qi >= 0) { q = h.slice(qi + 1); h = h.slice(0, qi); } return { path: h, query: q }; }
   function router() {
-    stopCamera();
     var r = parseRoute(), p = r.path;
+    if (p === "/scan") { location.replace("#/contact/new"); return; }   /* old home-screen shortcuts */
     if (location.search.indexOf("upgraded=1") >= 0 || r.query.indexOf("upgraded=1") >= 0) { setTimeout(function () { toast("Welcome to Pro 🎉"); }, 300); if (location.search) history.replaceState(null, "", "mobile.html#" + p); }
     view.scrollTop = 0;
     if (p === "/" || p === "/cards") screenCards();
-    else if (p === "/scan") screenScan();
     else if (p === "/contacts") screenContacts();
     else if (p === "/settings") screenSettings();
     else if (p.indexOf("/share/") === 0) screenShare(p.slice(7));

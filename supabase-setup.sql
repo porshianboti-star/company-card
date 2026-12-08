@@ -114,7 +114,14 @@ create policy cards_admin_select on public.cards
   for select using (company_id = public.my_company() and public.my_role() = 'admin');
 drop policy if exists cards_admin_update on public.cards;
 create policy cards_admin_update on public.cards
-  for update using (company_id = public.my_company() and public.my_role() = 'admin');
+  for update using (company_id = public.my_company() and public.my_role() = 'admin')
+  -- the new row's owner must be a member of the card's company: without a WITH
+  -- CHECK an admin could hand a card to a user of another company (cc-003, 2026-12-08)
+  with check (
+    company_id = public.my_company() and public.my_role() = 'admin'
+    and exists (select 1 from public.profiles p
+                where p.id = cards.owner_id and p.company_id = cards.company_id)
+  );
 drop policy if exists cards_admin_delete on public.cards;
 create policy cards_admin_delete on public.cards
   for delete using (company_id = public.my_company() and public.my_role() = 'admin');

@@ -71,16 +71,32 @@
     return sb.auth.getSession().then(function (r) {
       A.session = (r.data && r.data.session) || null;
       if (!A.session) return null;
-      return sb.from("profiles").select("id, company_id, role, full_name, email, companies(name)")
+      return sb.from("profiles").select("id, company_id, role, full_name, email, plan, companies(name)")
         .eq("id", A.session.user.id).single()
         .then(function (p) {
           if (p.error || !p.data) return null;
           A.profile = p.data;
           A.company = p.data.companies || null;
+          syncPlan(A.profile);
           return A.profile;
         });
     });
   };
+
+  /* The plan lives on the account (profiles.plan), but product.js reads it from
+     this browser (cc_user_v1.pro), so a Pro account looked free on a second
+     device. This copies Pro down to the browser. It never takes Pro away and
+     never writes to the account — checkout is the only place that does. */
+  function syncPlan(p) {
+    try {
+      if (!p || p.plan !== "pro" || !window.CC || !CC.user) return;
+      var u = CC.user() || { email: p.email || "", name: p.full_name || "", via: "email", since: Date.now() };
+      if (u.pro === true) return;
+      u.pro = true; if (!u.plan) u.plan = "account";
+      CC.saveUser(u);
+    } catch (e) { /* storage blocked: the page still works as free */ }
+  }
+  A.isPro = function () { return !!(A.profile && A.profile.plan === "pro"); };
 
   /* keep the query (e.g. checkout.html?plan=pro&coupon=WELCOME30) so it survives the sign-in round trip; login.html validates it */
   function here() { return (location.pathname.split("/").pop() || "dashboard.html") + location.search; }
@@ -229,7 +245,45 @@
   /* Mark the current user's plan (called when the fake payment completes). */
   A.setPlan = function (plan) {
     if (MODE !== "supabase" || !A.session) return Promise.resolve(null);
-    return sb.from("profiles").update({ plan: plan || "pro" }).eq("id", A.session.user.id);
+    return sb.from("profiles").update({ plan: plan || "pro" }).eq("id", A.session.user.id)
+      .then(function (r) { if (r && !r.error && A.profile) A.profile.plan = plan || "pro"; return r; });
+  };
+
+  /* ---------- Pro: counters and leads (supabase/cc-003-leads-and-card-stats.sql) ----------
+     Both resolve to { data: [...] } and never reject. cardStats is empty for a
+     free account (the function answers Pro only). leads is the signed-in
+     owner's own rows — the database enforces that, not this file — read in
+     pages because PostgREST returns at most 1000 rows per request. */
+  A.cardStats = function () {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ data: [] });
+    return sb.rpc("cc_my_card_stats").then(
+      function (r) { return { data: (r && !r.error && Array.isArray(r.data)) ? r.data : [], error: (r && r.error) || null }; },
+      function () { return { data: [], error: { message: "network" } }; });
+  };
+  A.leads = function () {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ data: [] });
+    var all = [], PAGE = 1000, MAX_PAGES = 6;
+    function page(i) {
+      return sb.from("card_leads").select("id, card_slug, name, email, phone, company, note, created_at")
+        .order("created_at", { ascending: false }).order("id", { ascending: false })
+        .range(i * PAGE, i * PAGE + PAGE - 1)
+        .then(function (r) {
+          if (!r || r.error || !Array.isArray(r.data)) return { data: all, error: (r && r.error) || { message: "failed" } };
+          all = all.concat(r.data);
+          return (r.data.length === PAGE && i + 1 < MAX_PAGES) ? page(i + 1) : { data: all, error: null };
+        });
+    }
+    return page(0).then(null, function () { return { data: all, error: { message: "network" } }; });
+  };
+  A.deleteLead = function (id) {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ error: { message: "Not signed in" } });
+    return sb.from("card_leads").delete().eq("id", id).then(null, function () { return { error: { message: "network" } }; });
+  };
+
+  /* Every lead of this account at once - the way out when a form was flooded. */
+  A.deleteAllLeads = function () {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ error: { message: "Not signed in" } });
+    return sb.from("card_leads").delete().eq("owner_id", A.session.user.id).then(null, function () { return { error: { message: "network" } }; });
   };
 
   /* Every card + owner of my company (admin only — server enforces). */
@@ -264,8 +318,18 @@
     if (!A.enabled || !A.session || !window.CC) return Promise.resolve();
     return A.myCards().then(function (r) {
       if (r.error || !r.data) return;
+      /* Server rows are copied into this browser and never pushed back from here:
+         the copy goes through the plain local save, under the row's own slug. A
+         row whose data.id named a different card would otherwise be upserted
+         over that card on every page load. */
+      var put = A._localSave || window.CC.save;
       r.data.forEach(function (row) {
-        if (row.data && row.data.id) { window.CC.save(row.data); if (window.CC.markSynced) window.CC.markSynced(row.slug || row.data.id, true); }
+        if (!row || !row.slug || !row.data || typeof row.data !== "object" || Array.isArray(row.data)) return;
+        var d = {}, k;
+        for (k in row.data) if (Object.prototype.hasOwnProperty.call(row.data, k)) d[k] = row.data[k];
+        d.id = row.slug;
+        put(d);
+        if (window.CC.markSynced) window.CC.markSynced(row.slug, true);
       });
     });
   };
@@ -273,9 +337,10 @@
   document.addEventListener("DOMContentLoaded", function () {
     if (!A.enabled || !window.CC) return;
     var save = window.CC.save, remove = window.CC.remove;
+    A._localSave = save;
     window.CC.save = function (card) { save(card); A.pushCard(card); };
     window.CC.remove = function (id) { remove(id); A.deleteCard(id); };
-    A.init().then(function (p) { if (p) A.syncLocal(); });
+    A.init().then(function (p) { if (p) { syncPlan(p); A.syncLocal(); } });
   });
 
   /* ---------- sign-out buttons ---------- */

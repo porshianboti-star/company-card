@@ -71,6 +71,12 @@
 
     if (!slug || !cfg.supabaseUrl || !cfg.supabaseAnonKey) { notPublic(); return; }
 
+    /* Asked in parallel with the card itself: is the owner on Pro (no credit
+       under the card) and is the lead form on — and, for a real visitor, one
+       view on the owner's counter. Resolves to null on any failure. */
+    var count = CCView.shouldCount(slug);
+    var flagsP = CCView.cardFlags(slug, count);
+
     fetch(cfg.supabaseUrl + "/rest/v1/cards?slug=eq." + encodeURIComponent(slug) + "&select=data,updated_at&limit=1", {
       headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey, Accept: "application/json" }
     })
@@ -82,7 +88,7 @@
         /* Rows may predate fields the renderer expects; fill them from a blank
            card. The id is forced to the slug so every link built from this card
            (vCard back-link, in-card QR) is the stable /c/<slug> URL. */
-        var card = Object.assign(CC.blank(), row.data, { id: slug });
+        var card = CC.cleanCard(Object.assign(CC.blank(), row.data, { id: slug }));
         var url = CC.PUBLIC_BASE + encodeURIComponent(slug);
         CC.markSynced(slug, true);
 
@@ -108,7 +114,13 @@
         var s = document.createElement("script"); s.type = "application/ld+json";
         s.textContent = JSON.stringify(ld); document.head.appendChild(s);
 
-        CCView.show(view, card, { qrUrl: url, source: "public_card", pageLocation: "/c" });
+        /* The credit is held back until the plan is known, so a Pro card never
+           flashes it. After 3 s without an answer the page settles as the free
+           one; a late answer still removes the credit and adds the form. */
+        var shown = CCView.show(view, card, { qrUrl: url, source: "public_card", pageLocation: "/c", slug: slug, count: count, pending: true });
+        var settled = false;
+        flagsP.then(function (f) { settled = true; shown.setFlags(f); });
+        setTimeout(function () { if (!settled) shown.setFlags(null); }, 3000);
       })
       .catch(function () { notPublic("We couldn't load this card right now. Please try again in a moment."); });
   })();

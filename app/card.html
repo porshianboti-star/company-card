@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body class="viewer">
   <div class="wrap">
@@ -41,22 +41,30 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
-<script src="product.js"></script>
-<script src="card-view.js"></script>
+<script src="auth.js?v=12"></script>
+<script src="product.js?v=12"></script>
+<script src="card-view.js?v=12"></script>
   <script>
   (function () {
     var view = document.getElementById("view");
     var card = null;
     var h = location.hash || "";
     var m = h.match(/c=([^&]+)/);
+    var own = false;
     if (m) card = CC.decode(m[1]);
-    if (!card) { var id = new URLSearchParams(location.search).get("id"); if (id) card = CC.get(id); }
-    if (!card || !card.name) { CCView.empty(view); return; }
+    if (!card) { var id = new URLSearchParams(location.search).get("id"); if (id) { card = CC.get(id); own = !!card; } }
+    if (!card || typeof card !== "object" || !card.name) { CCView.empty(view); return; }
+    card = CC.cleanCard(card);
     document.title = card.name + " — CompanyCard";
+    /* ?id= is the owner previewing a card from their own browser: show it the way
+       their plan publishes it (Pro: no credit, lead form if switched on). A card
+       that arrives inside the link (#c=) cannot prove a plan, so it is always the
+       free page. Nothing is counted here — counters belong to /c/<slug>. */
+    var flags = own ? { pro: CC.isPro(), lead_form: CC.isPro() && card.leadForm === true } : null;
+    var slug = own && CC.isSynced(card) ? card.id : "";
     /* Everything around the card (QR panel, credit link, Save handler, GA4) is
        CCView — shared with c.html so the two public pages cannot drift. */
-    CCView.show(view, card, { qrUrl: location.href, qrFallback: CC.shareUrl(card, true), source: "shared_card", pageLocation: "/app/card" });
+    CCView.show(view, card, { qrUrl: location.href, qrFallback: CC.shareUrl(card, true), source: "shared_card", pageLocation: "/app/card", flags: flags, slug: slug, count: false });
   })();
   </script>
 <script src="../assets/analytics.js"></script>

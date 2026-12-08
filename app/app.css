@@ -154,6 +154,17 @@ textarea.inp { resize: vertical; min-height: 64px; }
 .ctile .mini .mt { text-align: center; padding: 8px 14px 0; }
 .ctile .mini .mt b { color: var(--ink); font-family: var(--font-display); }
 .ctile .mini .mt span { display: block; color: var(--slate-500); font-size: .82rem; }
+/* per-card counters (Pro) */
+.ctile .cstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; min-height: 66px; border-top: 1px solid var(--slate-100); }
+.ctile .cstats > div { padding: 10px 6px 9px; text-align: center; }
+.ctile .cstats > div + div { border-left: 1px solid var(--slate-100); }
+.ctile .cstats b { display: block; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ctile .cstats span { display: block; font-size: .72rem; color: var(--slate-500); margin-top: 2px; }
+.ctile .cstats i { display: block; font-style: normal; font-size: .66rem; color: var(--slate-400); margin-top: 2px; white-space: nowrap; }
+.ctile .cstats.locked { display: flex; align-items: center; justify-content: center; }
+.ctile .cstats.locked a { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 600; color: var(--slate-500); padding: 8px 10px; border-radius: 10px; }
+.ctile .cstats.locked a:hover { color: var(--indigo-600); background: var(--slate-50); }
+.ctile .cstats .cstats-none { grid-column: 1 / -1; align-self: center; margin: 0; padding: 8px 14px; text-align: center; font-size: .78rem; color: var(--slate-400); }
 .ctile .ops { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--slate-100); }
 .ctile .ops .btn { flex: 1; padding: 9px; font-size: .85rem; }
 .ctile .ops .ic { flex: 0 0 auto; width: 38px; padding: 0; display: grid; place-items: center; }
@@ -178,6 +189,17 @@ textarea.inp { resize: vertical; min-height: 64px; }
 /* The dense-QR warning sits UNDER a rendered code rather than replacing it, so it
    must not carry the 30px block padding meant for the replacement message. */
 .cc-qr-fallback.is-note { padding: 8px 4px 0; font-size: .78rem; line-height: 1.4; max-width: 220px; margin: 0 auto; }
+/* lead form under the card (Pro) */
+.viewer .lead-card { margin-top: 18px; background: #fff; border-radius: 22px; box-shadow: var(--shadow-sm); padding: 16px; }
+.viewer .lead-form { padding: 6px 6px 4px; }
+.viewer .lead-form h3 { font-size: 1.05rem; margin: 14px 0 12px; }
+.viewer .lead-form .inp { margin-bottom: 12px; }
+.viewer .lead-form label.fl { margin-top: 2px; }
+.viewer .lead-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.viewer .lead-err { color: #B91C1C; font-size: .88rem; margin: 0 0 12px; }
+.viewer .lead-note { color: var(--slate-500); font-size: .78rem; line-height: 1.45; margin: 12px 0 0; text-align: center; }
+.viewer .lead-note a { color: var(--indigo-600); text-decoration: underline; }
+.viewer .lead-done { color: var(--ink); font-weight: 600; text-align: center; margin: 0; padding: 10px 6px; }
 .viewer .made { margin-top: 20px; text-align: center; }
 .viewer .made a { display: inline-flex; align-items: center; gap: 8px; }
 
@@ -687,3 +709,38 @@ body.is-pro .pro-pill, body.is-pro .pro-lock { display:none; }
 .email-prefs .ep-status { margin:8px 0 0 27px; min-height:1.2em; font-size:.84rem; color:var(--slate-500,#64748B); }
 .ep-wrap { padding-top:0; }
 .ep-wrap .email-prefs { margin-top:8px; }
+
+/* ---------- Dashboard: leads (Pro) ---------- */
+.leads { margin-top: 44px; }
+.leads[hidden] { display: none; }
+.leads-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.leads-head h2 { font-size: 1.25rem; display: flex; align-items: center; gap: 9px; }
+.leads-head p { color: var(--slate-500); font-size: .9rem; margin: 3px 0 0; }
+.leads-head .btn { display: inline-flex; align-items: center; gap: 8px; }
+.leads-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.leads-n:empty { display: none; }
+.leads-n { font-family: var(--font-body, inherit); font-size: .72rem; font-weight: 700; color: var(--indigo-600); background: var(--indigo-50); border-radius: 999px; padding: 2px 9px; }
+.leads-empty { border: 1px dashed var(--slate-200); border-radius: 16px; padding: 22px; color: var(--slate-500); font-size: .92rem; margin: 0; background: #fff; }
+.leads-more { color: var(--slate-500); font-size: .84rem; margin: 12px 4px 0; }
+.leads-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--slate-100); border-radius: 16px; background: #fff; box-shadow: var(--shadow-sm); overflow: hidden; }
+.leads-list li { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(180px, 1.3fr) minmax(0, 2fr) 128px 38px; gap: 16px; align-items: center; padding: 12px 14px 12px 18px; font-size: .88rem; }
+.leads-list li + li { border-top: 1px solid var(--slate-100); }
+.leads-list b { display: block; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.leads-list .l-who span { display: block; color: var(--slate-500); font-size: .8rem; overflow-wrap: anywhere; }
+.leads-list .l-contact a { display: block; color: var(--indigo-600); overflow-wrap: anywhere; }
+.leads-list .l-contact a:hover { text-decoration: underline; }
+.leads-list .l-note { color: var(--slate-600); white-space: pre-line; overflow-wrap: anywhere; }
+.leads-list .l-meta span { display: block; color: var(--slate-500); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leads-list .l-meta span + span { color: var(--slate-400); font-size: .74rem; }
+.leads-list .btn.ic { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; color: var(--slate-400); }
+.leads-list .btn.ic:hover { color: #B91C1C; }
+.leads-list .btn.ic svg { width: 17px; height: 17px; }
+@media (max-width: 860px) {
+  .leads-list li { grid-template-columns: 1fr 38px; gap: 6px 12px; align-items: start; padding: 14px; }
+  .leads-list li > div { grid-column: 1; }
+  .leads-list li > .btn.ic { grid-column: 2; grid-row: 1; }
+  .leads-list .l-meta span { display: inline; }
+  .leads-list .l-meta span + span::before { content: " \00b7 "; }
+}
+/* QR download under the share QR */
+.modal-box .qr-dl { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -6px 0 12px; font-size: .88rem; }

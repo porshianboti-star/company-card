@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 
@@ -53,6 +53,19 @@
     </a>
   </div>
   <div id="list"></div>
+
+  <!-- Leads (Pro): what visitors sent through the form on a card. Filled by the
+       script below from public.card_leads; hidden for free accounts. -->
+  <section class="leads" id="leads" hidden aria-labelledby="leads-title">
+    <div class="leads-head">
+      <div>
+        <h2 id="leads-title">Leads <span class="leads-n" id="leads-n"></span></h2>
+        <p>People who sent you their details from your card.</p>
+      </div>
+      <div class="leads-actions"><button class="btn btn-ghost" id="leads-csv" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Export CSV</button><button class="btn btn-ghost" id="leads-clear" type="button" disabled>Delete all</button></div>
+    </div>
+    <div id="leads-body"></div>
+  </section>
   <section class="email-prefs" data-email-prefs hidden aria-labelledby="ep-title">
     <h2 id="ep-title">Email preferences</h2>
     <label class="ep-row" for="ep-mkt"><input type="checkbox" id="ep-mkt"><span>Send me CompanyCard tips and occasional offers by email. Unsubscribe anytime.</span></label>
@@ -67,6 +80,7 @@
     <h3 id="share-modal-title">Share this card</h3>
     <p class="sub">Scan the code or copy the link.</p>
     <div class="qrbox" id="share-qr"></div>
+    <button class="btn btn-ghost btn-block qr-dl" id="dl-qr" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download QR code (PNG)</button>
     <p class="sub" id="qr-note" hidden style="color:var(--indigo-600)">QR opens a lite version; the copied link includes photos.</p>
     <div class="share-link">
       <input class="inp" id="share-url" type="text" readonly>
@@ -99,10 +113,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=12"></script>
 <script src="email-prefs.js"></script>
 <script>CCAuth.guard("admin");</script>
-<script src="product.js"></script>
+<script src="product.js?v=12"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -125,31 +139,131 @@
     }
     var grid = document.createElement("div"); grid.className = "cards-grid";
     cards.forEach(function (c) {
+      c = CC.cleanCard(c);   /* a stored card is data: one malformed row must not stop the list from drawing */
       var t = CC.themeOf(c), tbg = CC.bgOf(c);
-      var av = c.photo ? '<img src="' + c.photo + '" alt="">' : CC.initials(c.name);
+      var id = CC.esc(c.id), photo = CC.safeImg(c.photo);
+      var av = photo ? '<img src="' + CC.esc(photo) + '" alt="">' : CC.esc(CC.initials(c.name));
       var sub = [c.title, c.company].filter(Boolean).map(CC.esc).join(" · ") || "&nbsp;";
       var n = (c.fields || []).filter(function (f) { return (f.value || "").trim(); }).length;
       var tile = document.createElement("div"); tile.className = "ctile";
       tile.innerHTML =
-        '<div class="mini"><div class="mc" style="background:' + tbg.grad + '"></div>' +
-        '<div class="ma" style="background:' + (c.photo ? "#fff" : t.grad) + '">' + av + '</div>' +
+        '<div class="mini"><div class="mc" style="background:' + CC.esc(tbg.grad) + '"></div>' +
+        '<div class="ma" style="background:' + CC.esc(photo ? "#fff" : t.grad) + '">' + av + '</div>' +
         '<div class="mt"><b>' + CC.esc(c.name || "Untitled") + '</b><span>' + sub + '</span>' +
         '<span style="margin-top:4px;color:var(--slate-400);font-size:.78rem">' + n + ' link' + (n === 1 ? "" : "s") + '</span></div></div>' +
+        '<div class="cstats" data-stats="' + id + '"></div>' +
         '<div class="ops">' +
-        '<a class="btn btn-ghost" href="card.html?id=' + c.id + '">Open</a>' +
-        '<a class="btn btn-ghost" href="builder.html?id=' + c.id + '">Edit</a>' +
-        '<button class="btn btn-ghost ic" type="button" data-share="' + c.id + '" aria-label="Share">' + ICON.share + '</button>' +
-        '<button class="btn btn-ghost ic" type="button" data-del="' + c.id + '" aria-label="Delete">' + ICON.del + '</button>' +
+        '<a class="btn btn-ghost" href="card.html?id=' + encodeURIComponent(c.id) + '">Open</a>' +
+        '<a class="btn btn-ghost" href="builder.html?id=' + encodeURIComponent(c.id) + '">Edit</a>' +
+        '<button class="btn btn-ghost ic" type="button" data-share="' + id + '" aria-label="Share">' + ICON.share + '</button>' +
+        '<button class="btn btn-ghost ic" type="button" data-del="' + id + '" aria-label="Delete">' + ICON.del + '</button>' +
         '</div>';
       grid.appendChild(tile);
     });
     list.innerHTML = ""; list.appendChild(grid);
+    paintStats();
+  }
+
+  /* ---------- Pro: counters per card + leads ----------
+     The numbers and the rows come from the account (auth.js cardStats / leads),
+     so "Pro" here is the account's plan, not this browser's flag. Every value
+     that came from a visitor is written with CC.esc — a lead is text typed by
+     a stranger. */
+  var pro = null /* unknown until the profile loads */, stats = null, leads = null, shareCard = null;
+  function num(n) { n = Number(n); return isFinite(n) ? n.toLocaleString("en-US") : "0"; }
+  function paintStats() {
+    var slots = list.querySelectorAll("[data-stats]");
+    for (var i = 0; i < slots.length; i++) {
+      var el = slots[i], cid = el.getAttribute("data-stats");
+      if (pro === null || (pro && stats === null)) { el.className = "cstats"; el.innerHTML = ""; continue; }
+      if (!pro) {
+        el.className = "cstats locked";
+        el.innerHTML = '<a href="checkout.html?feat=analytics&amp;return=dashboard.html">Views, saves and leads <span class="pro-pill sm">PRO</span></a>';
+        continue;
+      }
+      var s = stats[cid];
+      el.className = "cstats";
+      if (!s) { el.innerHTML = '<p class="cstats-none">Counting starts once the card is saved to your account.</p>'; continue; }
+      el.innerHTML = [["views", s.views, s.views_30d], ["saves", s.saves, s.saves_30d], ["leads", s.leads, s.leads_30d]].map(function (r) {
+        return '<div><b>' + num(r[1]) + '</b><span>' + r[0] + '</span><i>' + num(r[2]) + ' in 30 days</i></div>';
+      }).join("");
+    }
+  }
+  function cardName(slug) { var c = CC.get(slug); return (c && c.name) || slug || ""; }
+  function when(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+  function paintLeads() {
+    var sec = $("leads"), body = $("leads-body");
+    if (!pro || leads === null) { sec.hidden = true; return; }
+    sec.hidden = false;
+    $("leads-n").textContent = leads.length ? String(leads.length) : "";
+    $("leads-csv").disabled = !leads.length;
+    $("leads-clear").disabled = !leads.length;
+    if (!leads.length) {
+      body.innerHTML = '<p class="leads-empty">No leads yet. Switch on <b>Show a contact form</b> in a card\u2019s editor, and people who open the card can send you their details.</p>';
+      return;
+    }
+    /* the page shows the newest SHOWN; the CSV always carries every lead */
+    var SHOWN = 200, more = leads.length > SHOWN
+      ? '<p class="leads-more">Showing the newest ' + SHOWN + ' of ' + num(leads.length) + '. Export CSV has all of them.</p>' : '';
+    body.innerHTML = '<ul class="leads-list">' + leads.slice(0, SHOWN).map(function (l) {
+      var contact = [];
+      /* the address is percent-encoded: "a@b.co?bcc=x" must stay an address, not become mail headers */
+      if (l.email) contact.push('<a href="mailto:' + CC.esc(encodeURIComponent(String(l.email)).replace(/%40/g, "@")) + '">' + CC.esc(l.email) + '</a>');
+      if (l.phone) contact.push('<a href="tel:' + CC.esc(String(l.phone).replace(/[^\d+]/g, "")) + '">' + CC.esc(l.phone) + '</a>');
+      return '<li>' +
+        '<div class="l-who"><b>' + CC.esc(l.name) + '</b>' + (l.company ? '<span>' + CC.esc(l.company) + '</span>' : '') + '</div>' +
+        '<div class="l-contact">' + contact.join("") + '</div>' +
+        '<div class="l-note">' + (l.note ? CC.esc(l.note) : '') + '</div>' +
+        '<div class="l-meta"><span>' + CC.esc(when(l.created_at)) + '</span><span>' + CC.esc(cardName(l.card_slug)) + '</span></div>' +
+        '<button class="btn btn-ghost ic" type="button" data-lead-del="' + CC.esc(l.id) + '" aria-label="Delete this lead">' + ICON.del + '</button>' +
+        '</li>';
+    }).join("") + '</ul>' + more;
+  }
+  $("leads-body").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lead-del]"); if (!b) return;
+    var lid = b.getAttribute("data-lead-del");
+    if (!confirm("Delete this lead? This cannot be undone.")) return;
+    b.disabled = true;
+    CCAuth.deleteLead(lid).then(function (r) {
+      if (r && r.error) { b.disabled = false; toast("Couldn\u2019t delete \u2014 try again"); return; }
+      leads = (leads || []).filter(function (l) { return String(l.id) !== String(lid); });
+      paintLeads(); toast("Lead deleted");
+      CCAuth.cardStats().then(function (s) { if (!s.error) { stats = bySlug(s.data); paintStats(); } });
+    });
+  });
+  $("leads-clear").addEventListener("click", function () {
+    if (!leads || !leads.length) return;
+    if (!confirm("Delete all " + num(leads.length) + " leads? Export the CSV first if you want a copy. This cannot be undone.")) return;
+    var b = this; b.disabled = true;
+    CCAuth.deleteAllLeads().then(function (r) {
+      if (r && r.error) { b.disabled = false; toast("Couldn\u2019t delete \u2014 try again"); return; }
+      leads = []; paintLeads(); toast("All leads deleted");
+      CCAuth.cardStats().then(function (s) { if (!s.error) { stats = bySlug(s.data); paintStats(); } });
+    });
+  });
+  $("leads-csv").addEventListener("click", function () {
+    if (!leads || !leads.length) return;
+    CC.downloadText(CC.leadsCsv(leads), "companycard-leads-" + new Date().toISOString().slice(0, 10) + ".csv", "text/csv;charset=utf-8");
+    toast("CSV downloaded");
+  });
+  function bySlug(rows) { var m = {}; (rows || []).forEach(function (r) { if (r && r.slug) m[r.slug] = r; }); return m; }
+  function loadPro() {
+    if (!window.CCAuth || CCAuth.mode !== "supabase") { pro = false; paintStats(); return; }
+    CCAuth.init().then(function (p) {
+      if (!p) return;
+      pro = CCAuth.isPro();
+      renderAcct(); renderOffer(); paintStats(); paintLeads();
+      if (!pro) return;
+      CCAuth.cardStats().then(function (r) { stats = bySlug(r.data); paintStats(); });
+      CCAuth.leads().then(function (r) { leads = r.data || []; paintLeads(); });
+    });
   }
 
   list.addEventListener("click", function (e) {
     var s = e.target.closest("[data-share]"), d = e.target.closest("[data-del]");
     if (s) {
       var c = CC.get(s.getAttribute("data-share")); if (!c) return;
+      shareCard = c;
       var full = CC.shareUrl(c); $("share-url").value = full;
       var note = $("qr-note"), ok = CC.qr($("share-qr"), full, 192);
       if (!ok) { CC.qr($("share-qr"), CC.shareUrl(c, true), 192); if (note) note.hidden = false; }
@@ -171,6 +285,12 @@
     else { document.execCommand("copy"); done(); }
   });
   CC.wireEmbedPanel(toast, "/app/dashboard");
+  $("dl-qr").addEventListener("click", function () {
+    var c = shareCard; if (!c) return;
+    var col = c.brandedQR && CC.isPro() ? CC.themeOf(c).solid : "";
+    if (CC.downloadQR(CC.shareUrl(c), c.name, col) || CC.downloadQR(CC.shareUrl(c, true), c.name, col)) toast("QR code downloaded");
+    else toast("This card is too long for a QR code \u2014 share the link instead");
+  });
 
   /* account chip + upgrade */
   function renderAcct() {
@@ -211,6 +331,7 @@
   renderAcct();
   renderOffer();
   render();
+  loadPro();
 })();
 </script>
 <script>

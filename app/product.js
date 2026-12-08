@@ -45,11 +45,12 @@
 
   /* Resolve a preset key OR a custom hex → { grad, solid } */
   CC._resolveColor = function (key, custom) {
+    custom = CC.safeColor(custom);
     if (key === "custom" && custom) {
       var c = custom;
       return { grad: "linear-gradient(135deg," + CC.shade(c, .18) + "," + c + "," + CC.shade(c, -.24) + ")", solid: c };
     }
-    return CC.themes[key] || CC.themes.indigo;
+    return (Object.prototype.hasOwnProperty.call(CC.themes, key) && CC.themes[key]) || CC.themes.indigo;
   };
   /* theme = the brand colour (name + icon accent) · bg = the card header background.
      Old cards have no `bg` → fall back to their theme so they look unchanged. */
@@ -166,6 +167,39 @@
   /* ---------- Helpers ---------- */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   CC.esc = esc;
+
+  /* ---------- Untrusted card data ----------
+     A card is not ours: on /c/<slug> it is a row any account can write, and on
+     card.html#c= it is whatever the link carries. Text is escaped where it is
+     written (esc above). These three cover what text-escaping cannot: values
+     that land inside a style="" attribute or a url(). A colour must be a hex
+     colour and an image must be an https URL or a base64 raster data URL —
+     anything else is dropped, so a quote, a bracket or a "javascript:" never
+     reaches the markup. CC.cleanCard returns a copy; it never edits the card. */
+  CC.safeColor = function (v) {
+    v = String(v == null ? "" : v).trim();
+    return /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v) ? v : "";
+  };
+  CC.safeImg = function (v) {
+    v = String(v == null ? "" : v).trim();
+    if (/^https:\/\/[^\s"'()<>\\]+$/i.test(v)) return v;
+    if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[a-z0-9+\/=]+$/i.test(v)) return v;
+    return "";
+  };
+  CC.cleanCard = function (card) {
+    var c = {}, k;
+    if (!card || typeof card !== "object") return CC.blank();
+    for (k in card) if (Object.prototype.hasOwnProperty.call(card, k)) c[k] = card[k];
+    c.photo = CC.safeImg(c.photo); c.cover = CC.safeImg(c.cover);
+    c.customColor = CC.safeColor(c.customColor); c.bgCustomColor = CC.safeColor(c.bgCustomColor);
+    c.saveColor = CC.safeColor(c.saveColor);
+    ["name", "title", "company", "tagline", "saveLabel"].forEach(function (f) { if (typeof c[f] !== "string") c[f] = ""; });
+    c.fields = (Array.isArray(c.fields) ? c.fields : []).filter(function (f) {
+      return f && typeof f === "object" && typeof f.value === "string" &&
+        Object.prototype.hasOwnProperty.call(CC.fieldTypes, f.type);
+    });
+    return c;
+  };
   CC.initials = function (name) { return (name || "").trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ""; }).join("").toUpperCase() || "CC"; };
   CC.uid = function () { return "c" + Math.random().toString(36).slice(2, 9); };
   CC.blank = function () { return { id: CC.uid(), tpl: "minimal", name: "", title: "", company: "", tagline: "", theme: "indigo", customColor: "", photo: "", cover: "", bg: "", bgCustomColor: "", shape: "rounded", showQR: false, brandedQR: false, iconColor: "original", iconStyle: "", showSave: true, saveLabel: "", saveColor: "", fields: [] }; };
@@ -321,7 +355,10 @@
     customColor: { label: "Custom colours",       hint: "Any hex colour + the full palette." },
     brandedQR:   { label: "Branded QR code",      hint: "Put your logo & colour in the QR." },
     fields:      { label: "Unlimited links",      hint: "More than " + 5 + " links on a card." },
-    multiCard:   { label: "Multiple cards",       hint: "Create more than one card." }
+    multiCard:   { label: "Multiple cards",       hint: "Create more than one card." },
+    leadForm:    { label: "Lead capture form",    hint: "Visitors send you their details from your card." },
+    analytics:   { label: "Card analytics",       hint: "View, save and lead counts for each card." },
+    noCredit:    { label: "No CompanyCard credit", hint: "Your card page without the \u201cMake your own\u201d link." }
   };
 
   /* Which Pro features a card uses right now (drives badges + the deploy paywall). */
@@ -335,6 +372,7 @@
     if (card.brandedQR) used.push("brandedQR");
     var n = (card.fields || []).filter(function (f) { return (f.value || "").trim(); }).length;
     if (n > CC.FREE_FIELD_LIMIT) used.push("fields");
+    if (card.leadForm === true) used.push("leadForm");
     return used;
   };
   CC.usesPro = function (card) { return CC.cardProFeatures(card).length > 0; };
@@ -394,17 +432,6 @@
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
   };
-  CC.seedContacts = function () {
-    if (CC.contacts().length) return CC.contacts();
-    var now = Date.now(), day = 864e5;
-    var s = [
-      { name: "Rachel Kim", title: "VP Sales", company: "Northwind", email: "rachel.kim@northwind.com", phone: "+1 555 0142", website: "", tags: ["Lead", "SaaS Expo"], note: "Met at SaaS Expo booth 14 — wants a pilot for 25 reps. Send pricing.", source: "scan", met: now - day },
-      { name: "Diego Martín", title: "Account Executive", company: "Lumen", email: "diego@lumen.io", phone: "+1 555 0143", website: "", tags: ["Partner"], note: "Intro from Rachel. Follow up next week.", source: "qr", met: now - 3 * day },
-      { name: "Amara Okafor", title: "Partnerships Lead", company: "Brightline", email: "amara@brightline.co", phone: "", website: "brightline.co", tags: ["Investor"], note: "", source: "scan", met: now - 8 * day },
-      { name: "Tom Walsh", title: "Marketing Manager", company: "Cedar", email: "tom.walsh@cedar.com", phone: "+1 555 0145", website: "", tags: ["Lead"], note: "Asked for case studies.", source: "manual", met: now - 15 * day }
-    ].map(function (c) { c.id = CC.uid(); return c; });
-    localStorage.setItem(CKEY, JSON.stringify(s)); return s;
-  };
   CC.ago = function (ts) {
     var s = Math.floor((Date.now() - ts) / 1000); if (s < 60) return "just now";
     var m = Math.floor(s / 60); if (m < 60) return m + "m ago";
@@ -445,7 +472,7 @@
       /* ADR is structured: the ;; separators are real syntax and must NOT be
          escaped — only the street value going into the slot is. */
       else if (f.type === "address") L.push("ADR;TYPE=WORK:;;" + vesc(f.value) + ";;;;");
-      else L.push("URL:" + CC.href(f));
+      else L.push("URL:" + CC.href(f).replace(/[\r\n]+/g, ""));
     });
     if (card.tagline) L.push("NOTE:" + vesc(card.tagline));
     /* Link the saved contact back to the live card. Without this the vCard is a
@@ -502,6 +529,57 @@
     }
   };
 
+  /* A print-ready PNG of the share QR: 1024px of code inside a white quiet zone
+     (four modules is the minimum a scanner needs; 64px covers it at any version
+     this library produces for a /c/<slug> link). qrcodejs draws on a canvas, so
+     the file is made in the browser and nothing is uploaded. Returns false when
+     the text cannot be encoded or the library is missing. */
+  CC.downloadQR = function (text, name, colorDark) {
+    if (!global.QRCode) return false;
+    var tmp = document.createElement("div"), size = 1024, pad = 64;
+    try {
+      new global.QRCode(tmp, { text: text, width: size, height: size, colorDark: CC.safeColor(colorDark) || "#0B0A1F", colorLight: "#ffffff", correctLevel: global.QRCode.CorrectLevel.M });
+      var src = tmp.querySelector("canvas"); if (!src) return false;
+      var out = document.createElement("canvas"); out.width = out.height = size + pad * 2;
+      var ctx = out.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(src, pad, pad, size, size);
+      var a = document.createElement("a");
+      a.href = out.toDataURL("image/png");
+      a.download = (String(name || "card").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^_+|_+$/g, "") || "card") + "-qr.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      return true;
+    } catch (e) { return false; }
+  };
+
+  /* ---------- Leads → CSV ----------
+     A lead is text a stranger typed. Two things can go wrong in a spreadsheet:
+     a quote or newline breaks the row (so every cell is quoted and quotes are
+     doubled), and a cell whose first visible character is = + - or @ is run as a
+     formula (so those get a leading apostrophe - the standard neutraliser: the cell
+     is then text in every spreadsheet; Google Sheets hides the apostrophe, Excel
+     shows it when it opens a CSV, so "+1 555..." phone numbers read as '+1 555...).
+     The BOM makes Excel read the file as UTF-8. */
+  CC.csvCell = function (v) {
+    v = String(v == null ? "" : v);
+    if (/^\s*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  };
+  CC.leadsCsv = function (leads) {
+    var rows = [["Name", "Email", "Phone", "Company", "Note", "Card", "Received (UTC)"]];
+    (leads || []).forEach(function (l) {
+      rows.push([l.name, l.email, l.phone, l.company, l.note, l.card_slug,
+        l.created_at ? String(l.created_at).slice(0, 19).replace("T", " ") : ""]);
+    });
+    return "\uFEFF" + rows.map(function (r) { return r.map(CC.csvCell).join(","); }).join("\r\n") + "\r\n";
+  };
+  CC.downloadText = function (text, filename, mime) {
+    var blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  };
+
   /* ---------- Divider shapes ---------- */
   CC.dividerSVG = function (kind) {
     var paths = {
@@ -515,11 +593,12 @@
 
   /* ---------- Card renderer ---------- */
   CC.renderCard = function (card) {
+    card = CC.cleanCard(card);
     var tpl = CC.tpl(card.tpl);
     var th = CC.themeOf(card);      /* brand colour → name + icon accent */
     var bg = CC.bgOf(card);         /* background colour → card header */
     var accent = tpl.accent === "theme" ? th.solid : tpl.accent;
-    var icStyle = function (type) { return card.iconColor === "original" ? ' style="--ic:' + (CC.brandColors[type] || accent) + '"' : ""; };
+    var icStyle = function (type) { return card.iconColor === "original" ? ' style="--ic:' + esc(CC.brandColors[type] || accent) + '"' : ""; };
     var fields = (card.fields || []).filter(function (f) { return (f.value || "").trim(); });
     var shapeR = CC.shapeRadius[card.shape] || CC.shapeRadius.rounded;
     /* header background priority: uploaded cover → chosen background colour → template image → fallback */
@@ -532,9 +611,9 @@
     /* esc() on the href/src as well as the label: an attribute ends at the first straight
        quote, so an unescaped value breaks out of it. The aria-label on the same line already
        escaped, which is what made the omission easy to miss. */
-    var avInner = card.photo ? '<img src="' + esc(card.photo) + '" alt="">' : '<span>' + CC.initials(card.name) + "</span>";
+    var avInner = card.photo ? '<img src="' + esc(card.photo) + '" alt="">' : '<span>' + esc(CC.initials(card.name)) + "</span>";
     var avStyle = "border-radius:" + shapeR + ";" + (card.photo ? "background:#fff" : "background:" + th.grad);
-    var avatar = '<div class="cc-avatar" style="' + avStyle + '">' + avInner + "</div>";
+    var avatar = '<div class="cc-avatar" style="' + esc(avStyle) + '">' + avInner + "</div>";
     var divider = CC.dividerSVG(tpl.divider);
     divider = divider ? '<div class="cc-divider">' + divider + "</div>" : "";
 
@@ -572,14 +651,17 @@
     var titleLine = [card.title, card.company].filter(Boolean).map(esc).join(" · ") || "Title · Company";
     var saveOn = card.showSave !== false;
     var saveLabel = (card.saveLabel != null && String(card.saveLabel).trim() !== "") ? card.saveLabel : "Save contact";
-    var saveStyle = card.saveColor ? ' style="background:' + card.saveColor + ';color:' + CC.readableOn(card.saveColor) + '"' : "";
+    var saveStyle = card.saveColor ? ' style="background:' + esc(card.saveColor) + ';color:' + esc(CC.readableOn(card.saveColor)) + '"' : "";
     var saveBtn = saveOn ? '<button class="cc-save" type="button" data-save' + saveStyle + '>' + CC.icon("save") + " " + esc(saveLabel) + "</button>" : "";
     var ico = CC.iconStyleClass[card.iconStyle] || tpl.icons;
     var cls = "cc-card div-" + tpl.divider + " ico-" + ico + " lay-" + tpl.links + " av-" + tpl.avatar + (tpl.dark ? " is-dark" : "");
     var styleVars = "--cc-accent:" + accent + ";--cc-name:" + accent + ";--cc-body:" + tpl.body + ";";
 
-    return '<div class="' + cls + '" style="' + styleVars + '">' +
-        '<div class="cc-cover" style="' + coverStyle + '">' + (tpl.logo ? '<img class="cc-logo" src="' + tpl.logo + '" alt="">' : "") + (tpl.avatar === "banner" ? avatar : "") + "</div>" +
+    /* style values are escaped like every other attribute: the HTML parser decodes
+       character references inside style="", so an unescaped "&#41;" in a cover URL
+       would become ")" , close the url() and turn the rest into live declarations */
+    return '<div class="' + cls + '" style="' + esc(styleVars) + '">' +
+        '<div class="cc-cover" style="' + esc(coverStyle) + '">' + (tpl.logo ? '<img class="cc-logo" src="' + tpl.logo + '" alt="">' : "") + (tpl.avatar === "banner" ? avatar : "") + "</div>" +
         divider +
         (tpl.avatar === "banner" ? "" : avatar) +
         '<div class="cc-id"><div class="cc-name">' + esc(card.name || "Your name") + "</div>" +

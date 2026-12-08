@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 
@@ -123,6 +123,18 @@
     </div>
 
     <div class="panel">
+      <h3>Lead capture</h3>
+      <p class="hint">Let people who open your card send their details back to you.</p>
+      <div class="field" style="margin-bottom:0">
+        <div class="switch-row">
+          <div class="tx"><b>Show a contact form <span class="pro-pill">PRO</span></b><span>Name, email, phone, company and a note. Leads are listed in My cards, with CSV export.</span></div>
+          <div class="switch" id="lead-switch" role="switch" tabindex="0" aria-checked="false" aria-label="Show a contact form on the card"><span class="kn"></span></div>
+        </div>
+        <p class="hint" id="lead-hint" hidden style="margin:12px 0 0">The form sits under your card on its public page, after you save. It is not part of the preview on the right.</p>
+      </div>
+    </div>
+
+    <div class="panel">
       <h3>Icons &amp; QR</h3>
       <p class="hint">How your link icons look, plus your share QR.</p>
 
@@ -213,6 +225,7 @@
     <h3 id="share-ready-title">Your card is ready</h3>
     <p class="sub">Scan the code or share the link — no app needed.</p>
     <div class="qrbox" id="share-qr"></div>
+    <button class="btn btn-ghost btn-block qr-dl" id="dl-qr" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download QR code (PNG)</button>
     <p class="sub" id="qr-note" hidden style="color:var(--indigo-600)">QR opens a lite version; the copied link includes your photos.</p>
     <div class="share-link">
       <input class="inp" id="share-url" type="text" readonly>
@@ -249,8 +262,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
-<script src="product.js"></script>
+<script src="auth.js?v=12"></script>
+<script src="product.js?v=12"></script>
 <script>
 (function () {
   var qs = new URLSearchParams(location.search);
@@ -369,7 +382,7 @@
   function setPhotoUI() {
     var pv = $("photo-pv");
     pv.style.borderRadius = CC.shapeRadius[card.shape] || CC.shapeRadius.rounded;
-    if (card.photo) { pv.innerHTML = '<img src="' + card.photo + '" alt="">'; $("photo-rm").hidden = false; }
+    if (CC.safeImg(card.photo)) { pv.innerHTML = '<img src="' + CC.esc(CC.safeImg(card.photo)) + '" alt="">'; $("photo-rm").hidden = false; }
     else { pv.innerHTML = ""; pv.textContent = CC.initials(card.name); $("photo-rm").hidden = true; }
   }
   $("photo-btn").addEventListener("click", function () { $("photo-input").click(); });
@@ -383,7 +396,7 @@
   /* cover image */
   function setCoverUI() {
     var pv = $("cover-pv");
-    if (card.cover) { pv.innerHTML = '<img src="' + card.cover + '" alt="">'; $("cover-rm").hidden = false; }
+    if (CC.safeImg(card.cover)) { pv.innerHTML = '<img src="' + CC.esc(CC.safeImg(card.cover)) + '" alt="">'; $("cover-rm").hidden = false; }
     else { pv.innerHTML = "No cover — using theme colour"; $("cover-rm").hidden = true; }
   }
   $("cover-btn").addEventListener("click", function () { $("cover-input").click(); });
@@ -436,6 +449,18 @@
   saveSw.addEventListener("click", toggleSave);
   saveSw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSave(); } });
   saveLabelEl.addEventListener("input", function () { card.saveLabel = this.value; render(); });
+
+  /* lead form (Pro): a flag on the card; the form itself is drawn on the public
+     page by card-view.js once the server confirms the plan */
+  var leadSw = $("lead-switch");
+  function setLeadUI() {
+    var on = card.leadForm === true;
+    leadSw.classList.toggle("on", on); leadSw.setAttribute("aria-checked", on ? "true" : "false");
+    $("lead-hint").hidden = !on;
+  }
+  function toggleLead() { card.leadForm = card.leadForm !== true; setLeadUI(); updateProNote(); }
+  leadSw.addEventListener("click", toggleLead);
+  leadSw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleLead(); } });
 
   /* icon colour toggle */
   var icSw = $("ic-switch");
@@ -546,6 +571,11 @@
   $("modal-close").addEventListener("click", function () { $("share-modal").hidden = true; });
   $("share-modal").addEventListener("click", function (e) { if (e.target === $("share-modal")) $("share-modal").hidden = true; });
   $("dl-vcf").addEventListener("click", function () { CC.downloadVcard(card); });
+  $("dl-qr").addEventListener("click", function () {
+    var col = card.brandedQR ? CC.themeOf(card).solid : "";
+    if (CC.downloadQR(CC.shareUrl(card), card.name, col) || CC.downloadQR(CC.shareUrl(card, true), card.name, col)) toast("QR code downloaded");
+    else toast("This card is too long for a QR code \u2014 share the link instead");
+  });
   $("copy-link").addEventListener("click", function () {
     var inp = $("share-url"); inp.select();
     function done() { toast("Link copied"); }
@@ -555,7 +585,9 @@
   CC.wireEmbedPanel(toast, "/app/builder");
 
   setProUI();
-  setPhotoUI(); setCoverUI(); setShapeUI(); setQrUI(); setIcUI(); setSaveUI(); refreshThemeUI(); renderLinks(); render();
+  /* the plan reaches this browser from the account a moment after load (auth.js syncPlan) */
+  if (window.CCAuth && CCAuth.enabled) CCAuth.init().then(function () { setProUI(); updateProNote(); });
+  setPhotoUI(); setCoverUI(); setShapeUI(); setQrUI(); setIcUI(); setSaveUI(); setLeadUI(); refreshThemeUI(); renderLinks(); render();
   if (qs.get("upgraded") && CC.isPro()) {
     toast("Welcome to Pro 🎉");
     var intent = null; try { intent = sessionStorage.getItem("cc_intent"); sessionStorage.removeItem("cc_intent"); } catch (e) {}

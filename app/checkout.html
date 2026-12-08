@@ -182,7 +182,7 @@
   }
 
   /* full Pro feature list */
-  var order = ["cover", "iconStyle", "brandColor", "customColor", "brandedQR", "fields", "multiCard"];
+  var order = ["cover", "iconStyle", "brandColor", "customColor", "brandedQR", "fields", "multiCard", "leadForm", "analytics", "noCredit"];
   $("co-feats").innerHTML = order.map(function (k) {
     var f = CC.PRO_FEATURES[k]; if (!f) return "";
     var hot = feats.indexOf(k) >= 0 ? " hot" : "";
