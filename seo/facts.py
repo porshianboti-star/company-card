@@ -19,6 +19,15 @@ Sources for the two non-pricing facts:
   app/product.js (embed credit "Made with CompanyCard" → company-card.com).
   Two surfaces, two labels, so the pages describe it as a clickable credit
   rather than quoting one label.
+
+Feature wording changed on 2026-12-08 (owner decision: claim only what exists;
+seo/fix_unbuilt_claims_2026_12_08.py). Pro is "unlimited links" (the card hosts
+no files); "lead capture" is a contact form on the card whose leads are listed
+in the dashboard and export to CSV; "analytics" is view, save and lead counts
+per card. Business adds central admin, brand and template lock, team import
+from CSV or Google Workspace and priority support - no CRM sync, no team
+analytics, no SSO. Enterprise is a contact point with no feature list of its
+own. seo/check_unbuilt_claims.py fails if these constants and the pages drift.
 """
 
 VERIFIED_DATE = "2026-09-29"
@@ -31,15 +40,14 @@ PLANS = [
      "socials, unlimited edits, no scan cap, no "
      "credit card. Carries a small clickable CompanyCard credit under the card."),
     ("Pro", "$4.99", "$3.99 a month ($47.88 a year)", "1 person",
-     "Everything in Free, plus unlimited links and files, custom branding and "
+     "Everything in Free, plus unlimited links, custom branding and "
      "themes, lead capture and analytics. Removes the CompanyCard credit."),
     ("Business", "$4.99 per user", "$3.99 per user", "No seat minimum",
      "Everything in Pro, plus central admin dashboard, brand and template "
-     "lock, CRM sync and team analytics, SSO and priority support. Bought by "
+     "lock, team import from CSV or Google Workspace, and priority support. Bought by "
      "contacting us (“Talk to us about teams”), not self-serve."),
     ("Enterprise", "Custom", "Custom", "Custom",
-     "Everything in Business, plus SCIM provisioning and SAML, audit logs and "
-     "data residency, a dedicated success manager, SLA and invoicing."),
+     "Everything in Business. Pricing and terms agreed with you."),
 ]
 
 def _usd(s):
@@ -69,7 +77,7 @@ FACTS_PARAGRAPH = (
     "card; free cards carry a small clickable CompanyCard credit under the "
     "card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a "
     "year), and removes the credit while adding custom branding, unlimited "
-    "links and files, lead capture and analytics. Business is $4.99 per user a "
+    "links, lead capture and analytics. Business is $4.99 per user a "
     "month, or $3.99 per user a month billed yearly, with no seat minimum. "
     "The person receiving a card needs no app — it opens in any browser "
     "with a one-tap Save contact button."
@@ -85,7 +93,7 @@ FACTS_PLAIN = (
     "card; free cards carry a small clickable CompanyCard credit under the "
     "card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a "
     "year), and removes the credit while adding custom branding, unlimited "
-    "links and files, lead capture and analytics. Business is $4.99 per user a "
+    "links, lead capture and analytics. Business is $4.99 per user a "
     "month, or $3.99 per user a month billed yearly, with no seat minimum. "
     "The person receiving a card needs no app — it opens in any browser "
     "with a one-tap Save contact button."

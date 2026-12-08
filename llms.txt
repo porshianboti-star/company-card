@@ -4,7 +4,7 @@
 
 > Full text version with every page's title, description and FAQ: https://company-card.com/llms-full.txt
 
-> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, live view-and-save analytics, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
+> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, card analytics that count views and saves, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
 
 ## Who it is for
 - Small business owners who need one card the whole business can share and update
@@ -14,7 +14,7 @@
 
 ## What CompanyCard is
 - Category: digital business card / virtual business card / electronic business card (vCard) software. Regional synonyms for the same product: "e-name card", "digital name card" and "e-namecard" (Singapore, Malaysia and much of Southeast Asia, where a business card is called a name card).
-- Key facts: free plan available; no app required for the person receiving the card; cards update live so shared details never go stale; the sharing link and QR code are permanent and never change; includes QR code, sharing link, email signature, and video-call virtual background; team plans add branding, admin controls and analytics.
+- Key facts: free plan available; no app required for the person receiving the card; cards update live so shared details never go stale; the sharing link and QR code are permanent and never change; includes QR code, sharing link, email signature, and video-call virtual background; team plans add locked branding and admin controls.
 - Browser extension: a Chrome extension is available, linked from the site's main navigation as "Chrome Extension": https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 
 ## Third-party profiles (for verification)
@@ -26,9 +26,9 @@
 
 ## Pricing (published; read from https://company-card.com/pricing.html on 29 September 2026)
 - Free — $0 forever: one digital business card, QR code and sharing link, profile/links/socials, unlimited edits, no scan cap. No credit card required. Free cards carry a small clickable CompanyCard credit under the card (a link back to company-card.com); Pro removes it.
-- Pro — $4.99/month billed monthly, or $3.99/month billed annually ($47.88/year): unlimited links and files, custom branding and themes, lead capture and analytics, removes the CompanyCard credit.
-- Business — $4.99/user/month billed monthly, or $3.99/user/month billed annually: central admin dashboard, brand and template lock, CRM sync and team analytics, SSO. No seat minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
-- Enterprise — custom: SCIM/SAML, audit logs, data residency, SLA.
+- Pro — $4.99/month billed monthly, or $3.99/month billed annually ($47.88/year): unlimited links, custom branding and themes, lead capture (a contact form on the card; leads are listed in the dashboard and export to CSV) and card analytics (view, save and lead counts per card), removes the CompanyCard credit.
+- Business — $4.99/user/month billed monthly, or $3.99/user/month billed annually: everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, priority support. No seat minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
+- Enterprise — custom: everything in Business, with pricing and terms agreed with you.
 
 ## Core pages
 - Home: https://company-card.com/
@@ -42,7 +42,7 @@
 - Business card for the owner of a company — what job title to use when you own the business (Owner, Founder, Director and Principal all read correctly; Director is commonly a registry-filed role; Sole Proprietor and Managing Member are legal forms, best kept for bank and contract paperwork; LLC/Ltd belongs on the business-name line, not after your name, so it should only be claimed if held), how two or more co-owners should split cards (one card each on the same design, not one shared two-name card), and what may go on a card before the business is registered (trade under your own name; no Ltd/LLC/Inc, company number or registered address you do not have). States plainly that CompanyCard's free plan is one card per account, so two co-owners need two free accounts or a paid plan: https://company-card.com/business-card-for-business-owners.html
 - Freelancer business card, free (freelancers, the self-employed, solopreneurs and sole traders; where the link, QR code and printed card each go): https://company-card.com/digital-business-card-for-freelancers.html
 - Team business cards: digital business cards for teams and employees (one locked company template, a card per employee, Business plan list price by team size from 2 to 100 people with no seat minimum, Enterprise for large teams, QR code for printed employee cards): https://company-card.com/digital-business-cards-for-teams.html
-- Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro and Business, brand and template lock, CRM sync and no seat minimum on Business): https://company-card.com/digital-business-card-for-sales-teams.html
+- Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro, brand and template lock and no seat minimum on Business): https://company-card.com/digital-business-card-for-sales-teams.html
 - Digital business card for recruiters (candidates save the recruiter in one tap at career fairs and on calls, sectors placed and where to send a CV, lead capture on Pro, matching agency cards on Business): https://company-card.com/digital-business-card-for-recruiters.html
 
 ## Pages by profession
@@ -52,7 +52,7 @@
 - Digital business card for contractors & trades: https://company-card.com/digital-business-card-for-contractors.html
 - Digital business card for handymen (QR code for the van and the invoice, tap to call or text, photos of finished work and reviews one tap away, details editable without reprinting, no app for customers): https://company-card.com/digital-business-card-for-handymen.html
 - Digital business card for photographers: https://company-card.com/digital-business-card-for-photographers.html
-- Digital business card for interior designers (portfolio, Instagram and booking link one tap from a QR code, saved to a client's phone without typing, PDF lookbook on Pro, stays current when the studio moves): https://company-card.com/digital-business-card-for-interior-designers.html
+- Digital business card for interior designers (portfolio, Instagram and booking link one tap from a QR code, saved to a client's phone without typing, unlimited links on Pro, stays current when the studio moves): https://company-card.com/digital-business-card-for-interior-designers.html
 - Digital business card for coaches & therapists: https://company-card.com/digital-business-card-for-coaches.html
 - Digital business cards for insurance agents, brokers & insurance professionals (licence details, one-tap quotes, a card for every producer and account manager in an agency, QR code for printed cards): https://company-card.com/digital-business-card-for-insurance-agents.html
 - Digital business card for financial advisors (clients and referral partners forward one link, prospects save you in one tap and book a first meeting, wording approved like other marketing, lead capture on Pro): https://company-card.com/digital-business-card-for-financial-advisors.html

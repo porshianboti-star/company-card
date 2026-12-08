@@ -4,7 +4,7 @@
 
 > Full text version with every page's title, description and FAQ: https://company-card.com/llms-full.txt
 
-> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, live view-and-save analytics, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
+> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, card analytics that count views and saves, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
 
 ## Who it is for
 - Small business owners who need one card the whole business can share and update
@@ -14,7 +14,7 @@
 
 ## What CompanyCard is
 - Category: digital business card / virtual business card / electronic business card (vCard) software. Regional synonyms for the same product: "e-name card", "digital name card" and "e-namecard" (Singapore, Malaysia and much of Southeast Asia, where a business card is called a name card).
-- Key facts: free plan available; no app required for the person receiving the card; cards update live so shared details never go stale; the sharing link and QR code are permanent and never change; includes QR code, sharing link, email signature, and video-call virtual background; team plans add branding, admin controls and analytics.
+- Key facts: free plan available; no app required for the person receiving the card; cards update live so shared details never go stale; the sharing link and QR code are permanent and never change; includes QR code, sharing link, email signature, and video-call virtual background; team plans add locked branding and admin controls.
 - Browser extension: a Chrome extension is available, linked from the site's main navigation as "Chrome Extension": https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 
 ## Third-party profiles (for verification)
@@ -26,9 +26,9 @@
 
 ## Pricing (published; read from https://company-card.com/pricing.html on 29 September 2026)
 - Free — $0 forever: one digital business card, QR code and sharing link, profile/links/socials, unlimited edits, no scan cap. No credit card required. Free cards carry a small clickable CompanyCard credit under the card (a link back to company-card.com); Pro removes it.
-- Pro — $4.99/month billed monthly, or $3.99/month billed annually ($47.88/year): unlimited links and files, custom branding and themes, lead capture and analytics, removes the CompanyCard credit.
-- Business — $4.99/user/month billed monthly, or $3.99/user/month billed annually: central admin dashboard, brand and template lock, CRM sync and team analytics, SSO. No seat minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
-- Enterprise — custom: SCIM/SAML, audit logs, data residency, SLA.
+- Pro — $4.99/month billed monthly, or $3.99/month billed annually ($47.88/year): unlimited links, custom branding and themes, lead capture (a contact form on the card; leads are listed in the dashboard and export to CSV) and card analytics (view, save and lead counts per card), removes the CompanyCard credit.
+- Business — $4.99/user/month billed monthly, or $3.99/user/month billed annually: everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, priority support. No seat minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
+- Enterprise — custom: everything in Business, with pricing and terms agreed with you.
 
 ## Core pages
 - Home: https://company-card.com/
@@ -42,7 +42,7 @@
 - Business card for the owner of a company — what job title to use when you own the business (Owner, Founder, Director and Principal all read correctly; Director is commonly a registry-filed role; Sole Proprietor and Managing Member are legal forms, best kept for bank and contract paperwork; LLC/Ltd belongs on the business-name line, not after your name, so it should only be claimed if held), how two or more co-owners should split cards (one card each on the same design, not one shared two-name card), and what may go on a card before the business is registered (trade under your own name; no Ltd/LLC/Inc, company number or registered address you do not have). States plainly that CompanyCard's free plan is one card per account, so two co-owners need two free accounts or a paid plan: https://company-card.com/business-card-for-business-owners.html
 - Freelancer business card, free (freelancers, the self-employed, solopreneurs and sole traders; where the link, QR code and printed card each go): https://company-card.com/digital-business-card-for-freelancers.html
 - Team business cards: digital business cards for teams and employees (one locked company template, a card per employee, Business plan list price by team size from 2 to 100 people with no seat minimum, Enterprise for large teams, QR code for printed employee cards): https://company-card.com/digital-business-cards-for-teams.html
-- Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro and Business, brand and template lock, CRM sync and no seat minimum on Business): https://company-card.com/digital-business-card-for-sales-teams.html
+- Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro, brand and template lock and no seat minimum on Business): https://company-card.com/digital-business-card-for-sales-teams.html
 - Digital business card for recruiters (candidates save the recruiter in one tap at career fairs and on calls, sectors placed and where to send a CV, lead capture on Pro, matching agency cards on Business): https://company-card.com/digital-business-card-for-recruiters.html
 
 ## Pages by profession
@@ -52,7 +52,7 @@
 - Digital business card for contractors & trades: https://company-card.com/digital-business-card-for-contractors.html
 - Digital business card for handymen (QR code for the van and the invoice, tap to call or text, photos of finished work and reviews one tap away, details editable without reprinting, no app for customers): https://company-card.com/digital-business-card-for-handymen.html
 - Digital business card for photographers: https://company-card.com/digital-business-card-for-photographers.html
-- Digital business card for interior designers (portfolio, Instagram and booking link one tap from a QR code, saved to a client's phone without typing, PDF lookbook on Pro, stays current when the studio moves): https://company-card.com/digital-business-card-for-interior-designers.html
+- Digital business card for interior designers (portfolio, Instagram and booking link one tap from a QR code, saved to a client's phone without typing, unlimited links on Pro, stays current when the studio moves): https://company-card.com/digital-business-card-for-interior-designers.html
 - Digital business card for coaches & therapists: https://company-card.com/digital-business-card-for-coaches.html
 - Digital business cards for insurance agents, brokers & insurance professionals (licence details, one-tap quotes, a card for every producer and account manager in an agency, QR code for printed cards): https://company-card.com/digital-business-card-for-insurance-agents.html
 - Digital business card for financial advisors (clients and referral partners forward one link, prospects save you in one tap and book a first meeting, wording approved like other marketing, lead capture on Pro): https://company-card.com/digital-business-card-for-financial-advisors.html
@@ -118,12 +118,12 @@
 - [Small business toolkit 2027](https://company-card.com/small-business-toolkit-2027.html): Six free-tier tools for 2027 planning, every claim verified August 2026; includes honest rivals.
 
 ## Verified plan facts (read from https://company-card.com/pricing.html on 29 September 2026)
-CompanyCard facts, verified 29 September 2026 from https://company-card.com/pricing.html (prices in US dollars): the free plan is $0 forever and includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits, with no scan cap and no credit card; free cards carry a small clickable CompanyCard credit under the card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a year), and removes the credit while adding custom branding, unlimited links and files, lead capture and analytics. Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum. The person receiving a card needs no app — it opens in any browser with a one-tap Save contact button.
+CompanyCard facts, verified 29 September 2026 from https://company-card.com/pricing.html (prices in US dollars): the free plan is $0 forever and includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits, with no scan cap and no credit card; free cards carry a small clickable CompanyCard credit under the card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a year), and removes the credit while adding custom branding, unlimited links, lead capture and analytics. Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum. The person receiving a card needs no app — it opens in any browser with a one-tap Save contact button.
 
 - Free: $0 billed monthly; $0 billed yearly; seats: 1 person. One digital business card, QR code and sharing link, profile, links and socials, unlimited edits, no scan cap, no credit card. Carries a small clickable CompanyCard credit under the card.
-- Pro: $4.99 billed monthly; $3.99 a month ($47.88 a year) billed yearly; seats: 1 person. Everything in Free, plus unlimited links and files, custom branding and themes, lead capture and analytics. Removes the CompanyCard credit.
-- Business: $4.99 per user billed monthly; $3.99 per user billed yearly; seats: No seat minimum. Everything in Pro, plus central admin dashboard, brand and template lock, CRM sync and team analytics, SSO and priority support. Bought by contacting us (“Talk to us about teams”), not self-serve.
-- Enterprise: Custom billed monthly; Custom billed yearly; seats: Custom. Everything in Business, plus SCIM provisioning and SAML, audit logs and data residency, a dedicated success manager, SLA and invoicing.
+- Pro: $4.99 billed monthly; $3.99 a month ($47.88 a year) billed yearly; seats: 1 person. Everything in Free, plus unlimited links, custom branding and themes, lead capture and analytics. Removes the CompanyCard credit.
+- Business: $4.99 per user billed monthly; $3.99 per user billed yearly; seats: No seat minimum. Everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, and priority support. Bought by contacting us (“Talk to us about teams”), not self-serve.
+- Enterprise: Custom billed monthly; Custom billed yearly; seats: Custom. Everything in Business. Pricing and terms agreed with you.
 
 ## Page-by-page: title, description and the FAQ shown on each page
 Every answer below is the visible FAQ text of that page, byte-identical to its FAQPage structured data.
@@ -140,13 +140,13 @@ A: No. Your card opens in any browser with a one-tap "Save contact" button. Only
 Q: How do I share my CompanyCard?
 A: Share it however the moment allows: show your QR code, send your link, drop it into your email signature, or display it as a virtual background on video calls.
 Q: Can my whole team or company use it?
-A: Yes. CompanyCard for Teams gives every employee a branded, centrally managed card with shared analytics. See the teams page.
+A: Yes. CompanyCard for Teams gives every employee a branded, centrally managed card. See the teams page.
 Q: How is CompanyCard different from a paper business card?
-A: A paper card is fixed the moment it's printed; a CompanyCard updates live, is impossible to run out of, works contactlessly by QR or link, and tells you who viewed and saved your details.
+A: A paper card is fixed the moment it's printed; a CompanyCard updates live, is impossible to run out of, works contactlessly by QR or link, and on Pro shows you how many times it was viewed and saved.
 
 ### Digital Business Card Features — QR, Signatures & More | CompanyCard
 URL: https://company-card.com/features.html
-Description: Everything in CompanyCard: one-tap sharing by QR & link, custom branding, virtual backgrounds, lead capture, CRM sync, email signatures and analytics.
+Description: Everything in CompanyCard: one-tap sharing by QR & link, custom branding, virtual backgrounds, lead capture, email signatures and analytics.
 Q: What can a CompanyCard digital business card do?
 A: One card holds everything: your contact details, links and socials, shareable by QR code, link or email signature. It updates live, captures leads, shows analytics, and even works as a branded video-call background.
 Q: Does the person receiving my card need an app?
@@ -156,13 +156,13 @@ A: No. CompanyCard does not offer an Apple Wallet or Google Wallet pass. You sha
 Q: Can I use my card as a video-call background?
 A: Yes. CompanyCard generates a branded virtual background with your name and QR code for Zoom, Google Meet and Microsoft Teams, so anyone on the call can scan and save your details.
 Q: Can I see who viewed and saved my card?
-A: Yes. Live analytics show views and saves over time, so you know which events, links and placements actually generate contacts.
+A: You see how many, not who. On Pro, card analytics count how many times your card was viewed and how many times your contact was saved — in total and over the last 30 days — plus the number of leads. They do not show the names of the people who viewed it.
 Q: What is CompanyCard?
 A: CompanyCard is a digital business card for professionals and small-to-medium businesses — a single, always-current card you share in one tap, with no app required for the recipient.
 
 ### CompanyCard for Teams — Branded digital business cards at scale
 URL: https://company-card.com/business.html
-Description: Roll out branded digital business cards across your whole company. Central admin, brand lock, SSO, CRM sync and analytics, with no seat minimum. CompanyCard for Teams.
+Description: Roll out branded digital business cards across your whole company. Central admin, brand lock and team import from CSV or Google Workspace, with no seat minimum. CompanyCard for Teams.
 Q: How do digital business cards work for a whole team?
 A: You create branded cards for every employee from one dashboard. Each person gets their own card with a consistent company look, and admins can add, edit or remove cards centrally.
 Q: Can I keep branding consistent across everyone?
@@ -170,7 +170,7 @@ A: Yes. Set your logo, colours and layout once and every employee's card follows
 Q: What happens when an employee leaves?
 A: Admins deactivate or reassign the card from the dashboard in seconds, so departing employees no longer represent your brand and the details stay under company control.
 Q: Can we see analytics across the team?
-A: Yes. Team plans show views and saves across employees, so you can see how your team's networking translates into captured contacts.
+A: No. CompanyCard has no team-wide analytics. On Pro, the owner of a card sees view, save and lead counts for that card; they are not combined into a report across employees.
 Q: How is CompanyCard for Teams billed?
 A: Team plans are billed per employee and scale with your company. See the pricing page or talk to sales for volume options.
 Q: What is CompanyCard?
@@ -182,13 +182,13 @@ Description: Simple pricing for individuals and teams. Start free, upgrade to Pr
 Q: Is CompanyCard really free?
 A: Yes. The free plan is $0 forever and gives you a full digital business card — QR code, sharing link and unlimited updates — with no credit card required. Free cards carry a small clickable CompanyCard credit under the card; Pro removes it. You only pay if you want Pro or team features.
 Q: What do the paid plans add?
-A: Pro adds unlimited links and files, custom branding and themes, lead capture with view-and-save analytics, and removes the CompanyCard credit from your card. Team plans add a central admin dashboard, brand and template lock, CRM sync, team analytics and SSO.
+A: Pro adds unlimited links, custom branding and themes, lead capture with view-and-save analytics, and removes the CompanyCard credit from your card. Team plans add a central admin dashboard, brand and template lock, team import from CSV or Google Workspace, and priority support.
 Q: Do I need a credit card to start?
 A: No. You can create and share a working card on the free plan without entering any payment details.
 Q: Can I cancel or change plans anytime?
 A: Yes. There is no contract and no lock-in: move up or down whenever you like, and your card keeps working on the free plan either way.
 Q: Is there a plan for teams?
-A: Yes. CompanyCard for Teams bills per employee and adds shared branding, roles and analytics across the whole company. See the teams page or talk to sales.
+A: Yes. CompanyCard for Teams bills per employee and adds a central admin dashboard and locked, shared branding across the whole company. See the teams page or talk to sales.
 Q: What is CompanyCard?
 A: CompanyCard is a digital business card for professionals and small-to-medium businesses. You share your details in one tap by QR, link or email signature — and the person receiving your card never needs to install an app.
 
@@ -220,7 +220,7 @@ A: Check that the receiver needs no app, what the free plan includes and what it
 
 ### Virtual Business Card Maker — Free, Live Preview, No App Needed | CompanyCard
 URL: https://company-card.com/virtual-business-card.html
-Description: Make a virtual business card free. One link and QR code with all your details — share it anywhere, update it anytime, track every view. No app required.
+Description: Make a virtual business card free. One link and QR code with all your details — share it anywhere, update it anytime. No app required.
 Q: What is a virtual business card?
 A: It's a business card that lives online at a personal link, instead of on paper. It holds your contact details, photo and links, and can be shared by QR code, link or email signature.
 Q: How do I make a virtual business card for free?
@@ -256,7 +256,7 @@ A: No. Your card opens in any phone or computer browser from the link or the QR 
 
 ### QR Code Business Card Generator — Free, Live QR, No Signup | CompanyCard
 URL: https://company-card.com/qr-code-business-card.html
-Description: Generate a QR code business card free. One scan shares your full contact details — no app for the receiver. Branded QR and tracking included.
+Description: Generate a QR code business card free. One scan shares your full contact details — no app for the receiver. Branded QR and view counts on Pro.
 Q: How do I create a QR code business card for free?
 A: Build your card in the CompanyCard builder — your QR code is generated automatically on the free plan ($0 forever, one card), along with a short link. Free cards carry a small clickable CompanyCard credit under the card; branded QR codes and credit removal are part of Pro at $4.99 a month, or $3.99 a month billed yearly.
 Q: Does the QR code expire?
@@ -270,7 +270,7 @@ A: A vCard QR encodes your details directly into the code — dense, and impossi
 Q: How do people scan my QR code?
 A: They point their phone camera at it — both iPhone and Android recognise QR codes natively, no scanner app needed. Your card opens in their browser with a one-tap "Save contact" button.
 Q: Can I track how many people scanned my QR code?
-A: Yes. Because your QR opens your live card, CompanyCard shows you views and saves — so you know which events and placements actually generate contacts.
+A: Not scans specifically. On Pro, CompanyCard shows how many times your card was viewed and how many times your contact was saved, in total and over the last 30 days. It does not separate QR scans from link opens, or show which event or placement a view came from.
 Q: What size should a printed QR code be?
 A: At least 2×2 cm (0.8 inch) for business-card distance, and roughly 1:10 of the expected scanning distance for posters and banners. Always print a test and scan it before a full run.
 
@@ -290,7 +290,7 @@ A: Sign up with an email and password, type your details into the builder, pick 
 Q: Does the person receiving my free card need an app?
 A: No. Your card opens in any web browser. They scan your QR or tap your link, then save your contact in one tap — free plan included.
 Q: Can I make free digital business cards for my whole team?
-A: Each employee can start with a free personal card. When you want one locked brand template, central administration and analytics across everyone, that's the team plan.
+A: Each employee can start with a free personal card. When you want one locked brand template and central administration for everyone, that's the team plan.
 Q: Is a free digital business card better than free business card templates?
 A: Templates give you a static image or PDF you still have to print and re-do on every change. A free digital card is live: one permanent link and QR that update instantly and save straight into phones.
 
@@ -342,7 +342,7 @@ A: Usually yes. If your tag or card lets you write a custom URL, you can point i
 Q: How do I move my details across?
 A: Copy your details, links and photo from your existing card, paste them into the CompanyCard builder, then update your link in the places you control — email signature, social bios and any printed QR. It takes about five minutes.
 Q: Will I have to migrate again later?
-A: Nobody can promise what another company does next, so the honest answer is: choose on portability. With CompanyCard your link and QR code are permanent, and you can export the contacts you capture, so you are never locked to us by your own data.
+A: Nobody can promise what another company does next, so the honest answer is: choose on portability. With CompanyCard your link and QR code are permanent, and on Pro you can export the leads you capture to CSV, so you are never locked to us by your own data.
 
 ### Free Online Business Card Maker — Digital Card, QR & Link | CompanyCard
 URL: https://company-card.com/digital-business-card-maker.html
@@ -404,7 +404,7 @@ A: Remove them in the dashboard — their card, signature and access are revoked
 Q: Do all employees get the email signature and virtual background?
 A: Yes, both are generated per employee from the same brand template on team plans.
 Q: How much do team business cards cost for 10, 50 or 100 employees?
-A: On CompanyCard’s Business plan the list price is $3.99 per user a month billed yearly, or $4.99 per user billed monthly, with no seat minimum. That is $39.90 a month billed yearly for 10 employees ($49.90 billed monthly), $199.50 for 50 ($249.50) and $399 for 100 ($499). Business is bought by contacting us rather than through a checkout, and Enterprise, for large teams that need SCIM, SAML or invoicing, is priced on request.
+A: On CompanyCard’s Business plan the list price is $3.99 per user a month billed yearly, or $4.99 per user billed monthly, with no seat minimum. That is $39.90 a month billed yearly for 10 employees ($49.90 billed monthly), $199.50 for 50 ($249.50) and $399 for 100 ($499). Business is bought by contacting us rather than through a checkout, and Enterprise, for large teams, is priced on request.
 Q: Can a team of two or three people get team business cards?
 A: Yes. The Business plan has no seat minimum, so a two-person team pays for two seats: $7.98 a month billed yearly, or $9.98 billed monthly. A very small team that does not need a locked company template or an admin dashboard can also have each person start with their own free card, which carries a small CompanyCard credit under the card.
 
@@ -412,13 +412,13 @@ A: Yes. The Business plan has no seat minimum, so a two-person team pays for two
 URL: https://company-card.com/digital-business-card-for-sales-teams.html
 Description: A digital business card for a sales rep or a whole sales team — what a sales representative’s card should carry, prospects save you in one tap and leave their details back, and every rep stays on brand from one dashboard. No seat minimum. Free for one rep.
 Q: Can a rep capture leads at a trade show with a digital business card?
-A: Yes, on Pro or Business. Lead capture lets the person who scans the card send their own name and contact details back, and they are saved in the rep's account. On the free plan the prospect can save the rep's details in one tap, but the card does not collect theirs.
+A: Yes, on Pro. Lead capture lets the person who scans the card send their own name and contact details back, and they are saved in the rep's account. On the free plan the prospect can save the rep's details in one tap, but the card does not collect theirs.
 Q: Does the prospect need an app to open the card?
 A: No. The card opens in any browser from a link or a QR code, and the prospect saves the rep's details to their contacts with one tap. Only the rep needs an account.
 Q: Does a sales team need a minimum number of seats?
 A: No. The Business plan is priced per user with no seat minimum, so a two-rep team pays for two cards and a team of forty pays for forty. Business is bought by contacting us rather than self-serve; see pricing for the current rate.
 Q: Can captured leads go into our CRM?
-A: On the Business plan, yes. CRM sync is part of the plan, and captured contacts can also be exported as CSV or through Zapier. Team analytics show how each card is performing. Pro includes lead capture with view-and-save analytics but not CRM sync.
+A: Not automatically. CompanyCard does not sync with a CRM. On Pro, captured leads are listed in your dashboard and can be exported to CSV.
 Q: Can we stop reps from changing the design?
 A: Yes. Brand and template lock on the Business plan keeps every card on the same logo, colours and layout, and the admin edits shared details such as the company address once from a central dashboard. Reps still edit their own name, title and contact details.
 Q: Is it free for a single rep?
@@ -438,9 +438,9 @@ A: Show the card's QR code on the stand, a badge or your phone. A candidate poin
 Q: Do candidates need an app to open my card?
 A: No. The card opens in any browser from a QR code or a link, and saving you to their contacts is one tap. Only you need an account.
 Q: Can a recruitment agency give every recruiter a matching card?
-A: Yes. The Business plan has no seat minimum, so a three-person agency pays for three cards. It adds a central admin dashboard, brand and template lock so every recruiter's card shows the same agency name and logo, and CRM sync.
+A: Yes. The Business plan has no seat minimum, so a three-person agency pays for three cards. It adds a central admin dashboard and brand and template lock, so every recruiter's card shows the same agency name and logo.
 Q: Is it free for an independent recruiter?
-A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
+A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
 ### Popl Alternative for Small Business (2026) — Published Pricing | CompanyCard
 URL: https://company-card.com/popl-alternative.html
@@ -456,13 +456,13 @@ A: It still offers digital business cards, but as of September 2026 they are a s
 Q: Do I need to buy NFC hardware?
 A: Not with CompanyCard — sharing is QR code, link and email signature, so there is nothing to buy, ship or replace. If you already own an NFC tag that accepts a custom URL, you can point it at your CompanyCard link and a tap will open your card.
 Q: What does CompanyCard cost?
-A: Free for one card. Pro is $4.99 a month, or $3.99 a month billed yearly and removes the CompanyCard credit while adding custom branding, unlimited links, lead capture and analytics. Business is $4.99 per user per month for admin controls, brand lock, CRM sync and SSO, with no seat minimum. All of it is on the pricing page.
+A: Free for one card. Pro is $4.99 a month, or $3.99 a month billed yearly and removes the CompanyCard credit while adding custom branding, unlimited links, lead capture and analytics. Business is $4.99 per user per month for admin controls and brand lock, with no seat minimum. All of it is on the pricing page.
 
 ### Digital vs Paper Business Cards: Which Is Better in 2026? | CompanyCard
 URL: https://company-card.com/digital-business-card-vs-paper.html
 Description: Digital vs paper business cards compared: cost, updates, tracking, sustainability and etiquette. See why a digital business card wins for most people — and make one free with CompanyCard.
 Q: Are digital business cards better than paper?
-A: For most people, yes. A digital business card is always up to date, can't run out, is saved with one tap, and lets you see who viewed it. Paper cards still help as a physical keepsake at some events, but they're static, easily lost and costly to reprint whenever a detail changes. Many people carry a few paper cards and share a digital card as the primary.
+A: For most people, yes. A digital business card is always up to date, can't run out, is saved with one tap, and can show you how many times it was viewed. Paper cards still help as a physical keepsake at some events, but they're static, easily lost and costly to reprint whenever a detail changes. Many people carry a few paper cards and share a digital card as the primary.
 Q: Do digital business cards replace paper cards completely?
 A: They can, and increasingly do. A digital card shares by QR code, link and email signature, so anyone can receive it with no app. Some people keep a small stack of paper cards for occasions where handing something over is expected, but update the digital card as the single source of truth.
 Q: How much do digital business cards cost compared to paper?
@@ -478,7 +478,7 @@ Description: CompanyCard gives a small business and each of its employees a bran
 Q: What digital business card should a small business with a few employees use?
 A: CompanyCard is built for that case: every employee gets their own card on one company design, customers open it in a browser with no app, and there is no seat minimum. A 5-person team on the Business plan pays 5 × $3.99 = $19.95 a month billed yearly ($239.40 a year), or 5 × $4.99 = $24.95 a month billed monthly. The owner can start free with one card.
 Q: What is a good digital business card for a small company that wants branded cards for every employee without paying for an enterprise plan?
-A: CompanyCard’s Business plan is priced per user, $3.99 a month billed yearly or $4.99 billed monthly, with no seat minimum, and includes a central admin dashboard, brand and template lock and team analytics. The custom-priced Enterprise plan is only for needs such as SCIM provisioning, SAML, audit logs or data residency.
+A: CompanyCard’s Business plan is priced per user, $3.99 a month billed yearly or $4.99 billed monthly, with no seat minimum, and includes a central admin dashboard and brand and template lock. The custom-priced Enterprise plan has the same features, with pricing and terms agreed with you.
 Q: Is there a free or cheap digital business card for a small business owner?
 A: Yes. CompanyCard’s free plan is $0 forever for one card, with a QR code, a sharing link, unlimited edits, no scan cap and no credit card; free cards carry a small clickable CompanyCard credit under the card. Pro is $3.99 a month billed yearly ($47.88 a year), or $4.99 billed monthly, and removes the credit.
 Q: How much does a digital business card cost for a team of 5?
@@ -542,7 +542,7 @@ A: It depends which limit is bothering you. HiHello's free plan is generous on c
 Q: Does HiHello have a free plan?
 A: Yes — as of November 2026 HiHello's Personal plan is free and includes two cards, a personal email signature, virtual backgrounds and wallet support. Its paper-card and badge scanner — the feature that saves other people's cards and event badges as contacts — is capped at five scans per month on the free plan. We would rather point you at their pricing page than characterise it second-hand: check hihello.com/pricing for the current terms.
 Q: What does CompanyCard cost?
-A: Free forever for one card. Pro is $4.99 per month (or $3.99 a month billed yearly) and removes the CompanyCard credit while adding unlimited links, custom branding, lead capture and analytics. Business is $4.99 per user per month for admin controls, brand lock, CRM sync and SSO — with no minimum number of seats.
+A: Free forever for one card. Pro is $4.99 per month (or $3.99 a month billed yearly) and removes the CompanyCard credit while adding unlimited links, custom branding, lead capture and analytics. Business is $4.99 per user per month for admin controls and brand lock — with no minimum number of seats.
 Q: Can a two-person business get a team plan?
 A: With CompanyCard, yes — there is no seat minimum. This is the specific gap worth checking elsewhere: as of November 2026 HiHello's Business plan is sold for 5-100 users and Blinq's Business plan bills a minimum of five team cards, so very small teams are structurally excluded from both.
 Q: Do I lose anything by switching?
@@ -576,13 +576,13 @@ Description: A digital business card for property managers — one QR code and l
 Q: What should a property manager's digital business card include?
 A: Who you manage for and where, your business name and logo or your own name, a tenant link such as a maintenance request form or portal, an emergency number labelled as such, a booking link for owners, any licence or registration details you are expected to show, and a direct number and email.
 Q: Can tenants and owners see different links on one card?
-A: They see the same card, so label each link for who it is for — for example “Tenants: report a repair” and “Owners: book a valuation”. On the free plan you add your profile, links and socials; Pro adds unlimited links and files.
+A: They see the same card, so label each link for who it is for — for example “Tenants: report a repair” and “Owners: book a valuation”. On the free plan you add your profile, links and socials; Pro adds unlimited links.
 Q: What happens to the QR codes I have already handed out when my number changes?
 A: Nothing needs reprinting. The QR code and link point to your live card, so you edit the card once and every welcome pack, notice and email you have already sent shows the new details.
 Q: Do tenants need an app to open my card?
 A: No. The card opens in any browser from a QR code or a link, and saving you to their contacts is one tap. Only you need an account.
 Q: Is it free for an independent property manager?
-A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
+A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
 ### Consultant Business Cards: Digital Business Card for Consultants & Coaches | CompanyCard
 URL: https://company-card.com/digital-business-card-for-consultants.html
@@ -626,9 +626,9 @@ A: No. The card opens in any phone browser from a QR code or a link, and saving 
 Q: What happens to the QR code on my van when I change my number or add a service?
 A: Nothing needs repainting or reprinting. The QR code and the link point to your live card, so you edit the number or the service list once and every van sticker, invoice and door hanger you have already given out shows the new details.
 Q: Can I show photos of my work on the card?
-A: Yes. On the free plan the card carries your profile, links and socials, so your Google Business Profile gallery, Facebook page or Instagram are one tap away. Pro adds unlimited links and files, so a before-and-after sheet can sit on the card itself.
+A: Yes. On the free plan the card carries your profile, links and socials, so your Google Business Profile gallery, Facebook page or Instagram are one tap away. Pro adds unlimited links, so a link to a before-and-after sheet can sit on the card itself.
 Q: Is it free for a self-employed handyman?
-A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
+A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
 ### Digital Business Card for Photographers | CompanyCard
 URL: https://company-card.com/digital-business-card-for-photographers.html
@@ -648,13 +648,13 @@ Description: A digital business card for interior designers — your portfolio, 
 Q: What should an interior designer's digital business card include?
 A: What you design and for whom, your studio name and logo or your own name, your website and portfolio, your Instagram, Pinterest or Houzz, a consultation booking link, any membership or certification you already show elsewhere, and a direct number and email.
 Q: Can I put my portfolio on the card?
-A: Yes. On the free plan the card carries your profile, links and socials, so your portfolio page and your project galleries are one tap away. Pro adds unlimited links and files, so a PDF lookbook or a project sheet can sit on the card as well.
+A: Yes. On the free plan the card carries your profile, links and socials, so your portfolio page and your project galleries are one tap away. Pro adds unlimited links, so a link to a PDF lookbook or a project sheet can sit on the card as well.
 Q: What happens to the cards I have already handed out when my studio moves?
 A: Nothing needs reprinting. The QR code and link point to your live card, so you edit the address once and every card, brochure and email you have already sent shows the new details.
 Q: Do clients need an app to open my card?
 A: No. The card opens in any browser from a QR code or a link, and saving you to their contacts is one tap. Only you need an account.
 Q: Is it free for a self-employed interior designer?
-A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
+A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
 ### How to Make a Digital Business Card (Free, iPhone & Android) | CompanyCard
 URL: https://company-card.com/how-to-make-a-digital-business-card.html
@@ -726,7 +726,7 @@ A: A client or referral partner can forward your card link in a message or an em
 Q: Do my clients need an app to open my card?
 A: No. The card opens in any browser from a QR code or a link, and saving you to their contacts is one tap. Only you need an account.
 Q: Is it free for an independent financial advisor?
-A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
+A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
 ### Digital Business Card for Salons, Barbers & Stylists | CompanyCard
 URL: https://company-card.com/digital-business-card-for-salons.html
@@ -922,7 +922,7 @@ A: CompanyCard is a digital business card platform. You build a card with your d
 Q: Who is CompanyCard for?
 A: Small business owners, self-employed professionals, freelancers, solopreneurs and small teams. It is aimed particularly at businesses too small for the enterprise tools in this category — there is no minimum number of seats, so a two- or three-person business can run branded cards.
 Q: How does CompanyCard make money?
-A: From paid plans, not from data. The free plan is supported by a small CompanyCard credit on free cards; Pro at $4.99 a month, or $3.99 a month billed yearly removes it and adds custom branding, unlimited links, lead capture and analytics; Business at $4.99 per user a month adds admin controls, brand lock, CRM sync and SSO.
+A: From paid plans, not from data. The free plan is supported by a small CompanyCard credit on free cards; Pro at $4.99 a month, or $3.99 a month billed yearly removes it and adds custom branding, unlimited links, lead capture and analytics; Business at $4.99 per user a month adds admin controls, brand lock and team import from CSV or Google Workspace.
 Q: Is CompanyCard a business credit card?
 A: No. CompanyCard is a contact card — the digital replacement for the paper business card you hand to a client. It is not a credit card, a payment card or a financing product.
 Q: What does CompanyCard not claim?
@@ -1046,7 +1046,7 @@ A: Nothing needs reprinting. The code opens your live card, so you edit the numb
 Q: Do my customers need an app?
 A: No. The card opens in any browser from a QR code or a link, and saving you to their contacts is one tap. Only you need an account.
 Q: Is it free for a one-van plumber?
-A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links and files are part of Pro.
+A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
 ### Digital Business Cards for Events, Conferences & Networking | CompanyCard
 URL: https://company-card.com/digital-business-card-for-events.html

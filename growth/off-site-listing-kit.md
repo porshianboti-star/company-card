@@ -44,7 +44,7 @@ Your link and QR code are permanent. Change your number, role, prices or logo an
 
 The free plan is a full working card: one digital business card, QR code and sharing link, profile, links and socials, and unlimited edits. Free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro ($4.99/month, or $3.99/month billed yearly).
 
-For teams, Business ($4.99/user/month, or $3.99 billed yearly) adds a central admin dashboard, brand and template lock, CRM sync, team analytics and SSO — with no minimum number of seats, so a two-person business can run branded cards without paying for five.
+For teams, Business ($4.99/user/month, or $3.99 billed yearly) adds a central admin dashboard, brand and template lock, and team import from CSV or Google Workspace — with no minimum number of seats, so a two-person business can run branded cards without paying for five.
 ```
 
 **Categories:** Digital Business Card · Business Card Software · Contact
