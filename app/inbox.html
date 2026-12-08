@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leads inbox — CompanyCard</title>
+<!-- A private page: the key that opens it is the part of the address after "#",
+     which a browser never sends to a server. Nothing here may leak it or the
+     leads: no analytics, no fonts or scripts from other hosts, no referrer, not
+     indexable, not framable. The same rules are sent as HTTP headers by /_headers
+     (frame-ancestors and no-store can only be set there). -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ohobtgbyrlczfdztzvqi.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="inbox.css">
+</head>
+<body class="inbox-page">
+<header class="ib-bar"><span class="ib-brand">CompanyCard</span><span class="ib-tag">Leads inbox</span></header>
+<main class="ib-wrap" id="inbox" aria-live="polite"><p class="ib-state">Loading…</p></main>
+<noscript><p class="ib-state">This page needs JavaScript to show your leads.</p></noscript>
+<script src="config.js"></script>
+<script src="inbox.js"></script>
+</body>
+</html>

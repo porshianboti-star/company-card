@@ -47,11 +47,12 @@
     return true;
   }
   /* A view is a person opening someone else's card: not the owner looking at
-     their own (the card is in this browser's storage), not a crawler rendering
+     their own (the card, or the team roster it belongs to, is in this browser's
+     storage), not a crawler rendering
      the page, and not the same tab reloading. */
   V.shouldCount = function (slug) {
     var own = false, seen = false;
-    try { own = !!CC.get(slug); } catch (e) {}
+    try { own = !!CC.get(slug) || !!(CC.teamMemberBySlug && CC.teamMemberBySlug(slug)); } catch (e) {}
     try { seen = sessionStorage.getItem("cc_v_" + slug) === "1"; } catch (e) {}
     var bot = !!navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor/i.test(navigator.userAgent || "");
     return !own && !seen && !bot;
@@ -98,7 +99,9 @@
           '<div class="lead-hp" aria-hidden="true"><label>Leave this empty <input id="lf-hp" type="text" tabindex="-1" autocomplete="off"></label></div>' +
           '<p class="lead-err" id="lead-err" role="alert" hidden></p>' +
           '<button class="btn btn-primary btn-block" type="submit" id="lead-send">Send my details</button>' +
-          '<p class="lead-note">Your details go to ' + esc(name) + ' and are kept by CompanyCard so they can get back to you. ' +
+          /* a team card belongs to the company's account: the admin who rolled it out
+             reads its leads, and so does the person once they have an inbox link */
+          '<p class="lead-note">Your details go to ' + esc(name) + (card.team === true ? ' and ' + (card.company ? esc(card.company) : 'their company') : '') + ' and are kept by CompanyCard so they can get back to you. ' +
             '<a href="https://company-card.com/privacy-policy.html" target="_blank" rel="noopener">Privacy</a></p>' +
         '</form>' +
         '<p class="lead-done" id="lead-done" role="status" hidden></p>' +

@@ -201,3 +201,9 @@ create trigger cards_touch before update on public.cards
 --   consent log, coupon_emails, priv.mail_keys (applied 2026-09-29)
 -- supabase/cc-002-security-hardening.sql  signup_export closed to browser roles,
 --   profile tenant-column guard (applied 2026-09-29)
+-- supabase/cc-003-leads-and-card-stats.sql  card_stats_daily, card_leads, the
+--   card-page functions (views, saves, lead form) and the dashboard counters
+-- supabase/cc-004-team-card-inbox.sql  card_inbox_keys + cc_inbox_key_rotate /
+--   cc_my_inbox_keys / cc_inbox: a private leads-inbox link per card, used by
+--   team cards (written 2026-12-08; apply it BEFORE deploying the app/team.html
+--   and app/inbox.html that call it)

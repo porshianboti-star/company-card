@@ -555,13 +555,14 @@
      A lead is text a stranger typed. Two things can go wrong in a spreadsheet:
      a quote or newline breaks the row (so every cell is quoted and quotes are
      doubled), and a cell whose first visible character is = + - or @ is run as a
-     formula (so those get a leading apostrophe - the standard neutraliser: the cell
+     formula, as is one that starts with a tab or a carriage return (so those get
+     a leading apostrophe - the standard neutraliser: the cell
      is then text in every spreadsheet; Google Sheets hides the apostrophe, Excel
      shows it when it opens a CSV, so "+1 555..." phone numbers read as '+1 555...).
      The BOM makes Excel read the file as UTF-8. */
   CC.csvCell = function (v) {
     v = String(v == null ? "" : v);
-    if (/^\s*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(v)) v = "'" + v;
+    if (/^[\t\r]|^\s*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(v)) v = "'" + v;
     return '"' + v.replace(/"/g, '""') + '"';
   };
   CC.leadsCsv = function (leads) {
@@ -853,10 +854,16 @@
   /* Provision picked members into the team with a status + brand-locked card */
   CC.provision = function (team, members, status) {
     status = status || "invited";
+    /* Rolled out by a Pro account: the card belongs on the account from birth
+       (see "Team cards on the account" below). Anyone else gets the local card
+       with a #c= link, exactly as before. */
+    var srv = !!(global.CCAuth && global.CCAuth.mode === "supabase" && global.CCAuth.isPro && global.CCAuth.isPro());
     members.forEach(function (m) {
-      team.members.push({ id: m.id || CC.uid(), name: m.name, title: m.title || "", email: m.email || "",
+      var row = { id: m.id || CC.uid(), name: m.name, title: m.title || "", email: m.email || "",
         phone: m.phone || "", dept: m.dept || "", links: m.links || [], photo: m.photo || "", cover: m.cover || "",
-        status: status, added: Date.now(), card: CC.memberCard(m, team.company) });
+        status: status, added: Date.now(), card: CC.memberCard(m, team.company) };
+      if (srv) { row.srv = 1; row.slug = CC.teamSlug(); }
+      team.members.push(row);
     });
     return CC.saveTeam(team);
   };
@@ -865,6 +872,59 @@
     member.card = CC.memberCard(member, team.company);
     for (var i = 0; i < team.members.length; i++) { if (team.members[i].id === member.id) { team.members[i] = member; break; } }
     return CC.saveTeam(team);
+  };
+
+  /* ---------- Team cards on the account (2026-12-08) ----------
+     A team card on the account is an ordinary row in `cards`, owned by the admin
+     who rolled it out, so it gets what every Pro card gets: the stable /c/<slug>
+     link that follows edits, no credit line, the contact form and the counters.
+     The roster in this browser stays the place where the card is edited:
+       member.srv       1 = this card belongs on the account. Set when a Pro
+                        account creates the card, or when the admin moves an
+                        older card there from the Team page. Never set silently.
+       member.slug      its address: /c/<slug>
+       member.pushed    signature of the data last saved under that slug
+       member.restored  1 = listed from the account on a browser that did not
+                        create it: it can be shared and removed, not edited
+       member.inboxKey  the key of the private leads-inbox link. It lives in this
+                        browser only. CC.teamCardData copies the card, never the
+                        member, so the key cannot reach the public card data.
+     A member without srv is a local card and keeps its #c= link as before. */
+  CC.teamSlug = function () {
+    var abc = "abcdefghijklmnopqrstuvwxyz0123456789", out = "t", buf = [], i;
+    try { buf = new Uint8Array(12); global.crypto.getRandomValues(buf); }
+    catch (e) { buf = []; for (i = 0; i < 12; i++) buf.push(Math.floor(Math.random() * 256)); }
+    for (i = 0; i < 12; i++) out += abc.charAt(buf[i] % 36);
+    return out;
+  };
+  CC.teamCardData = function (member, team) {
+    var co = (team && team.company) || {};
+    var c = JSON.parse(JSON.stringify(member.card || CC.memberCard(member, co)));
+    delete c.updated;
+    c.id = member.slug;
+    c.team = true;
+    c.teamMember = String(member.id);
+    c.leadForm = co.leadForm === true;
+    c.isPublic = true;
+    return c;
+  };
+  /* Changes when the data does (FNV-1a over the JSON), so a card is pushed again
+     only after an edit. Not a security feature. */
+  CC.teamCardSig = function (data) {
+    var str = JSON.stringify(data), h = 0x811c9dc5, i;
+    for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(16) + "." + str.length;
+  };
+  CC.teamCardUrl = function (member) { return CC.PUBLIC_BASE + encodeURIComponent(member.slug); };
+  /* The key rides in the fragment, which browsers never send to a server. */
+  CC.inboxUrl = function (key) {
+    return location.origin + location.pathname.replace(/[^/]*$/, "") + "inbox.html#k=" + key;
+  };
+  CC.teamMemberBySlug = function (slug) {
+    if (!slug) return null;
+    var ms = CC.team().members || [], i;
+    for (i = 0; i < ms.length; i++) if (ms[i] && ms[i].slug === slug) return ms[i];
+    return null;
   };
 
   /* ============================================================

@@ -238,8 +238,12 @@
         if (r.error) return { error: r.error, data: null };
         return { data: r.data.cards.map(function (c) { return { slug: c.slug, data: c.data, updated_at: c.updatedAt }; }) };
       });
+    /* team cards are left out here (they belong to the Team page, and a roster
+       of them with photos is heavy): syncLocal skips any that slip through */
     return sb.from("cards").select("slug, data, updated_at")
-      .eq("owner_id", A.session.user.id).order("updated_at", { ascending: false });
+      .eq("owner_id", A.session.user.id)
+      .or("data->>team.is.null,data->>team.neq.true")
+      .order("updated_at", { ascending: false });
   };
 
   /* Mark the current user's plan (called when the fake payment completes). */
@@ -286,6 +290,58 @@
     return sb.from("card_leads").delete().eq("owner_id", A.session.user.id).then(null, function () { return { error: { message: "network" } }; });
   };
 
+  /* ---------- Team cards on the account + the private leads inbox ----------
+     (product.js "Team cards on the account"; supabase/cc-004-team-card-inbox.sql)
+     Every function resolves and never rejects. The database decides who may do
+     what - these are convenience wrappers, not the access control. */
+  function teamReady() {
+    return MODE === "supabase" && !!A.session && !!A.profile && A.profile.role === "admin" && A.isPro() && !!window.CC;
+  }
+  /* Save one roster member's card under its slug, owned by the signed-in admin.
+     Resolves to { error, sig }: sig is what to keep as member.pushed. */
+  A.pushTeamCard = function (team, member) {
+    if (!teamReady() || !member || !member.srv || !member.slug || member.restored)
+      return Promise.resolve({ error: { message: "not_available" } });
+    var data = CC.teamCardData(member, team), sig = CC.teamCardSig(data);
+    return sb.from("cards").upsert({
+      company_id: A.profile.company_id, owner_id: A.session.user.id,
+      slug: member.slug, is_public: true, data: data
+    }, { onConflict: "slug" }).then(
+      function (r) { return { error: (r && r.error) || null, sig: sig }; },
+      function () { return { error: { message: "network" } }; });
+  };
+  /* The signed-in admin's team cards as the account has them, without the
+     images: enough to list a card on a browser that did not create it. */
+  A.teamCards = function () {
+    /* an error, not an empty list: "could not ask" must never read as "the account has none" */
+    if (!teamReady()) return Promise.resolve({ data: [], error: { message: "not_available" } });
+    return sb.from("cards")
+      .select("slug, updated_at, name:data->>name, title:data->>title, lead_form:data->leadForm")
+      .eq("owner_id", A.session.user.id).eq("data->>team", "true")
+      .order("updated_at", { ascending: false }).limit(1000)
+      .then(function (r) { return { data: (r && !r.error && Array.isArray(r.data)) ? r.data : [], error: (r && r.error) || null }; },
+            function () { return { data: [], error: { message: "network" } }; });
+  };
+  /* Make (or replace) the inbox link of one of my cards. Resolves to { key } -
+     the only time the key exists outside the holder's link: the database keeps
+     its SHA-256 - or to { error }. A replaced link stops working at once. */
+  A.inboxKeyRotate = function (slug) {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ error: { message: "Not signed in" } });
+    return sb.rpc("cc_inbox_key_rotate", { p_slug: slug }).then(function (r) {
+      var d = r && r.data;
+      if (!r || r.error || !d || d.ok !== true || !/^[0-9a-f]{64}$/.test(String(d.key || "")))
+        return { error: { message: (d && d.error) || "failed" } };
+      return { key: d.key };
+    }, function () { return { error: { message: "network" } }; });
+  };
+  /* Which of my cards have an inbox link, and since when: [{ slug, created_at }]. */
+  A.inboxKeys = function () {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ data: [] });
+    return sb.rpc("cc_my_inbox_keys").then(
+      function (r) { return { data: (r && !r.error && Array.isArray(r.data)) ? r.data : [], error: (r && r.error) || null }; },
+      function () { return { data: [], error: { message: "network" } }; });
+  };
+
   /* Every card + owner of my company (admin only — server enforces). */
   A.companyCards = function () {
     if (MODE === "local") return call("GET", "/api/cards").then(function (r) {
@@ -325,6 +381,9 @@
       var put = A._localSave || window.CC.save;
       r.data.forEach(function (row) {
         if (!row || !row.slug || !row.data || typeof row.data !== "object" || Array.isArray(row.data)) return;
+        /* a team card is an employee's card, kept on the Team page (data.team is
+           set by CC.teamCardData): it is not one of "My cards" */
+        if (row.data.team === true) return;
         var d = {}, k;
         for (k in row.data) if (Object.prototype.hasOwnProperty.call(row.data, k)) d[k] = row.data[k];
         d.id = row.slug;

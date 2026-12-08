@@ -1,0 +1,47 @@
+/* CompanyCard — private leads inbox (app/inbox.html). Kept in its own file: the
+   page allows styles from this site only and loads nothing it does not need. */
+.inbox-page { background: var(--slate-50); min-height: 100vh; font-size: 16px; }
+.ib-bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--slate-100); }
+.ib-brand { font-family: var(--font-display); font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+.ib-tag { font-size: .74rem; font-weight: 700; color: var(--indigo-600); background: var(--indigo-50); border-radius: 999px; padding: 3px 10px; }
+.ib-wrap { max-width: 880px; margin: 0 auto; padding: 26px 18px 70px; }
+.ib-state { text-align: center; color: var(--slate-500); padding: 70px 10px; margin: 0; }
+.ib-state b { display: block; color: var(--ink); font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px; }
+.ib-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ib-head h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.ib-head p { margin: 4px 0 0; color: var(--slate-500); font-size: .92rem; overflow-wrap: anywhere; }
+.ib-head a { color: var(--indigo-600); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.ib-head a:hover { text-decoration: underline; }
+.ib-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 26px; }
+.ib-count { background: #fff; border: 1px solid var(--slate-100); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow-xs); }
+.ib-count b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ib-count span { display: block; color: var(--slate-600); font-size: .88rem; margin-top: 3px; }
+.ib-count i { display: block; font-style: normal; color: var(--slate-400); font-size: .78rem; margin-top: 2px; }
+.ib-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.ib-tools h2 { font-size: 1.15rem; margin: 0; }
+.ib-tools div { display: flex; gap: 10px; }
+.ib-btn { font: inherit; font-size: .88rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--slate-200); background: #fff; color: var(--slate-700); cursor: pointer; }
+.ib-btn:hover { border-color: var(--indigo-500); color: var(--indigo-600); }
+.ib-btn.primary { background: var(--indigo-600); border-color: var(--indigo-600); color: #fff; }
+.ib-btn.primary:hover { background: var(--indigo-700); color: #fff; }
+.ib-btn:disabled { opacity: .5; cursor: default; }
+.ib-empty { border: 1px dashed var(--slate-200); border-radius: 16px; background: #fff; padding: 24px; color: var(--slate-500); font-size: .92rem; margin: 0; }
+.ib-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--slate-100); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.ib-list li { display: grid; grid-template-columns: minmax(140px, 1.1fr) minmax(170px, 1.3fr) minmax(0, 2fr) 104px; gap: 16px; align-items: start; padding: 13px 18px; font-size: .88rem; }
+.ib-list li + li { border-top: 1px solid var(--slate-100); }
+.ib-list b { display: block; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.ib-list .ib-co { display: block; color: var(--slate-500); font-size: .8rem; overflow-wrap: anywhere; }
+.ib-list a { display: block; color: var(--indigo-600); overflow-wrap: anywhere; }
+.ib-list a:hover { text-decoration: underline; }
+.ib-list .ib-plain { display: block; color: var(--slate-600); overflow-wrap: anywhere; }
+.ib-list .ib-note { color: var(--slate-600); white-space: pre-line; overflow-wrap: anywhere; }
+.ib-list .ib-when { color: var(--slate-500); font-size: .8rem; text-align: right; white-space: nowrap; }
+.ib-more { color: var(--slate-500); font-size: .84rem; margin: 12px 4px 0; }
+.ib-foot { color: var(--slate-400); font-size: .8rem; margin: 26px 4px 0; }
+@media (max-width: 720px) {
+  .ib-counts { gap: 8px; }
+  .ib-count { padding: 12px; }
+  .ib-count b { font-size: 1.3rem; }
+  .ib-list li { grid-template-columns: 1fr; gap: 4px; padding: 14px; }
+  .ib-list .ib-when { text-align: left; }
+}

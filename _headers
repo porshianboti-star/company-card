@@ -1,0 +1,32 @@
+# Netlify response headers. Only the private leads inbox is listed: every other
+# page keeps Netlify's defaults, exactly as before this file existed (2026-12-08).
+#
+# app/inbox.html shows one card's leads to whoever holds its link. The key is
+# the part of the address after "#", which a browser never sends to a server,
+# so these rules are about the page around it: do not keep a copy, do not send
+# a referrer, do not allow framing, do not index, and run no script and make no
+# request except to this site and the database.
+
+/app/inbox.html
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ohobtgbyrlczfdztzvqi.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+
+/app/inbox
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ohobtgbyrlczfdztzvqi.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+
+/app/inbox.js
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+
+/app/inbox.css
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff

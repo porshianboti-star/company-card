@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=13">
 </head>
 <body>
 
@@ -57,10 +57,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=13"></script>
 <script src="email-prefs.js"></script>
 <script>CCAuth.guard("any");</script>
-<script src="product.js"></script>
+<script src="product.js?v=13"></script>
 <script>
 (function () {
   "use strict";
@@ -76,6 +76,12 @@
 
   if (!team.members.length || !member) {
     $("#root").innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="em-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h5"/></svg></div><h2>No card to personalise</h2><p>This invite link doesn’t point to a card yet. Ask your admin to add you, or create your own.</p><a class="btn btn-primary btn-lg" href="builder.html">Create a card</a></div>';
+    $("#btn-save").style.display=$("#btn-share").style.display="none";
+    return;
+  }
+  if (member.restored) {
+    /* listed from the account (team.html restore): this browser does not hold what the card was built from */
+    $("#root").innerHTML = '<div class="empty-state" style="grid-column:1/-1"><h2>This card was set up in another browser</h2><p>It can be edited from the browser where your team was set up. From here you can share it, give it a leads inbox link or remove it.</p><a class="btn btn-primary btn-lg" href="team.html">Back to the team</a></div>';
     $("#btn-save").style.display=$("#btn-share").style.display="none";
     return;
   }
@@ -145,15 +151,33 @@
   }
 
   /* save + share */
-  function save(){ if(!member.name){ toast("Add your name first"); return false; } member.status="active"; CC.refreshMember(team, member); toast("Saved — your card is live"); return true; }
+  /* A card that is on the account (member.srv, see product.js "Team cards on the
+     account") is saved there too, so the link people already have shows the
+     edit. Resolves to true when the account copy is current. A local card
+     (no srv) is never moved to the account from here. */
+  var pushing = null;
+  function pushToAccount(){
+    if (!member.srv || !member.slug || !window.CCAuth || CCAuth.mode !== "supabase") return Promise.resolve(false);
+    pushing = CCAuth.pushTeamCard(team, member).then(function (r) {
+      if (r.error) { if (r.error.message !== "not_available") toast("Saved here, but not to your account yet. Try again."); return false; }
+      member.pushed = r.sig; CC.saveTeam(team); return true;
+    });
+    return pushing;
+  }
+  function save(){ if(!member.name){ toast("Add your name first"); return false; } member.status="active"; CC.refreshMember(team, member); toast("Saved — your card is live"); pushToAccount(); return true; }
   $("#btn-save").onclick=save; $("#btn-save2").onclick=save;
   function openShare(){
     if(!member.name){ toast("Add your name first"); return; }
     save();
-    var full=location.href.replace(/[^/]*(\?.*)?$/,"")+"card.html#c="+CC.encode(member.card||liveCard(), true);
-    $("#share-url").value=full; $("#open-card").href=full;
-    CC.qr($("#share-qr"), full, 192);
-    $("#share-modal").hidden=false;
+    (pushing || Promise.resolve(false)).then(function () {
+      /* the account link once the card has been saved there at least once; the
+         self-contained #c= link otherwise, exactly as before */
+      var full = (member.srv && member.slug && member.pushed) ? CC.teamCardUrl(member)
+        : location.href.replace(/[^/]*(\?.*)?$/,"")+"card.html#c="+CC.encode(member.card||liveCard(), true);
+      $("#share-url").value=full; $("#open-card").href=full;
+      CC.qr($("#share-qr"), full, 192);
+      $("#share-modal").hidden=false;
+    });
   }
   $("#btn-share").onclick=openShare; $("#btn-share2").onclick=openShare;
   $("#modal-close").onclick=function(){ $("#share-modal").hidden=true; };
