@@ -205,5 +205,9 @@ create trigger cards_touch before update on public.cards
 --   card-page functions (views, saves, lead form) and the dashboard counters
 -- supabase/cc-004-team-card-inbox.sql  card_inbox_keys + cc_inbox_key_rotate /
 --   cc_my_inbox_keys / cc_inbox: a private leads-inbox link per card, used by
---   team cards (written 2026-12-08; apply it BEFORE deploying the app/team.html
---   and app/inbox.html that call it)
+--   team cards; cc_card_public (one published card by slug) and per-card lead
+--   caps for team cards (written 2026-12-08; apply it BEFORE deploying the
+--   app/team.html, app/inbox.html and app/c.html that call it)
+-- supabase/cc-005-cards-not-listable.sql  drops cards_public_read (created above):
+--   published cards are read one at a time through cc_card_public, never listed
+--   (apply it AFTER the site that calls cc_card_public is live)

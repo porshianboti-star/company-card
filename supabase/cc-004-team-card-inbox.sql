@@ -3,6 +3,8 @@
 -- ------------------------------------------------------------
 -- ROLLBACK (removes only what this file adds; cards, leads and counters stay):
 --   drop function if exists public.cc_inbox(text);
+--   drop function if exists public.cc_card_public(text);   -- only with cc-005 rolled back and the old card page live
+--   (cc_submit_lead: run its definition from cc-003 again to restore the old caps)
 --   drop function if exists public.cc_inbox_key_rotate(text);
 --   drop function if exists public.cc_my_inbox_keys();
 --   drop table    if exists public.card_inbox_keys;
@@ -28,6 +30,8 @@
 --                              call replaces the hash, so the old link is dead
 --   cc_my_inbox_keys()         signed-in card owner → which of my cards have a key
 --   cc_inbox(key)              anyone → that card's name, counts and newest leads
+--   cc_card_public(slug)       anyone → one published card (the public card page)
+--   cc_submit_lead(...)        cc-003's function with per-card caps for team cards
 --
 -- Access model
 --   * card_inbox_keys has RLS on, NO policy and no grant: reachable only through
@@ -181,5 +185,147 @@ begin
 end $$;
 revoke all on function public.cc_inbox(text) from public, anon, authenticated;
 grant execute on function public.cc_inbox(text) to anon, authenticated;
+
+-- ---------- 3. One published card by slug ----------
+-- The public card page reads its card through this function. Until cc-005 the
+-- page read public.cards directly under the policy cards_public_read, which
+-- also let anyone LIST every published card; with team cards on the server that
+-- list would be a staff directory per company. This returns one card for one
+-- slug and nothing else. cc-005 then removes the policy.
+create or replace function public.cc_card_public(p_slug text)
+returns jsonb
+language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('data', c.data, 'updated_at', c.updated_at)
+  from public.cards c
+  where p_slug is not null and char_length(p_slug) between 1 and 80
+    and c.slug = p_slug and c.is_public
+  limit 1
+$$;
+revoke all on function public.cc_card_public(text) from public, anon, authenticated;
+grant execute on function public.cc_card_public(text) to anon, authenticated;
+
+-- ---------- 4. Lead caps: a team card answers for itself ----------
+-- cc_submit_lead exactly as in cc-003, except for the block marked cc-004.
+create or replace function public.cc_submit_lead(
+  p_slug text, p_name text,
+  p_email text default null, p_phone text default null,
+  p_company text default null, p_note text default null)
+returns jsonb
+language plpgsql volatile security definer set search_path = public, pg_temp as $$
+declare
+  c record;
+  v_name text; v_email text; v_phone text; v_company text; v_note text;
+  v_team boolean;
+  -- characters nobody can see: C1 controls, zero-width and bidi marks, line and
+  -- paragraph separators, the byte-order mark
+  k_hidden constant text := '[\u0080-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF]+';
+begin
+  if p_slug is null or char_length(p_slug) = 0 or char_length(p_slug) > 80 then
+    return jsonb_build_object('ok', false, 'error', 'not_available');
+  end if;
+  -- refuse oversized input before doing any work on it
+  if char_length(coalesce(p_name, '')) > 400 or char_length(coalesce(p_email, '')) > 400
+     or char_length(coalesce(p_phone, '')) > 200 or char_length(coalesce(p_company, '')) > 400
+     or char_length(coalesce(p_note, '')) > 4000 then
+    return jsonb_build_object('ok', false, 'error', 'too_long');
+  end if;
+
+  -- every field loses the invisible characters; single-line fields then lose every
+  -- control character and no-break space; the note keeps tab and newline
+  v_name    := nullif(btrim(regexp_replace(regexp_replace(coalesce(p_name, ''),    k_hidden, '', 'g'), '[[:cntrl:]\u00A0]+', ' ', 'g')), '');
+  v_email   := nullif(lower(regexp_replace(regexp_replace(coalesce(p_email, ''),   k_hidden, '', 'g'), '[[:cntrl:][:space:]\u00A0]+', '', 'g')), '');
+  v_phone   := nullif(btrim(regexp_replace(regexp_replace(coalesce(p_phone, ''),   k_hidden, '', 'g'), '[[:cntrl:]\u00A0]+', ' ', 'g')), '');
+  v_company := nullif(btrim(regexp_replace(regexp_replace(coalesce(p_company, ''), k_hidden, '', 'g'), '[[:cntrl:]\u00A0]+', ' ', 'g')), '');
+  v_note    := nullif(btrim(regexp_replace(regexp_replace(coalesce(p_note, ''),    k_hidden, '', 'g'),
+                 '[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F]+', '', 'g'), E' \t\n\r'), '');
+
+  if v_name is null then
+    return jsonb_build_object('ok', false, 'error', 'name_required');
+  end if;
+  if v_email is null and v_phone is null then
+    return jsonb_build_object('ok', false, 'error', 'contact_required');
+  end if;
+  if char_length(v_name) > 120 or char_length(coalesce(v_company, '')) > 120
+     or char_length(coalesce(v_note, '')) > 1000 then
+    return jsonb_build_object('ok', false, 'error', 'too_long');
+  end if;
+  -- an address, and nothing a mailto: link would read as headers (?bcc=…&body=…)
+  if v_email is not null and (char_length(v_email) > 200
+     or v_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'
+     or v_email ~ '[?&#%<>",;\\]') then
+    return jsonb_build_object('ok', false, 'error', 'bad_email');
+  end if;
+  if v_phone is not null and (char_length(v_phone) > 40
+     or v_phone !~ '^[0-9+()./ #*-]+$'
+     or char_length(regexp_replace(v_phone, '[^0-9]', '', 'g')) < 5) then
+    return jsonb_build_object('ok', false, 'error', 'bad_phone');
+  end if;
+
+  select id, slug, owner_id, company_id, data into c
+    from public.cards where slug = p_slug and is_public limit 1;
+  if not found
+     or not coalesce(c.data -> 'leadForm' = 'true'::jsonb, false)
+     or not public.cc_card_is_pro(c.owner_id, c.company_id)
+     -- a card delivers leads only to a member of its own company (see section 0)
+     or not exists (select 1 from public.profiles o
+                    where o.id = c.owner_id and o.company_id = c.company_id) then
+    return jsonb_build_object('ok', false, 'error', 'not_available');
+  end if;
+
+  -- one submission at a time per owner, so the duplicate check and the caps
+  -- below cannot be overshot by requests that arrive together
+  perform pg_advisory_xact_lock(hashtextextended('cc_lead:' || c.owner_id::text, 0));
+
+  -- the same person pressing Send twice is one lead
+  if exists (
+    select 1 from public.card_leads
+    where card_id = c.id and created_at > now() - interval '10 minutes'
+      and name = v_name
+      and email is not distinct from v_email
+      and phone is not distinct from v_phone
+  ) then
+    return jsonb_build_object('ok', true);
+  end if;
+
+  -- flood caps. Per card and per owner, all on rolling windows so a form that
+  -- was flooded opens again by itself; the last line is a circuit breaker for
+  -- the whole table, set far above what the owners' own caps let through in
+  -- ordinary use.
+  --
+  -- cc-004: a team card answers for itself only. Every team card has the admin
+  -- as its owner, so under the owner caps one flooded card would close the form
+  -- on every colleague's card. A team card gets its own 90-day cap instead, and
+  -- the owner caps count the leads of the owner's personal cards only.
+  v_team := coalesce(c.data -> 'team' = 'true'::jsonb, false);
+  if (select count(*) from public.card_leads
+        where card_id = c.id and created_at > now() - interval '1 hour') >= 60
+     or (select count(*) from public.card_leads
+        where card_id = c.id and created_at > now() - interval '1 day') >= 300
+     or (v_team and (select count(*) from public.card_leads
+        where card_id = c.id and created_at > now() - interval '90 days') >= 2000)
+     or (not v_team and (select count(*) from public.card_leads l
+        where l.owner_id = c.owner_id and l.created_at > now() - interval '1 day'
+          and not exists (select 1 from public.cards t
+                          where t.id = l.card_id and coalesce(t.data -> 'team' = 'true'::jsonb, false))) >= 600)
+     or (not v_team and (select count(*) from public.card_leads l
+        where l.owner_id = c.owner_id and l.created_at > now() - interval '90 days'
+          and not exists (select 1 from public.cards t
+                          where t.id = l.card_id and coalesce(t.data -> 'team' = 'true'::jsonb, false))) >= 5000)
+     or (select count(*) from public.card_leads
+        where created_at > now() - interval '1 day') >= 5000 then
+    return jsonb_build_object('ok', false, 'error', 'busy');
+  end if;
+
+  begin
+    insert into public.card_leads (card_id, card_slug, owner_id, name, email, phone, company, note)
+    values (c.id, c.slug, c.owner_id, v_name, v_email, v_phone, v_company, v_note);
+  exception when foreign_key_violation then
+    -- the card or the account was deleted between the lookup and the insert
+    return jsonb_build_object('ok', false, 'error', 'not_available');
+  end;
+  return jsonb_build_object('ok', true);
+end $$;
+revoke all on function public.cc_submit_lead(text, text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.cc_submit_lead(text, text, text, text, text, text) to anon, authenticated;
 
 notify pgrst, 'reload schema';

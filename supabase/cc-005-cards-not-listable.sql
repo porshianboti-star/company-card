@@ -1,0 +1,24 @@
+-- ============================================================
+-- CompanyCard — cc-005: published cards can no longer be listed (2026-12-08)
+-- ------------------------------------------------------------
+-- ROLLBACK:
+--   create policy cards_public_read on public.cards for select using (is_public = true);
+--   notify pgrst, 'reload schema';
+--
+-- Why: cards_public_read let any caller with the public API key read EVERY
+-- published card (GET /rest/v1/cards), not only the one whose link they hold.
+-- A card is public to whoever has its link; the whole table was never meant to
+-- be a directory. With team cards stored on the server (cc-004) that list would
+-- give a company's staff, with e-mail addresses and phone numbers, to anyone.
+--
+-- After this file an anonymous caller reads a card only through
+-- cc_card_public(slug) (cc-004). Signed-in users keep their own rows
+-- (cards_owner_all) and admins keep their company's rows (cards_admin_*).
+--
+-- ORDER: apply cc-004, deploy the site whose app/c.html calls cc_card_public,
+-- check a live /c/<slug> page, THEN apply this file. Applied the other way
+-- round, every public card page shows "not public" until the site is deployed.
+-- Never touches schema mb.
+-- ============================================================
+drop policy if exists cards_public_read on public.cards;
+notify pgrst, 'reload schema';
