@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=14">
 </head>
 <body>
 
@@ -49,21 +49,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js?v=13"></script>
+<script src="auth.js?v=14"></script>
 <script>CCAuth.guard("admin");</script>
-<script src="product.js?v=13"></script>
+<script src="product.js?v=14"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return CC.esc(s); };
-  function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove("show");},2600); }
+  function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove("show");},3200); }
   function num(n) { n = Number(n); return isFinite(n) ? n.toLocaleString("en-US") : "0"; }
   function when(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
   function copy(text, done) {
     function fallback() { var i = document.createElement("textarea"); i.value = text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(i); done(); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 
   var root = $("#team-root");
 
@@ -73,22 +74,39 @@
      counters, the contact form, a private leads inbox per person). Without Pro,
      or without a cloud account, this page is the browser-only roster it always
      was. A card is put on the account only when a Pro account creates it or
-     when the admin presses "Save to your account". */
+     when the admin presses "Save to your account" - and a card that was removed
+     from the account is never put back by this page on its own. */
   var SRV = !!(window.CCAuth && CCAuth.mode === "supabase");
   var pro = null;                 /* null = not known yet */
+  var accountOk = false;          /* the account's own list of team cards was read: only then is anything saved */
+  var accountErr = false;         /* ...and this is the read having failed */
   var stats = null;               /* slug -> counters, null = not loaded */
   var keys = null;                /* slug -> when its inbox link was made; null = not loaded, false = failed */
   var busy = {}, failed = {};     /* member id -> true while saving / after a failed save */
 
-  function member(id) { return CC.team().members.filter(function (x) { return x.id === id; })[0] || null; }
+  /* Housekeeping on every load, before anything is drawn: every row needs an id
+     of its own (a roster saved by an earlier build can hold the same id twice),
+     and no roster may hold the key of an inbox link (CC.team() drops it on read;
+     this writes the cleaned roster back so it is gone from storage too). */
+  (function () {
+    var raw = ""; try { raw = localStorage.getItem("cc_team_v1") || ""; } catch (e) {}
+    var t = CC.team(), dirty = CC.uniqueMemberIds(t);
+    if (raw.indexOf('"inboxKey') !== -1) dirty = true;
+    if (dirty) { try { CC.saveTeam(t); } catch (e) {} }
+  })();
+
+  function same(a, b) { return String(a) === String(b); }
+  function member(id) { return CC.team().members.filter(function (x) { return same(x.id, id); })[0] || null; }
   /* The roster is one JSON value: change a member on a fresh read, never from a copy held across a request. */
   function patchMember(id, fn) {
     var t = CC.team(), i;
-    for (i = 0; i < t.members.length; i++) if (t.members[i].id === id) { fn(t.members[i]); CC.saveTeam(t); return t.members[i]; }
+    for (i = 0; i < t.members.length; i++) if (same(t.members[i].id, id)) { fn(t.members[i]); CC.saveTeam(t); return t.members[i]; }
     return null;
   }
   function onAccount(m) { return !!(m && m.srv && m.slug); }
   function isLive(m) { return onAccount(m) && !!m.pushed; }
+  /* back to a card that lives in this browser only: saving it to the account again is the admin's choice, and gets a new address */
+  function makeLocal(m) { delete m.srv; delete m.slug; delete m.pushed; }
   function bySlug(rows, f) { var o = {}; (rows || []).forEach(function (r) { if (r && r.slug) o[r.slug] = f ? r[f] : r; }); return o; }
 
   function render(){
@@ -131,11 +149,12 @@
     var local = t.members.filter(function (m) { return !onAccount(m); }).length;
     var restored = t.members.filter(function (m) { return m.restored; }).length;
     return '<div class="team-bar">'+
-      '<label class="tb-switch"><input type="checkbox" id="lead-sw"'+(co.leadForm===true?' checked':'')+'>'+
+      (accountErr ? '<p class="tb-note err">We couldn’t read your account just now, so nothing on this page is being saved to it. Reload the page to try again.</p>' : '')+
+      '<label class="tb-switch"><input type="checkbox" id="lead-sw"'+(co.leadForm===true?' checked':'')+(accountOk?'':' disabled')+'>'+
         '<span><b>Contact form on team cards</b><i>People who open a card can send their details. You see every lead under My cards, and each person can have a private inbox link for their own.</i></span></label>'+
       (restored ? '<p class="tb-note">'+restored+(restored===1?' card was':' cards were')+' set up in another browser. '+(restored===1?'It keeps':'They keep')+' the setting chosen there and can be edited there.</p>' : '')+
       (local ? '<div class="tb-move"><p><b>'+local+(local===1?' team card lives':' team cards live')+' only in this browser.</b> Save '+(local===1?'it':'them')+' to your account for one link per person that follows your edits, with views, contact saves and leads. Links you already shared keep opening the card as it was when you shared it.</p>'+
-        '<button class="btn btn-primary" id="move-all" type="button">Save to your account</button></div>' : '')+
+        '<button class="btn btn-primary" id="move-all" type="button"'+(accountOk?'':' disabled')+'>Save to your account</button></div>' : '')+
     '</div>';
   }
 
@@ -147,7 +166,7 @@
     del: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>'
   };
   function ic(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[name]+'</svg>'; }
-  function opBtn(attr, id, label, icon) { return '<button class="ic" type="button" '+attr+'="'+esc(id)+'" aria-label="'+label+'" title="'+label+'">'+ic(icon)+'</button>'; }
+  function opBtn(attr, id, label, icon, on) { return '<button class="ic'+(on?' on':'')+'" type="button" '+attr+'="'+esc(id)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+ic(icon)+'</button>'; }
 
   function statHTML(m) {
     if (!onAccount(m)) return '<span class="m-note">In this browser only</span>';
@@ -162,8 +181,10 @@
   }
   function rowHTML(m, withStats){
     var sub=[m.title,m.email].filter(Boolean).map(esc).join(" · ");
+    var hasKey = !!(keys && keys[m.slug]);
     var ops = (m.restored ? '' : '<a class="ic" href="employee.html?id='+encodeURIComponent(m.id)+'" aria-label="Personalise" title="Personalise card">'+ic("edit")+'</a>')+
-      (withStats && isLive(m) ? opBtn("data-copy", m.id, "Copy card link", "link")+opBtn("data-inbox", m.id, "Leads inbox link", "inbox") : '')+
+      (withStats && isLive(m) ? opBtn("data-copy", m.id, "Copy card link", "link")+
+        opBtn("data-inbox", m.id, hasKey ? "Leads inbox link · made " + when(keys[m.slug]) : "Leads inbox link", "inbox", hasKey) : '')+
       opBtn("data-open", m.id, "Open card", "open")+opBtn("data-del", m.id, "Remove", "del");
     return '<div class="m-row">'+
       '<div class="who"><div class="av">'+esc(CC.initials(m.name))+'</div><div style="min-width:0"><b>'+esc(m.name)+'</b><span>'+sub+'</span></div></div>'+
@@ -185,17 +206,24 @@
   function del(id){
     var m=member(id), live=isLive(m);
     if(!confirm('Remove '+(m?m.name:"this person")+" from the team? "+(live?"Their card link stops working. Leads already received stay in your Leads list.":"Their card will be revoked."))) return;
-    function drop(){ var t=CC.team(); t.members=t.members.filter(function(x){return x.id!==id;}); CC.saveTeam(t); delete busy[id]; delete failed[id]; toast("Removed"); render(); }
+    function drop(){ var t=CC.team(); t.members=t.members.filter(function(x){return !same(x.id,id);}); CC.saveTeam(t); delete busy[id]; delete failed[id]; toast("Removed"); render(); }
     if (!live) { drop(); return; }
-    if (!SRV || !CCAuth.session) { toast("Sign in to remove a card that is saved to your account"); return; }
-    function no(){ toast("Could not remove the card from your account. Try again."); }
-    CCAuth.deleteCard(m.slug).then(function (r) { if (r && r.error) no(); else drop(); }, no);
+    /* The card is on the account: the row goes only when the account says a row
+       was really deleted. No error is not enough - a sign-in that has expired
+       deletes nothing and reports no error, and the card would stay public. */
+    function no(){ toast("The card was not removed from your account, so it is still live. Reload the page and try again."); }
+    if (!SRV || !CCAuth.session) { no(); return; }
+    CCAuth.deleteTeamCard(m.slug).then(function (r) { if (!r || r.error || r.removed < 1) no(); else drop(); }, no);
   }
 
-  /* ---------- saving cards to the account ---------- */
+  /* ---------- saving cards to the account ----------
+     Nothing is saved until this page has read the account's own list of team
+     cards (accountOk): what that list holds decides which cards are listed
+     from another browser, which were removed there, and whether the contact
+     form is on. */
   function syncAll() {
-    if (pro !== true) return;
-    var t = CC.team(), queue = [], saved = 0, bad = 0, running = 0, finished = false;
+    if (pro !== true || !accountOk) return;
+    var t = CC.team(), queue = [], saved = 0, bad = 0, gone = 0, running = 0, finished = false;
     t.members.forEach(function (m) {
       if (!onAccount(m) || m.restored || busy[m.id] || failed[m.id]) return;
       if (CC.teamCardSig(CC.teamCardData(m, t)) !== m.pushed) queue.push(m.id);
@@ -206,49 +234,56 @@
     function done() {
       if (finished) return; finished = true;
       render();
-      if (bad) toast(bad + (bad === 1 ? " card" : " cards") + " could not be saved to your account");
-      else if (saved) toast(saved + (saved === 1 ? " team card" : " team cards") + " saved to your account");
+      if (gone) toast(plural(gone, "card is", "cards are") + " no longer on your account. " + (gone === 1 ? "It is" : "They are") + " in this browser only now.");
+      else if (bad) toast(plural(bad, "card", "cards") + " could not be saved to your account");
+      else if (saved) toast(plural(saved, "team card", "team cards") + " saved to your account");
       if (saved) loadStats();
     }
     function next() {
       if (!queue.length) { if (!running) done(); return; }
-      var id = queue.shift(), t2 = CC.team(), m = t2.members.filter(function (x) { return x.id === id; })[0];
+      var id = queue.shift(), t2 = CC.team(), m = t2.members.filter(function (x) { return same(x.id, id); })[0];
       if (!m) { delete busy[id]; next(); return; }
       running++;
       CCAuth.pushTeamCard(t2, m).then(function (r) {
         running--; delete busy[id];
-        if (r.error) { failed[id] = true; bad++; }
+        if (r.gone) { gone++; patchMember(id, makeLocal); }       /* removed from the account elsewhere: never put back from here */
+        else if (r.error) { failed[id] = true; bad++; }
         else { saved++; patchMember(id, function (x) { x.pushed = r.sig; }); }
         next();
       });
     }
     for (var i = 0; i < 3; i++) next();
   }
+  function offline() { toast("We couldn’t read your account. Reload the page and try again."); }
   function moveAll() {
+    if (!accountOk) { offline(); return; }
     var t = CC.team();
     t.members.forEach(function (m) { if (!onAccount(m)) { m.srv = 1; if (!m.slug) m.slug = CC.teamSlug(); } });
     CC.saveTeam(t); failed = {}; render(); syncAll();
   }
   function setLeadForm(on) {
+    if (!accountOk) { offline(); render(); return; }
     var t = CC.team(); t.company = t.company || {}; t.company.leadForm = on === true; CC.saveTeam(t);
     failed = {}; syncAll();
   }
-  /* Cards this account has that this browser does not know: list them, so they
-     can be shared, given an inbox link and removed from here too. They are never
-     pushed from here - this browser does not hold what they were built from. */
+  /* Read the account's list of team cards and bring this browser's roster in
+     line with it. Resolves to true when the list was read.
+       - a card the account has and this browser does not know is listed here,
+         so it can be shared, given an inbox link and removed from here too. It
+         is never saved from here: this browser does not hold what it was built from.
+       - a card this browser saved and the account no longer has was removed from
+         another browser. It is NOT saved again: it becomes a card of this browser
+         only (or leaves the list, if it was only listed from the account), and
+         putting it back on the account is the admin's explicit "Save to your account". */
   function restore() {
     return CCAuth.teamCards().then(function (r) {
-      if (r.error) return;
-      var t = CC.team(), have = {}, onServer = {}, changed = false, anyForm = false, n = t.members.length;
+      if (r.error) return false;
+      var t = CC.team(), have = {}, onServer = {}, changed = false, anyForm = false, n = t.members.length, wentLocal = 0;
       t.company = t.company || {};
       r.data.forEach(function (row) { if (row && row.slug) onServer[row.slug] = 1; });
-      /* The account no longer has a card this browser thought it had saved (it was
-         removed from another browser). A card listed from the account goes from
-         the list too; a card this browser can edit is still on its roster, so it
-         is saved again and its link works again. Skipped when the list may be cut. */
-      if (r.data.length < 1000) {
+      if (r.data.length < 1000) {     /* the list is whole: a missing slug really is missing */
         t.members = t.members.filter(function (m) { return !(m.restored && !onServer[m.slug]); });
-        t.members.forEach(function (m) { if (onAccount(m) && !m.restored && m.pushed && !onServer[m.slug]) { delete m.pushed; changed = true; } });
+        t.members.forEach(function (m) { if (onAccount(m) && !m.restored && m.pushed && !onServer[m.slug]) { makeLocal(m); wentLocal++; changed = true; } });
         if (t.members.length !== n) changed = true;
       }
       t.members.forEach(function (m) { if (m.slug) have[m.slug] = 1; });
@@ -263,19 +298,24 @@
       /* never switch a form off just because this browser has no opinion yet */
       if (typeof t.company.leadForm !== "boolean" && anyForm) { t.company.leadForm = true; changed = true; }
       if (changed) CC.saveTeam(t);
-    });
+      if (wentLocal) toast(plural(wentLocal, "card was", "cards were") + " removed from your account in another browser. " + (wentLocal === 1 ? "It is" : "They are") + " in this browser only now.");
+      return true;
+    }, function () { return false; });
   }
   function loadStats() { return CCAuth.cardStats().then(function (r) { stats = bySlug(r.data); render(); }); }
-  function loadKeys() { return CCAuth.inboxKeys().then(function (r) { keys = r.error ? false : bySlug(r.data, "created_at"); if (ibFor) paintInbox(); }); }
+  function loadKeys() { return CCAuth.inboxKeys().then(function (r) { keys = r.error ? false : bySlug(r.data, "created_at"); render(); if (ibFor) paintInbox(); }); }
 
   /* ---------- the private leads inbox link ----------
-     Only the fingerprint of a key is stored on the account, so the link can be
-     shown again only in the browser that made it (member.inboxKey). Anywhere
-     else the admin replaces it. */
-  var ibFor = null, ibBusy = false;
+     The key in a link opens that person's leads, so it is treated like a
+     password that is shown once: it exists in this page's memory from the
+     moment it is made until this window is closed, and nowhere else - not in
+     the roster, not in any storage. The account keeps only its fingerprint.
+     Afterwards the row says that a link exists and since when; the way to get
+     a link again is to replace it, which switches the old one off. */
+  var ibFor = null, ibBusy = false, ibKey = null;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function openInbox(id) { ibFor = id; ibBusy = false; paintInbox(); $("#inbox-modal").hidden = false; if (!keys) loadKeys(); }
-  function closeInbox() { ibFor = null; $("#inbox-modal").hidden = true; }
+  function openInbox(id) { ibFor = id; ibBusy = false; ibKey = null; paintInbox(); $("#inbox-modal").hidden = false; if (!keys) loadKeys(); }
+  function closeInbox() { ibFor = null; ibKey = null; ibBusy = false; $("#ib-body").textContent = ""; $("#inbox-modal").hidden = true; }
   function paintInbox() {
     var m = member(ibFor), body = $("#ib-body"); if (!m || !body) return;
     var who = m.name || "this person", t = CC.team();
@@ -284,17 +324,17 @@
     if (keys === null) { body.appendChild(el("p", "ib-p", "Checking…")); return; }
     if (keys === false) { body.appendChild(el("p", "ib-p", "We couldn’t check this card’s inbox link. Close this window and try again.")); return; }
     var at = keys[m.slug], act = el("div", "ib-actions"), b;
-    if (at && m.inboxKey && m.inboxKeyAt === at) {
+    if (ibKey) {
       var row = el("div", "share-link"), inp = el("input", "inp");
-      inp.type = "text"; inp.readOnly = true; inp.id = "ib-url"; inp.value = CC.inboxUrl(m.inboxKey);
+      inp.type = "text"; inp.readOnly = true; inp.id = "ib-url"; inp.value = CC.inboxUrl(ibKey);
       b = el("button", "btn btn-primary", "Copy"); b.type = "button";
       b.onclick = function () { copy(inp.value, function () { toast("Inbox link copied"); }); };
       row.appendChild(inp); row.appendChild(b); body.appendChild(row);
-      body.appendChild(el("p", "ib-small", "Send it only to " + who + ". Made " + when(at) + "."));
-      b = el("button", "btn btn-ghost", "Replace link"); b.type = "button"; b.onclick = function () { rotate(true); };
+      body.appendChild(el("p", "ib-small", "Copy it now and send it only to " + who + ". It is shown once: when you close this window it cannot be shown again, only replaced."));
+      b = el("button", "btn btn-ghost", "Done"); b.type = "button"; b.onclick = closeInbox;
       act.appendChild(b);
     } else if (at) {
-      body.appendChild(el("p", "ib-p", "This card has an inbox link, made " + when(at) + ". It can’t be shown again here: only its fingerprint is stored. Replacing it gives you a new link and switches the old one off."));
+      body.appendChild(el("p", "ib-p", "This card has an inbox link, made " + when(at) + ". A link is shown once, when it is made. Replacing it gives you a new link and switches the old one off."));
       b = el("button", "btn btn-primary", "Replace link"); b.type = "button"; b.onclick = function () { rotate(true); };
       act.appendChild(b);
     } else {
@@ -302,7 +342,7 @@
       b = el("button", "btn btn-primary", "Create inbox link"); b.type = "button"; b.onclick = function () { rotate(false); };
       act.appendChild(b);
     }
-    if (ibBusy) b.disabled = true;
+    if (ibBusy && !ibKey) b.disabled = true;
     body.appendChild(act);
     if (!(t.company && t.company.leadForm === true) && !m.restored)
       body.appendChild(el("p", "ib-small", "The contact form on team cards is off, so the inbox shows the counters only."));
@@ -317,12 +357,13 @@
         toast(r.error.message === "not_pro" ? "The leads inbox needs an active Pro plan." : "Could not make the link. Try again.");
         return;
       }
+      /* held in memory only, and only while this window still shows this person */
+      if (ibFor === id) ibKey = r.key;
       return CCAuth.inboxKeys().then(function (k) {
         if (!keys) keys = {};
         if (!k.error) keys = bySlug(k.data, "created_at");
         if (!keys[m.slug]) keys[m.slug] = new Date().toISOString();
-        patchMember(id, function (x) { x.inboxKey = r.key; x.inboxKeyAt = keys[x.slug]; });
-        ibBusy = false; if (ibFor === id) paintInbox();
+        ibBusy = false; render(); if (ibFor === id) paintInbox();
         toast(replacing ? "New inbox link ready. The old one is off." : "Inbox link ready");
       });
     });
@@ -351,7 +392,12 @@
     pro = p.role === "admin" && CCAuth.isPro();
     render();
     if (!pro) return;
-    restore().then(function () { render(); syncAll(); loadStats(); loadKeys(); });
+    restore().then(function (ok) {
+      accountOk = ok === true; accountErr = !accountOk;
+      render();
+      loadStats(); loadKeys();
+      if (accountOk) syncAll();       /* a failed read saves nothing: see syncAll */
+    });
   });
 })();
 </script>

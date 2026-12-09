@@ -745,7 +745,17 @@
     return { company: { name: "", domain: "", color: "indigo", template: "minimal", logo: "", lockBrand: true },
              members: [], source: "", connected: null, updated: 0 };
   };
-  CC.team = function () { try { return JSON.parse(localStorage.getItem(TKEY)) || CC.blankTeam(); } catch (e) { return CC.blankTeam(); } };
+  CC.team = function () {
+    var t;
+    try { t = JSON.parse(localStorage.getItem(TKEY)) || CC.blankTeam(); } catch (e) { t = CC.blankTeam(); }
+    if (!t || typeof t !== "object") t = CC.blankTeam();
+    if (!Array.isArray(t.members)) t.members = [];
+    /* The key of a leads-inbox link is shown once and never stored. A roster
+       written by an earlier build may still hold one: it is dropped on every
+       read, so the next save writes the roster without it. */
+    t.members.forEach(function (m) { if (m && typeof m === "object") { delete m.inboxKey; delete m.inboxKeyAt; } });
+    return t;
+  };
   CC.saveTeam = function (t) { t.updated = Date.now(); localStorage.setItem(TKEY, JSON.stringify(t)); return t; };
   CC.resetTeam = function () { localStorage.removeItem(TKEY); };
 
@@ -858,14 +868,43 @@
        (see "Team cards on the account" below). Anyone else gets the local card
        with a #c= link, exactly as before. */
     var srv = !!(global.CCAuth && global.CCAuth.mode === "supabase" && global.CCAuth.isPro && global.CCAuth.isPro());
+    /* Ids are unique in the roster: every row is found by its id. An entry that
+       comes in with an id the roster already has (the same directory imported
+       again) UPDATES that person - keeping their card's address, their own
+       photo, links and status - instead of adding a second row. */
+    var byId = {};
+    team.members.forEach(function (x) { if (x && x.id != null) byId[String(x.id)] = x; });
     members.forEach(function (m) {
-      var row = { id: m.id || CC.uid(), name: m.name, title: m.title || "", email: m.email || "",
+      var id = (m.id != null && m.id !== "") ? String(m.id) : CC.uid(), old = byId[id];
+      if (old) {
+        old.name = m.name || old.name; old.title = m.title || old.title || "";
+        old.email = m.email || old.email || ""; old.phone = m.phone || old.phone || ""; old.dept = m.dept || old.dept || "";
+        if (m.links && m.links.length) old.links = m.links;
+        if (m.photo) old.photo = m.photo;
+        if (m.cover) old.cover = m.cover;
+        old.card = CC.memberCard(old, team.company);
+        return;
+      }
+      var row = { id: id, name: m.name, title: m.title || "", email: m.email || "",
         phone: m.phone || "", dept: m.dept || "", links: m.links || [], photo: m.photo || "", cover: m.cover || "",
         status: status, added: Date.now(), card: CC.memberCard(m, team.company) };
       if (srv) { row.srv = 1; row.slug = CC.teamSlug(); }
-      team.members.push(row);
+      team.members.push(row); byId[id] = row;
     });
     return CC.saveTeam(team);
+  };
+  /* A roster saved before ids were unique can hold the same id twice. Every
+     later copy gets an id of its own, so each row is a row. True when changed. */
+  CC.uniqueMemberIds = function (team) {
+    var seen = {}, changed = false;
+    (team.members || []).forEach(function (m) {
+      if (!m) return;
+      var id = (m.id != null && m.id !== "") ? String(m.id) : "";
+      if (!id || seen[id]) { do { id = CC.uid(); } while (seen[id]); m.id = id; changed = true; }
+      else if (m.id !== id) { m.id = id; changed = true; }
+      seen[id] = 1;
+    });
+    return changed;
   };
   /* Re-build + save a single member's card after they personalise it */
   CC.refreshMember = function (team, member) {
@@ -886,9 +925,14 @@
        member.pushed    signature of the data last saved under that slug
        member.restored  1 = listed from the account on a browser that did not
                         create it: it can be shared and removed, not edited
-       member.inboxKey  the key of the private leads-inbox link. It lives in this
-                        browser only. CC.teamCardData copies the card, never the
-                        member, so the key cannot reach the public card data.
+     The public card carries nothing about the roster entry: CC.teamCardData
+     copies the card and never the member, so a roster id (for a directory
+     import, the person's id in that directory) stays in this browser. The key
+     of a leads-inbox link is not kept anywhere: team.html shows it once.
+     A card that was on the account and is no longer there (removed from another
+     browser) is never put back automatically: CCAuth.pushTeamCard only UPDATES
+     a card that was saved before, and when the row is gone the member returns
+     to being a local card until the admin saves it again.
      A member without srv is a local card and keeps its #c= link as before. */
   CC.teamSlug = function () {
     var abc = "abcdefghijklmnopqrstuvwxyz0123456789", out = "t", buf = [], i;
@@ -903,7 +947,6 @@
     delete c.updated;
     c.id = member.slug;
     c.team = true;
-    c.teamMember = String(member.id);
     c.leadForm = co.leadForm === true;
     c.isPublic = true;
     return c;

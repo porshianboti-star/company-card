@@ -761,6 +761,9 @@ body.is-pro .pro-pill, body.is-pro .pro-lock { display:none; }
 .tb-switch b { display: block; color: var(--ink); font-size: .95rem; }
 .tb-switch i { display: block; font-style: normal; color: var(--slate-500); font-size: .84rem; margin-top: 2px; }
 .tb-note { margin: 0; color: var(--slate-500); font-size: .82rem; }
+.tb-note.err { color: #B91C1C; }
+.tb-switch input:disabled, .tb-switch input:disabled + span { opacity: .55; }
+.m-row .ops .ic.on { background: var(--violet-50); color: var(--indigo-600); }
 .tb-move { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--slate-100); padding-top: 14px; }
 .tb-move p { margin: 0; flex: 1 1 320px; color: var(--slate-600); font-size: .88rem; }
 .tb-move p b { color: var(--ink); }

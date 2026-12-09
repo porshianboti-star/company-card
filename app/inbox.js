@@ -48,7 +48,7 @@
      leading apostrophe, which makes it text. The BOM makes Excel read UTF-8. */
   function csvCell(v) {
     v = str(v);
-    if (/^[\t\r]|^\s*[=+\-@＝＋－＠]/.test(v)) v = "'" + v;
+    if (/^[\t\r]|^\s*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(v)) v = "'" + v;
     return '"' + v.replace(/"/g, '""') + '"';
   }
   function toCsv(leads) {
@@ -57,7 +57,7 @@
       rows.push([l.name, l.email, l.phone, l.company, l.note,
         l.created_at ? str(l.created_at).slice(0, 19).replace("T", " ") : ""]);
     });
-    return "﻿" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+    return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
   function download(text, filename) {
     var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
@@ -147,7 +147,7 @@
       var ul = el("ul", "ib-list");
       leads.forEach(function (l) { ul.appendChild(leadRow(l)); });
       root.appendChild(ul);
-      if (j.more === true) root.appendChild(el("p", "ib-more", "Showing the newest " + num(leads.length) + " of " + num(c.leads) + " leads."));
+      if (j.more === true) root.appendChild(el("p", "ib-more", "This card has " + num(c.leads) + " leads. This list and the CSV export hold only the newest " + num(leads.length) + ". Ask your company admin for the older ones."));
     }
     root.appendChild(el("p", "ib-foot", "This page is read-only. Anyone who has this link can read these leads, so keep it to yourself. Your company admin can replace the link at any time."));
   }

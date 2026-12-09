@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=14">
 </head>
 <body>
 
@@ -204,9 +204,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js?v=13"></script>
+<script src="auth.js?v=14"></script>
 <script>CCAuth.guard("admin");</script>
-<script src="product.js?v=13"></script>
+<script src="product.js?v=14"></script>
 <script>
 (function () {
   "use strict";
@@ -498,7 +498,9 @@
   $("#provision-btn").onclick=function(){
     var picked=everyone().filter(function(m){return m.pick;});
     if(!picked.length){ toast("No people selected"); return; }
-    var t=CC.team(); t.company=brandCompany(); t.source=S.source||"manual";
+    /* the brand designer builds the company afresh; what it does not edit is carried
+       over - the contact-form switch of the Team page lives on the company too */
+    var t=CC.team(), lf=(t.company||{}).leadForm; t.company=brandCompany(); if(typeof lf==="boolean") t.company.leadForm=lf; t.source=S.source||"manual";
     var st=S.invite==="now"?"active":"invited";
     CC.provision(t, picked, st);
     if (CC.apiBase()) CC.provisionRemote(t.company, picked, st);

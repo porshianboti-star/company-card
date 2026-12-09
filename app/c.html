@@ -9,8 +9,8 @@
 <title>Digital business card | CompanyCard</title>
 <!-- Served at /c/<slug> by a Netlify rewrite (_redirects: "/c/:slug  /app/c.html  200"),
      so every URL in this file is root-absolute — a relative "app.css" would resolve
-     to /c/app.css. The card is fetched from Supabase by slug (anonymous read of
-     published cards only, RLS cards_public_read) and drawn by the same code as
+     to /c/app.css. The card is fetched from Supabase by slug (the function
+     cc_card_public: one published card, never the table) and drawn by the same code as
      card.html (product.js CC.renderCard + card-view.js). The canonical below is a
      safe default that the script replaces with /c/<slug> once the card is found;
      an unknown or private slug flips robots to noindex instead. -->
@@ -77,13 +77,19 @@
     var count = CCView.shouldCount(slug);
     var flagsP = CCView.cardFlags(slug, count);
 
-    fetch(cfg.supabaseUrl + "/rest/v1/cards?slug=eq." + encodeURIComponent(slug) + "&select=data,updated_at&limit=1", {
-      headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey, Accept: "application/json" }
+    /* One card for one slug, through the function cc_card_public
+       (supabase/cc-004-team-card-inbox.sql): { data, updated_at } for a published
+       card, null otherwise. The table is not read from here - a visitor who can
+       read the table can list every published card, and with team cards on the
+       account that is a staff list per company. */
+    fetch(cfg.supabaseUrl + "/rest/v1/rpc/cc_card_public", {
+      method: "POST",
+      headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + cfg.supabaseAnonKey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ p_slug: slug })
     })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (rows) {
-        var row = rows && rows[0];
-        if (!row || !row.data || !row.data.name) { notPublic(); return; }
+      .then(function (row) {
+        if (!row || typeof row !== "object" || Array.isArray(row) || !row.data || typeof row.data !== "object" || !row.data.name) { notPublic(); return; }
 
         /* Rows may predate fields the renderer expects; fill them from a blank
            card. The id is forced to the slug so every link built from this card

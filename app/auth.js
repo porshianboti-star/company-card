@@ -298,17 +298,52 @@
     return MODE === "supabase" && !!A.session && !!A.profile && A.profile.role === "admin" && A.isPro() && !!window.CC;
   }
   /* Save one roster member's card under its slug, owned by the signed-in admin.
-     Resolves to { error, sig }: sig is what to keep as member.pushed. */
+     Resolves to { error, sig, gone }: sig is what to keep as member.pushed.
+     A card is CREATED only the first time (member.pushed is empty). After that
+     it is only ever UPDATED, and the update must find the row: when it does not
+     - the card was removed from the account, from another browser - the answer
+     is { gone: true } and nothing is written. A removed card never comes back
+     because some browser still has it on its roster; the caller makes the
+     member a local card again, and saving it to the account is the admin's
+     explicit choice. */
   A.pushTeamCard = function (team, member) {
     if (!teamReady() || !member || !member.srv || !member.slug || member.restored)
       return Promise.resolve({ error: { message: "not_available" } });
-    var data = CC.teamCardData(member, team), sig = CC.teamCardSig(data);
-    return sb.from("cards").upsert({
-      company_id: A.profile.company_id, owner_id: A.session.user.id,
+    var data = CC.teamCardData(member, team), sig = CC.teamCardSig(data), uid = A.session.user.id;
+    function fail() { return { error: { message: "network" } }; }
+    function update(first) {
+      return sb.from("cards").update({ is_public: true, data: data })
+        .eq("slug", member.slug).eq("owner_id", uid).select("slug")
+        .then(function (r) {
+          if (!r || r.error) return { error: (r && r.error) || { message: "failed" } };
+          if (!Array.isArray(r.data) || r.data.length === 0)
+            return first ? { error: { message: "slug_taken" } } : { error: { message: "gone" }, gone: true };
+          return { error: null, sig: sig };
+        }, fail);
+    }
+    if (member.pushed) return update(false);
+    return sb.from("cards").insert({
+      company_id: A.profile.company_id, owner_id: uid,
       slug: member.slug, is_public: true, data: data
-    }, { onConflict: "slug" }).then(
-      function (r) { return { error: (r && r.error) || null, sig: sig }; },
-      function () { return { error: { message: "network" } }; });
+    }).then(function (r) {
+      /* the slug is already there: a first save that reached the account but was
+         never recorded here (the tab closed). The row exists, so finishing it is
+         an update of my own row - it matches nothing if the row is not mine. */
+      if (r && r.error && r.error.code === "23505") return update(true);
+      return { error: (r && r.error) || null, sig: sig };
+    }, fail);
+  };
+  /* Remove one of my team cards from the account. Resolves to { error, removed }:
+     removed is how many rows really went. 0 with no error means the request ran
+     but nothing matched - an expired sign-in looks exactly like that - so the
+     caller must not report success on it. */
+  A.deleteTeamCard = function (slug) {
+    if (MODE !== "supabase" || !A.session) return Promise.resolve({ error: { message: "Not signed in" }, removed: 0 });
+    return sb.from("cards").delete().eq("slug", slug).eq("owner_id", A.session.user.id).select("slug")
+      .then(function (r) {
+        if (!r || r.error) return { error: (r && r.error) || { message: "failed" }, removed: 0 };
+        return { error: null, removed: Array.isArray(r.data) ? r.data.length : 0 };
+      }, function () { return { error: { message: "network" }, removed: 0 }; });
   };
   /* The signed-in admin's team cards as the account has them, without the
      images: enough to list a card on a browser that did not create it. */
@@ -347,8 +382,10 @@
     if (MODE === "local") return call("GET", "/api/cards").then(function (r) {
       return r.error ? { error: r.error, data: null } : { data: r.data.cards };
     });
+    if (!A.profile) return Promise.resolve({ error: { message: "Not signed in" }, data: null });
     return sb.from("cards")
       .select("slug, data, updated_at, owner_id, profiles:owner_id (full_name, email, role)")
+      .eq("company_id", A.profile.company_id)
       .order("updated_at", { ascending: false });
   };
 
@@ -366,7 +403,13 @@
       return call("GET", "/api/public/" + encodeURIComponent(slug)).then(function (r) {
         return r.error ? { error: r.error, data: null } : { data: { data: r.data.data } };
       });
-    return sb.from("cards").select("data").eq("slug", slug).eq("is_public", true).single();
+    /* through cc_card_public (supabase/cc-004): one card for one slug. The table
+       itself is not readable by a visitor - that would list every published card. */
+    return sb.rpc("cc_card_public", { p_slug: slug }).then(function (r) {
+      if (!r || r.error) return { error: (r && r.error) || { message: "failed" }, data: null };
+      if (!r.data || typeof r.data !== "object" || !r.data.data) return { error: { message: "Card not found" }, data: null };
+      return { data: { data: r.data.data }, error: null };
+    }, function () { return { error: { message: "network" }, data: null }; });
   };
 
   /* ---------- keep local demo storage in sync ---------- */

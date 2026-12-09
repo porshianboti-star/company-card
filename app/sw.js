@@ -1,6 +1,7 @@
 /* CompanyCard PWA service worker — cache the app shell for offline + installability.
    (Active only when the app is served over http(s)/localhost or wrapped natively.) */
-const CACHE = "companycard-v13"; /* v13 (2026-12-08): team cards on the account + the private leads inbox (product.js, auth.js, app.css, team/employee/onboarding pages); the inbox page is never cached */
+const CACHE = "companycard-v14"; /* v14 (2026-12-09): review round on team cards - a removed card is never saved again, the inbox key is never stored, the card page reads through cc_card_public (product.js, auth.js, app.css) */
+/* v13 (2026-12-08): team cards on the account + the private leads inbox (product.js, auth.js, app.css, team/employee/onboarding pages); the inbox page is never cached */
 /* v12 (2026-12-08): leads, card counters, Pro credit removal; API calls are no longer cached (see fetch below) */
 /* v11 (2026-12-07): mobile.html / mobile.css lost the demo Wallet, Watch and widget controls - purge cache-first copies */
 /* v9 (2026-09-29): marketing-consent checkbox + email preferences in auth.js/app.css */
@@ -9,7 +10,7 @@ const SHELL = [
   /* the ?v= matches the tags in mobile.html: a page that changed together with
      a shared file asks for it under a new URL, so a cache-first copy of the old
      file can never be paired with the new page */
-  "mobile.html", "mobile.css", "product.js?v=13", "app.css?v=13", "config.js", "auth.js?v=13",
+  "mobile.html", "mobile.css", "product.js?v=14", "app.css?v=14", "config.js", "auth.js?v=14",
   "../assets/styles.css", "../assets/logo-primary.svg", "../assets/logo-white.svg", "../assets/logo-icon.svg",
   "../assets/png/logo-icon-256.png", "../assets/png/favicon-512.png",
   "manifest.webmanifest"
@@ -36,7 +37,7 @@ self.addEventListener("fetch", function (e) {
   var u; try { u = new URL(e.request.url); } catch (err) { return; }
   if (/(^|\.)supabase\.(co|in)$/.test(u.hostname) || /^\/(rest|auth|storage|functions|realtime)\/v1\//.test(u.pathname) || /^\/api\//.test(u.pathname)) return;
   /* nor the private leads inbox (inbox.html / inbox.js / inbox.css): it is served no-store and must never be replayed from a cache */
-  if (/\/inbox(\.html|\.js|\.css)?$/.test(u.pathname)) return;
+  if (/\/inbox(\.html|\.js|\.css)?\/?$/i.test(u.pathname)) return;
   /* nor is anything fetched with a credential: the Google / Microsoft directory
      import sends a bearer token, and a cached staff list would outlive the sign-out */
   if (e.request.headers.has("authorization") || /^(admin\.googleapis\.com|graph\.microsoft\.com|login\.microsoftonline\.com|oauth2\.googleapis\.com|accounts\.google\.com)$/.test(u.hostname)) return;
