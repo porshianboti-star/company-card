@@ -2,6 +2,38 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-09 — QR code business card for contractors on the contractors page (batch 52)
+
+- SHIPPED (ba2bd87, live 200 on poll 1): NOT a new page.
+  digital-business-card-for-contractors.html via seo/improve_contractor_qr_business_cards_2026_12_09.py
+  (idempotent; second run changes nothing): title / og / twitter / WebPage name -> "QR Code Business
+  Card for Contractors: Digital Business Card for Contractors & Tradespeople" (H1 unchanged);
+  description leads with the query; new section "Contractor business cards: printed, QR code and
+  link" (by-format table: printed card, van/yard sign, quotes/invoices, text after a visit, crew on
+  Business) + 2 FAQs (printed cards; matching crew cards on Business). dateModified + sitemap
+  lastmod 2026-12-09; llms.txt line rewritten. Page untouched since 2026-08-02.
+- Baseline for the next read (GSC 28d): "qr code business card for contractors" 17 @ 19.3,
+  "digital business card for contractors" 8 @ 25.1 (25 impr, 0 clicks).
+- Feature scope: lead capture / analytics only as "Pro adds custom branding, lead capture and
+  analytics"; nothing claimed for crew members on Business (D-134). check_unbuilt_claims caught a
+  first wording ("enquiries ... export to CSV" outside the allow phrases) — rewritten, not
+  allow-listed. No wallet text, no competitor, no statistic.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0; check_vendor_claims 0; sync_faq_schema
+  0 synced / every question has a visible twin; 1 h1, title, description, canonical, 3 JSON-LD
+  blocks parse; xmllint sitemap OK. Frozen pages not touched.
+- MEASURED 12-09: sitemap 73 URLs (74 -> 73: the apple-wallet page was deleted 12-07); GSC
+  indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1, robots 1, discovered 6,
+  crawled-not-indexed 2) — flat. Performance 28d: impressions 12.1K (11.9K on 12-07), clicks 41
+  (40), avg position 28.4 (29.1), 693 queries (685). Clicks: "e name card" 4 (87 @ 23.8),
+  "companycard" 2 (50 @ 2). Top impressions: "company card" 337 @ 20.3, "wave connect
+  alternatives" 208 @ 7.4, "best digital business card" 201, "online business card" 197.
+  CC-3 watch: popl vs beaconstac 72 @ 7.7, beaconstac vs popl 56 @ 8.6 (both now < 9; the
+  retitle proposal from 12-03 is still the owner's call).
+- Off-site: Organization.sameAs holds G2 + Chrome Web Store; no new profiles found (Capterra,
+  Product Hunt, AlternativeTo, Trustpilot, social still absent). Not re-opened this run.
+- Next candidates: tutoring business cards 7 @ 26.6; notary cluster ~180 @ 25-27 (page done
+  11-11, watch); mortgage broker 17 @ 17.5 (done 11-25, watch).
+
 ## 2026-12-07 — Apple Watch tile and demo Wallet / Watch / widget controls removed (owner decision)
 
 - SHIPPED: follow-up to the wallet sweep below, same owner decision rule (no feature claim
