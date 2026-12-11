@@ -2,6 +2,37 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-11 — How to add a QR code to a printed business card, on the QR code page (batch 53)
+
+- SHIPPED (4db007d, live 200 on poll 1): NOT a new page. qr-code-business-card.html via
+  seo/improve_qr_code_for_business_card_2026_12_11.py (idempotent; second run changes nothing):
+  title "QR Code Business Card Generator: Free QR Code for Your Business Card" (dropped "No Signup":
+  downloading the QR and sharing need a free account); og / twitter / WebPage name follow; H1
+  unchanged; description leads with "free QR code for your business card"; new section "How to add a
+  QR code to your business card" (5 steps + print-check table) before "Smart places"; 2 FAQs (adding
+  the QR to a printed card; printed codes keep working after edits). dateModified + sitemap lastmod
+  2026-12-11; llms.txt line rewritten.
+- Facts read from the product today: Share window "Download QR code (PNG)" (builder + dashboard),
+  CC.downloadQR = 1024 px code + 64 px white quiet zone, made in the browser; QR opens the card link;
+  brand-colour QR is a Pro card feature. CompanyCard does not print cards. No competitor, statistic
+  or wallet text.
+- Baseline for the next read (GSC 28d, page filter *qr-code-business-card): 438 impressions, 0
+  clicks; "qr code business card" 104 @ 52.7, "qr code business card free" 43 @ 50.9, "business card
+  qr code" 40 @ 48.1, "qr business cards" 33 @ 57.8, "create qr code for business card" 10 @ 18.0,
+  "qr code for business card" 3 @ 16.3.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0; check_vendor_claims 0; sync_faq_schema 0
+  synced / every question has a visible twin; 1 h1, title, description, canonical, all JSON-LD parse;
+  xmllint sitemap OK. Frozen pages not touched.
+- MEASURED 12-11: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1,
+  robots 1, discovered 6, crawled-not-indexed 2; report 12-07) — flat. Performance 28d: impressions
+  12.1K (flat), clicks 43 (41), avg position 27.4 (28.4), 710 queries (693). Clicks: "e name card" 4
+  (92 @ 24.1), "companycard" 2, "the company card" 1, "virtual business card free" 1. CC-3 watch:
+  popl vs beaconstac 65 @ 7.8, beaconstac vs popl 52 @ 7.9.
+- Off-site: Organization.sameAs still G2 + Chrome Web Store only; no Capterra / Product Hunt /
+  AlternativeTo / Trustpilot / social profiles. Not re-opened this run.
+- Next candidates: tutoring business cards 7 @ 26.6; "free digital business cards" 32 @ 16.9;
+  "digital business card app" 80 @ 56.4.
+
 ## 2026-12-09 — QR code business card for contractors on the contractors page (batch 52)
 
 - SHIPPED (ba2bd87, live 200 on poll 1): NOT a new page.
