@@ -2,6 +2,35 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-13 — Tutoring business cards on the tutors page (batch 54)
+
+- SHIPPED (dc540a9, live 200 on poll 1): NOT a new page. digital-business-card-for-tutors.html via
+  seo/improve_tutoring_business_cards_2026_12_13.py (idempotent; second run changes nothing): title /
+  og / twitter / WebPage name -> "Tutoring Business Cards: Digital Business Card for Tutors & Private
+  Teachers" (H1 unchanged); description leads with "tutoring business cards"; new section "Tutoring
+  business cards: which version goes where" (by-situation table: parent group chats, at the door,
+  flyers, online lessons, printed cards) before the FAQ; 2 FAQs (printed cards; matching cards for a
+  tutoring business on Business). dateModified + sitemap lastmod 2026-12-13; llms.txt line rewritten;
+  llms-full rebuilt (73 pages, 421 Q&A). IndexNow pinged. Page untouched since 2026-08-02.
+- Baseline for the next read (GSC 28d to 12-11): "tutoring business cards" 8 @ 26.5, 0 clicks.
+- Facts from seo/facts.py only; lead capture / analytics only as Pro's "lead capture and analytics";
+  nothing claimed for tutors on Business beyond admin dashboard + brand/template lock. No wallet text,
+  no competitor, no statistic. CompanyCard does not print cards (stated).
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0; check_vendor_claims 0; sync_faq_schema 0
+  synced / every question has a visible twin; 1 h1, title, description, canonical, 3 JSON-LD blocks
+  parse; xmllint sitemap OK. Frozen pages not touched.
+- MEASURED 12-13: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1,
+  robots 1, discovered 6, crawled-not-indexed 2) — flat. Performance 28d (to 12-11): impressions
+  12.3K (12.1K), clicks 50 (43), avg position 26.6 (27.4), 726 queries (710). Clicks: "e name card" 3
+  (90 @ 25.0), "companycard" 2, "the company card" 1, "virtual business card free" 1. Top impressions:
+  "company card" 362 @ 19.6, "best digital business card" 201 @ 40.4, "popl alternative" 191 @ 23.2.
+  CC-3 watch: popl vs beaconstac 64 @ 6.3, beaconstac vs popl 51 @ 7.1 (improving; retitle still the
+  owner's call).
+- Off-site: Organization.sameAs still G2 + Chrome Web Store only; no Capterra / Product Hunt /
+  AlternativeTo / Trustpilot / social profiles. Not re-opened this run.
+- Next candidates: "free digital business cards" 34 @ 16.4; "online business card" 181 @ 60.6;
+  vendor re-verify due ~01-01; frozen-page read 12-24.
+
 ## 2026-12-11 — How to add a QR code to a printed business card, on the QR code page (batch 53)
 
 - SHIPPED (4db007d, live 200 on poll 1): NOT a new page. qr-code-business-card.html via
