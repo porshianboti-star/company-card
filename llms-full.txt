@@ -49,7 +49,7 @@
 - Digital business card for realtors & real estate agents (open houses, brokerage and licence details, a six-point checklist for choosing the best card for an agent): https://company-card.com/digital-business-card-for-realtors.html
 - Digital business card for property managers (one QR code and link for owners, tenants and contractors, labelled tenant repair link and emergency line, details stay current in every welcome pack): https://company-card.com/digital-business-card-for-property-managers.html
 - Consultant business cards, free (consultants, coaches and consulting firms; where the link, QR code, Book a call link and printed card each go): https://company-card.com/digital-business-card-for-consultants.html
-- Digital business card for contractors & trades: https://company-card.com/digital-business-card-for-contractors.html
+- QR code business card for contractors, free (contractors, builders and trades; where the QR code, link, printed card and crew cards each go): https://company-card.com/digital-business-card-for-contractors.html
 - Digital business card for handymen (QR code for the van and the invoice, tap to call or text, photos of finished work and reviews one tap away, details editable without reprinting, no app for customers): https://company-card.com/digital-business-card-for-handymen.html
 - Digital business card for photographers: https://company-card.com/digital-business-card-for-photographers.html
 - Digital business card for interior designers (portfolio, Instagram and booking link one tap from a QR code, saved to a client's phone without typing, unlimited links on Pro, stays current when the studio moves): https://company-card.com/digital-business-card-for-interior-designers.html
@@ -66,7 +66,7 @@
 - Digital business card for electricians: https://company-card.com/digital-business-card-for-electricians.html
 - Digital business card for plumbers (QR on the van, invoices and fridge magnets, emergency callouts in one tap, licence and insurance shown up front): https://company-card.com/digital-business-card-for-plumbers.html
 - Notary business cards: digital business card for notaries & mobile signing agents (commission details, same-day bookings, QR code for printed notary business cards): https://company-card.com/digital-business-card-for-notaries.html
-- Digital business card for tutors & private teachers: https://company-card.com/digital-business-card-for-tutors.html
+- Tutoring business cards, free (tutors, private teachers and tutoring businesses; where the link, QR code, Book a call link and printed card each go): https://company-card.com/digital-business-card-for-tutors.html
 - Digital business card for cleaners & cleaning businesses: https://company-card.com/digital-business-card-for-cleaners.html
 - Digital business card for landscapers & gardeners: https://company-card.com/digital-business-card-for-landscapers.html
 - Digital business card for dentists & dental practices: https://company-card.com/digital-business-card-for-dentists.html
@@ -83,7 +83,7 @@
 - Virtual business card: https://company-card.com/virtual-business-card.html
 - Free electronic business card (vCard + QR code; what the $0 plan includes and its two limits: one card, small CompanyCard credit): https://company-card.com/electronic-business-card.html
 - E-name card / digital name card — the same product under the term used in Singapore and Malaysia ("name card" rather than "business card"); also covers carrying a name in two scripts on one card: https://company-card.com/e-name-card.html
-- QR code business card: https://company-card.com/qr-code-business-card.html
+- QR code business card, free (how to add the QR code to a printed business card: download, size, print checks): https://company-card.com/qr-code-business-card.html
 - vCard QR code — what is encoded inside one, which properties the vCard spec requires (RFC 6350 / RFC 2426), and why adding fields raises the QR version and the printed size needed to scan it: https://company-card.com/vcard-qr-code.html
 - Open a VCF file — a free in-browser viewer and CSV converter for .vcf contact files (vCard 2.1/3.0/4.0, decodes quoted-printable); all parsing is local, nothing is uploaded: https://company-card.com/open-vcf-file.html
 - Free online business card maker (digital card, QR, .vcf, no signup to try): https://company-card.com/digital-business-card-maker.html
@@ -254,9 +254,9 @@ A: Yes. CompanyCard's free plan is $0 with no credit card and no end date, and i
 Q: Do the people I send my electronic business card to need an app?
 A: No. Your card opens in any phone or computer browser from the link or the QR code, and the Save contact button hands their contacts app a vCard file with your name, numbers, email and links. Nobody has to install anything or sign up to receive or save your card.
 
-### QR Code Business Card Generator — Free, Live QR, No Signup | CompanyCard
+### QR Code Business Card Generator: Free QR Code for Your Business Card | CompanyCard
 URL: https://company-card.com/qr-code-business-card.html
-Description: Generate a QR code business card free. One scan shares your full contact details — no app for the receiver. Branded QR and view counts on Pro.
+Description: Make a free QR code for your business card: one scan opens your full contact details, no app for the receiver. Download a print-ready PNG and add it to your printed card.
 Q: How do I create a QR code business card for free?
 A: Build your card in the CompanyCard builder — your QR code is generated automatically on the free plan ($0 forever, one card), along with a short link. Free cards carry a small clickable CompanyCard credit under the card; branded QR codes and credit removal are part of Pro at $4.99 a month, or $3.99 a month billed yearly.
 Q: Does the QR code expire?
@@ -273,6 +273,10 @@ Q: Can I track how many people scanned my QR code?
 A: Not scans specifically. On Pro, CompanyCard shows how many times your card was viewed and how many times your contact was saved, in total and over the last 30 days. It does not separate QR scans from link opens, or show which event or placement a view came from.
 Q: What size should a printed QR code be?
 A: At least 2×2 cm (0.8 inch) for business-card distance, and roughly 1:10 of the expected scanning distance for posters and banners. Always print a test and scan it before a full run.
+Q: How do I add a QR code to my printed business card?
+A: Build your card in CompanyCard, save it to a free account and use "Download QR code (PNG)" in the Share window. Place that image on your print design, keep its white border, make it at least 2×2 cm, and scan a printed proof before ordering the full run. CompanyCard does not print cards.
+Q: Will the QR code on my printed cards still work if I change my details?
+A: Yes. The code opens your card's link rather than storing your details, so when you edit your phone number, title or links, every card you have already printed opens the updated version. You only reprint if you delete the card.
 
 ### Free Digital Business Card — No Credit Card, No Catch | CompanyCard
 URL: https://company-card.com/free-digital-business-card.html
@@ -602,9 +606,9 @@ A: You need a way to hand over your details in one step; paper is optional. A di
 Q: Can a consulting firm give every consultant a matching card?
 A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a two-person practice pays for two seats. It adds a central admin dashboard and a brand and template lock, so every consultant's card uses the firm's logo and colours. Business is set up by contacting us rather than self-serve.
 
-### Digital Business Card for Contractors & Tradespeople | CompanyCard
+### QR Code Business Card for Contractors: Digital Business Card for Contractors & Tradespeople | CompanyCard
 URL: https://company-card.com/digital-business-card-for-contractors.html
-Description: A digital business card for contractors, builders and tradespeople — a QR code for your van and quotes, a tap to call, and details you can change without reprinting a thing.
+Description: A QR code business card for contractors, builders and tradespeople: one free digital business card behind the code on your van, quotes and printed cards, with tap to call and details you edit without reprinting.
 Q: What should a contractor's digital business card include?
 A: Your business name, your trade in plain words, your licence number and classification, an insured-and-bonded line, your service area, an office number and a 24-hour line, and links to finished work, reviews and a quote request. Check your state or local licensing board's rule on what must appear in contractor advertising.
 Q: Where do contractors put the QR code?
@@ -615,6 +619,10 @@ Q: Do homeowners need an app to open a contractor's digital business card?
 A: No, they point the phone camera at the code on your van or quote, or tap the link in your text, and the card opens as a web page with your number one tap from saved. There is nothing to install, which matters when the person scanning has a leaking pipe behind them.
 Q: Can I show my licence and insurance on the card?
 A: Yes, add the licence number and classification as text and an insured-and-bonded line, so a homeowner or general contractor sees them before asking. Some state boards regulate how a contractor's licence number appears in advertising, so check yours and follow it. Keep the certificate of insurance ready to send: the card states it, the certificate proves it.
+Q: Do contractors still need printed business cards?
+A: You need a way to hand over your details in one step; paper is optional. A QR code business card is a link and a QR code that open your card in any browser, with tap to call and a Save contact button. CompanyCard does not print cards, but if you print your own, put the card's QR code on the back so a printed card never goes out of date when your number or service area changes.
+Q: Can a contracting company give every crew member a matching card?
+A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a three-person crew pays for three seats. It adds a central admin dashboard and a brand and template lock, so every card uses the company's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Digital Business Card for Handymen — Saved in One Tap | CompanyCard
 URL: https://company-card.com/digital-business-card-for-handymen.html
@@ -1106,9 +1114,9 @@ A: Your name, Notary Public or Notary Public and Loan Signing Agent, your direct
 Q: Do notaries still need printed business cards if they have a digital one?
 A: Many still hand them out, at the signing table and in the closing folder. The two work together: print a short card with the QR code from your CompanyCard, and the code opens your current commission, coverage and booking details. When those change you edit the digital card once and every printed card already handed out shows the update.
 
-### Digital Business Card for Tutors & Private Teachers | CompanyCard
+### Tutoring Business Cards: Digital Business Card for Tutors & Private Teachers | CompanyCard
 URL: https://company-card.com/digital-business-card-for-tutors.html
-Description: A digital business card for tutors — one link that forwards through parent group chats, shows your subjects and safeguarding checks, and lets a parent book a trial lesson.
+Description: Tutoring business cards that parents can forward: a free digital business card for tutors with QR code, link, Save contact and a Book a call link for a trial lesson.
 Q: What should a tutor's digital business card include?
 A: The subjects, levels and exam boards you teach, whether lessons are online or in person and the area you cover, your qualifications, the safeguarding check you hold and its year, this term's open slots, your rates, and a link to book a trial lesson. Word the check exactly as your certificate does.
 Q: Can I change my availability and rates after parents have saved the card?
@@ -1117,6 +1125,10 @@ Q: What should a tutor say about background checks on the card?
 A: State the type and date of the check as they appear on your certificate. Which checks a self-employed tutor can hold, and what you may call them in marketing, differ by country and state, so check your region's rules before you publish and update the card when a renewal comes through.
 Q: Can a school teacher who tutors privately use a card like this?
 A: Many do, but schools and education authorities often restrict tutoring your own pupils or naming the school in your marketing. Check your contract and your school's policy first, then describe yourself on the card in the terms they allow.
+Q: Do tutors still need printed business cards?
+A: You need a way to hand over your details in one step; paper is optional. A digital tutoring business card is a link and a QR code that open your card in any browser, with a Save contact button and a Book a call link. If you also print cards or flyers, put the card's QR code on them, so a printed card never goes out of date when your rates or free slots change.
+Q: Can a tutoring business give every tutor a matching card?
+A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a two-tutor business pays for two seats. It adds a central admin dashboard and a brand and template lock, so every tutor's card uses the business's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Digital Business Card for Cleaners & Cleaning Businesses | CompanyCard
 URL: https://company-card.com/digital-business-card-for-cleaners.html
