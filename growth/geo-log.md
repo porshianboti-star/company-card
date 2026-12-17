@@ -2,6 +2,47 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-17 — Free digital business cards on the free page (batch 55)
+
+- SHIPPED (7e3993f + wording fix in this commit, live 200 on poll 2): NOT a new page.
+  free-digital-business-card.html via seo/improve_free_digital_business_cards_2026_12_17.py
+  (idempotent; second run changes nothing): title / og / twitter / WebPage name -> "Free Digital
+  Business Cards: Make Yours With a QR Code, No Credit Card" (H1 unchanged); description leads with
+  "Free digital business cards"; new section "Free digital business cards: what $0 covers, and where
+  it stops" (8-row limits table: one card per account, QR + link with no scan cap, Save contact /
+  no app, unlimited edits, QR download, no time limit, the credit, what is Pro) before the FAQ; 2
+  FAQs (how many free cards; printing the QR code); "Most free cards in this market are trials" ->
+  "Some" (never verified). dateModified + sitemap lastmod 2026-12-17; llms.txt line rewritten;
+  llms-full rebuilt (73 pages, 423 Q&A). IndexNow 200. Content untouched since 2026-09-29.
+- Why this page: GSC 28d (to 12-15), queries containing "free" = 609 impressions, 1 click, and the
+  page built for them takes 6 @ 66.2. The rest land on digital-business-card-maker 145 @ 23.4,
+  virtual-business-card 119 @ 22.1, homepage 97 @ 19.5, qr-code-business-card 90 @ 49.7,
+  digital-business-card 79 @ 40.6. Baseline rows for the next read: "digital business cards free"
+  67 @ 27.1, "free digital business card" 55 @ 29.2, "free digital business cards" 36 @ 15.1,
+  "digital business card free" 35 @ 18.7, "business card free" 21 @ 11.9. Risk to watch at the next
+  read: the homepage / maker positions on these rows must not fall (cannibalisation).
+- Facts: seo/facts.py PLANS; "Download QR code (PNG)" button (app/builder.html, app/dashboard.html)
+  and CC.downloadQR 1024 px + 64 px margin (app/product.js) re-read today. Not stated: how many
+  cards Pro allows (pricing.html does not say). No wallet text, no competitor, no statistic.
+- Checks: check_no_wallet_claim exit 0; check_unbuilt_claims exit 0; check_vendor_claims 0 stale;
+  sync_faq_schema 0 synced / every question has a visible twin; 1 h1, title, description, canonical,
+  3 JSON-LD blocks parse (FAQPage 10 questions); xmllint sitemap OK. Frozen pages not touched
+  (business-card-for-business-owners, vcard-qr-code: 0 diff lines).
+- MEASURED 12-17: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1,
+  robots 1, discovered 6, crawled-not-indexed 2) — flat. Performance 28d (to 12-15): impressions
+  12.6K (12.3K), clicks 57 (50), avg position 25.8 (26.6), 732 query rows (726). Clicks: "e name
+  card" 3 (94 @ 24.6), "companycard" 3 (64 @ 2.9), "company card" 1 (391 @ 19.4), "the company card"
+  1, "virtual business card free" 1 (29 @ 26.2). Earlier batches: "tutoring business cards" 8 @ 26.5
+  (no change yet, 4 days), "qr code business card for contractors" 23 @ 16.6, "create qr code for
+  business card" 10 @ 18.0, "electronic business card free" 37 @ 23.2 (was 49 @ 28.6 on 12-03).
+  CC-3 watch: popl vs beaconstac 61 @ 4.6, beaconstac vs popl 55 @ 6.7 (both < 9; retitle stays the
+  owner's call and is now weaker as a proposal).
+- Off-site: G2 product page re-opened today: still "Claim this profile", 0/5, 0 reviews, "Pricing
+  details ... isn't currently available". Organization.sameAs = G2 (seller + product) + Chrome Web
+  Store only. Capterra / Product Hunt / AlternativeTo / Trustpilot / social profiles not re-opened.
+- Next candidates: "online business card" 167 @ 59.3 (maker page); vendor re-verify due ~01-01;
+  frozen-page read 12-24 (do not touch the two pages before it).
+
 ## 2026-12-13 — Tutoring business cards on the tutors page (batch 54)
 
 - SHIPPED (dc540a9, live 200 on poll 1): NOT a new page. digital-business-card-for-tutors.html via

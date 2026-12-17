@@ -79,7 +79,7 @@ SECTION = (
     '    <div class="section-head" style="margin-bottom:32px;"><h2>Free digital business cards: what $0 covers, '
     "and where it stops</h2></div>\n"
     '    <div class="lp-prose"><p>Free digital business cards differ mostly in their limits, so here are '
-    "ours in one table. Nothing in the left column needs a credit card, and none of it runs out.</p></div>\n"
+    "ours in one table. Nothing that is included needs a credit card, and none of it runs out.</p></div>\n"
     '    <div class="lp-table">\n      <table>\n'
     "        <thead><tr><th>Question</th><th>On the CompanyCard free plan</th></tr></thead>\n        <tbody>\n"
     "          <tr><td><b>How many cards?</b></td><td>One card per account.</td></tr>\n"
