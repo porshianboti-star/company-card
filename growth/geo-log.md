@@ -2,6 +2,43 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-19 — Online business card on the maker page (batch 56)
+
+- SHIPPED (8b07be8, live 200 on poll 1, IndexNow 200): NOT a new page. digital-business-card-maker.html
+  via seo/improve_online_business_card_2026_12_19.py (idempotent; second run changes nothing): title /
+  og / WebPage name -> "Online Business Card: Free Maker With QR Code & Link" (H1 unchanged);
+  description leads with "online business card"; new section "What an online business card is, and
+  where to share it" (where-to-share table: in person, texts/chats, email signature, bios/website,
+  print) before the FAQ; 2 FAQs (what is an online business card; how to share it); table CSS added
+  to the page. dateModified + sitemap lastmod 2026-12-19; llms.txt line rewritten; llms-full rebuilt
+  (73 pages, 425 Q&A).
+- Honesty fix on the same page: FAQ "Can I make cards for my whole team?" said import from "CSV,
+  Google Workspace or Microsoft 365" (visible + schema); seo/facts.py (owner, 12-08) says CSV or
+  Google Workspace, so aligned. NOT fixed (other pages, flag for the owner): digital-business-cards-
+  for-teams.html (3x) and privacy-policy.html (1x) still name Microsoft 365; app/team.html offers it
+  and app/config.js has providers.microsoft = true, so whether it is real is the owner's call.
+- Why this page: GSC 28d (read 12-19), queries containing "online" = 227 impressions @ 52.4 on this
+  page, 0 clicks. Baseline rows: "online business card" 156 @ 59.7, "business card online" 27 @ 34.7,
+  "digital business card online" 23 @ 47.6, "design business cards online" 12 @ 38.3, "free business
+  cards online" 10 @ 29.8. Watch at next read: the "free" rows this page also carries must not fall.
+- Facts: assets/mini-builder.js (Download QR (PNG), Download .vcf, no account), copy-link in
+  app/builder.html + app/dashboard.html, seo/facts.py PLANS. No wallet text, no competitor, no
+  statistic; CompanyCard does not print cards (stated).
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0; check_vendor_claims 0 stale;
+  sync_faq_schema 0 synced / every question has a visible twin; 1 h1, title, description, canonical,
+  all JSON-LD parse (FAQPage 8); xmllint sitemap OK. Frozen pages: 0 diff lines.
+- MEASURED 12-19: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1,
+  robots 1, discovered 6, crawled-not-indexed 2) — flat. Performance 28d: impressions 12.9K (12.6K),
+  clicks 58 (57), avg position 25.5 (25.8), 742 query rows (732). Clicks: "e name card" 3 (97 @ 24.3),
+  "companycard" 3 (64 @ 3.2), "company card" 1 (443 @ 18.6), "virtual business card free" 1, "the
+  company card" 1. Earlier batches: "free digital business cards" 32 @ 16.3 (36 @ 15.1), "free digital
+  business card" 57 @ 28.5 (55 @ 29.2), "tutoring business cards" 8 @ 25.5. Realtors cluster ~525
+  impressions @ 30-55 (was 73-91 before 11-13) — next candidate. CC-3 watch: popl vs beaconstac 64 @
+  4.2, beaconstac vs popl 47 @ 5.4.
+- Off-site: not re-opened this run; Organization.sameAs still G2 + Chrome Web Store only. Capterra /
+  Product Hunt / AlternativeTo / Trustpilot / social profiles not created by the owner.
+- Next: frozen-page read 12-24; realtors cluster; vendor re-verify due ~01-01.
+
 ## 2026-12-17 — Free digital business cards on the free page (batch 55)
 
 - SHIPPED (7e3993f + wording fix in this commit, live 200 on poll 2): NOT a new page.
