@@ -2,6 +2,38 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-21 — Cleaning business cards on the cleaners page (batch 57)
+
+- SHIPPED (d475a8a, live 200 on poll 1, IndexNow 200): NOT a new page. digital-business-card-for-cleaners.html
+  via seo/improve_cleaning_business_cards_2026_12_21.py (idempotent; second run changes nothing): title /
+  og / twitter -> "Cleaning Business Cards: Digital Business Card for Cleaners & Cleaning Businesses"
+  (H1 unchanged); description leads with "cleaning business cards"; new section "Cleaning business cards:
+  printed and digital, which goes where" (by-format table: quote visit, door hangers/flyers, van,
+  letting agents, regular clients) before the FAQ; 2 FAQs (printed cards; matching cards for a cleaning
+  company). dateModified + sitemap lastmod 2026-12-21; llms.txt line rewritten; llms-full rebuilt (73
+  pages, 427 Q&A). Content untouched since 2026-08-02.
+- Why this page: GSC 28d (read 12-21) "cleaning business cards" 28 @ 32.8, "cleaning business card" 6 @
+  22.7, "business card cleaning services" 1 @ 22.0; 0 clicks (baseline). The realtors cluster is bigger
+  (572 impressions @ 44.4, all on the realtors page, no cannibalisation) but that page changed 10-03 and
+  11-13 and is climbing (was 73-91); left alone so its read stays clean.
+- Facts: seo/facts.py PLANS only; CompanyCard does not print (stated). No wallet text, no competitor,
+  no statistic; lead capture described as Pro on the owner's own card only.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0; check_vendor_claims 0 stale; sync_faq_schema
+  0 synced / every question has a visible twin; 1 h1, title, description, canonical, 3 JSON-LD parse
+  (FAQPage 6); xmllint sitemap OK. Frozen pages: 0 diff lines.
+- MEASURED 12-21: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1, robots
+  1, discovered 6, crawled-not-indexed 2; report 12-18) — flat. Performance 28d: impressions 13.2K
+  (12.9K), clicks 57 (58), avg position 25.1 (25.5), 754 query rows (742). Clicks: "e name card" 3 (101
+  @ 24.3), "companycard" 2, "company card" 1 (458 @ 18.3), "virtual business card free" 1, "the company
+  card" 1, "what to put on business card as owner" 1 (23 @ 7.2). Earlier batches: "online business card"
+  143 @ 59.7 (156 @ 59.7, 2 days), "free digital business cards" 27 @ 15.8, "free digital business
+  card" 81 @ 29.9, "tutoring business cards" 8 @ 25.5, "notary business cards" 90 @ 23.4. Realtors: "best
+  digital business card for realtors" 142 @ 29.3, "real estate digital business card" 104 @ 48.2. CC-3
+  watch: popl vs beaconstac 66 @ 4.1, beaconstac vs popl 45 @ 4.3.
+- Off-site: not re-opened this run; Organization.sameAs still G2 + Chrome Web Store only. Capterra /
+  Product Hunt / AlternativeTo / Trustpilot / social profiles not created by the owner.
+- Next: frozen-page read 12-24; vendor re-verify due ~01-01; realtors cluster after the 12-24 read.
+
 ## 2026-12-19 — Online business card on the maker page (batch 56)
 
 - SHIPPED (8b07be8, live 200 on poll 1, IndexNow 200): NOT a new page. digital-business-card-maker.html
