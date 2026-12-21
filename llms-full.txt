@@ -67,7 +67,7 @@
 - Digital business card for plumbers (QR on the van, invoices and fridge magnets, emergency callouts in one tap, licence and insurance shown up front): https://company-card.com/digital-business-card-for-plumbers.html
 - Notary business cards: digital business card for notaries & mobile signing agents (commission details, same-day bookings, QR code for printed notary business cards): https://company-card.com/digital-business-card-for-notaries.html
 - Tutoring business cards, free (tutors, private teachers and tutoring businesses; where the link, QR code, Book a call link and printed card each go): https://company-card.com/digital-business-card-for-tutors.html
-- Digital business card for cleaners & cleaning businesses: https://company-card.com/digital-business-card-for-cleaners.html
+- Cleaning business cards, free (cleaners and cleaning companies; where the QR code, link, door hangers, van and printed card each go): https://company-card.com/digital-business-card-for-cleaners.html
 - Digital business card for landscapers & gardeners: https://company-card.com/digital-business-card-for-landscapers.html
 - Digital business card for dentists & dental practices: https://company-card.com/digital-business-card-for-dentists.html
 - Chiropractic business cards and referral cards: digital business card for chiropractors (conditions treated, first-visit booking link, fees, referrers' line, QR code for printed chiropractic business cards and refer-a-friend cards): https://company-card.com/digital-business-card-for-chiropractors.html
@@ -1138,9 +1138,9 @@ A: You need a way to hand over your details in one step; paper is optional. A di
 Q: Can a tutoring business give every tutor a matching card?
 A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a two-tutor business pays for two seats. It adds a central admin dashboard and a brand and template lock, so every tutor's card uses the business's logo and colours. Business is set up by contacting us rather than self-serve.
 
-### Digital Business Card for Cleaners & Cleaning Businesses | CompanyCard
+### Cleaning Business Cards: Digital Business Card for Cleaners & Cleaning Businesses | CompanyCard
 URL: https://company-card.com/digital-business-card-for-cleaners.html
-Description: A digital business card for cleaners — a QR for the door hanger and van, insurance and services shown up front, and a quote link that turns a flyer into a booking.
+Description: Cleaning business cards that stay current: a free digital business card for cleaners with a QR code for the van and door hangers, insurance and services up front, and a quote link.
 Q: What should a cleaner's digital business card include?
 A: Whether you are insured (and bonded or background-checked, if that applies), the cleans you take on such as weekly domestic, deep clean, end-of-tenancy or small office, the areas you cover by name, whether supplies are included, a quote route, and a link to reviews or before-and-after photos. Those are the questions a new client settles before letting you into their home.
 Q: How do I use it on the van, door hangers and flyers?
@@ -1149,6 +1149,10 @@ Q: What if I change my number, my prices or the areas I cover?
 A: Edit the card and every QR code already printed keeps working. That is the reason to put the code on the van and the hangers rather than a bare number: a phone dies, you drop a village from the round or put prices up, and the hangers already on doorsteps still open the current version.
 Q: Can I put insured and bonded, or a business licence number, on the card?
 A: You can add any text line you like, but check your local rule first. Some cities and states require a business licence or registration number on advertising, and some restrict how insurance or bonding may be described. Say what is true for you in plain words and keep the certificate to hand for the client who asks to see it.
+Q: Do cleaners still need printed business cards?
+A: You need a way to hand over your details in one step; paper is optional. A digital cleaning business card is a link and a QR code that open your card in any browser, with a Save contact button and your quote route. If you also print cards, door hangers or flyers, put the card's QR code on them, so nothing you have printed goes out of date when your number, areas or prices change.
+Q: Can a cleaning company give every cleaner a matching card?
+A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a company with two cleaners pays for two seats. It adds a central admin dashboard and a brand and template lock, so every cleaner's card uses the company's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Digital Business Card for Landscapers & Gardeners | CompanyCard
 URL: https://company-card.com/digital-business-card-for-landscapers.html
