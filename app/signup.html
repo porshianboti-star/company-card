@@ -138,6 +138,7 @@
         try { sessionStorage.removeItem("cc_signup"); } catch (e) {}
         /* a work email: go straight to a card built from that website */
         var site = !token && window.CCBrand ? CCBrand.hostFromEmail(email) : "";
+        try { if (site && !next) sessionStorage.setItem("cc_build", site); } catch (e) {}
         location.replace(next || (site ? "builder.html?build=" + encodeURIComponent(site) : CCAuth.homeFor(prof ? prof.role : "employee")));
       });
     }).catch(function (ex) {

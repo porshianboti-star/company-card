@@ -428,10 +428,10 @@
       mini(CCBrand.apply(copy(base), R, u.email));
     }).then(function (R) {
       if (my !== runId) return;
-      undoCard = base; built = R; CCBrand.apply(card, R, u.email);
       track(R.logoTile || R.cover || R.fields.length > 1 ? "build_done" : "build_thin");
       setTimeout(function () {
         if (my !== runId) return;
+        undoCard = base; built = R; CCBrand.apply(card, R, u.email);
         closeGallery(); refreshAll(); coverOptions(); doneBar(R);
         window.scrollTo(0, 0); if (!card.name && window.innerWidth > 900) $("f-name").focus();
       }, 700);
@@ -774,7 +774,9 @@
     var auto = CCBrand.parse(qs.get("build") || "").host;
     $("bfm-host").value = auto || (site && site.value) || CCBrand.hostFromEmail((CC.user() || {}).email) || "";
     openGallery(true);
-    if (auto) { try { history.replaceState(null, "", location.pathname); } catch (e) {} startBuild(auto); }
+    /* a link alone only fills the box in; sign-up leaves a mark that starts the build */
+    var go = ""; try { go = sessionStorage.getItem("cc_build"); sessionStorage.removeItem("cc_build"); } catch (e) {}
+    if (auto) { try { history.replaceState(null, "", location.pathname); } catch (e) {} if (go === auto) startBuild(auto); }
   }
 })();
 </script>

@@ -6,7 +6,7 @@
 // bytes. Pictures are identified by their bytes. Nothing of the caller is forwarded; nothing is stored; only the host is logged.
 import { BrandError, decodeBody, type Deps, fetchUrl, normalizeHost, systemResolve, tlsDialer, vetHost } from "./net.ts";
 import { extract, type Facts, merge, type Pic, sniffImage } from "./extract.ts";
-import { callerKey, clientIp, dbHit, MemLimiter } from "./ratelimit.ts";
+import { callerKey, callerNet, clientIp, dbHit, MemLimiter } from "./ratelimit.ts";
 import { bytes, cors, json } from "./http.ts";
 
 const TOTAL_MS = 9000, CONNECT_MS = 3500, HTML_MAX = 2 * 1024 * 1024, IMG_MAX = 6 * 1024 * 1024, IMG_MS = 7000, SIGN_MS = 15 * 60_000;
@@ -48,13 +48,15 @@ export function makeHandler(deps: Deps = { vet: (h) => vetHost(h, systemResolve)
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
     if (req.method !== "GET") return json(req, 405, { error: "method_not_allowed" });
     const env = env0 ?? readEnv(), secret = env.key || SALT, t0 = Date.now(), q = new URL(req.url).searchParams;
-    const who = "cc:" + await callerKey(clientIp(req), secret);
+    const who = "cc:" + await callerKey(callerNet(clientIp(req)), secret);
     try {
-      if (!mem.hit("all", LIMITS.all, 60_000)) throw new BrandError(429, "rate_limited", "");
+      // the shared counter is spent only by requests that passed their own caller's limit and check
+      const all = () => { if (!mem.hit("all", LIMITS.all, 60_000)) throw new BrandError(429, "rate_limited", ""); };
       if (q.has("img")) {
         if (!mem.hit("i:" + who, LIMITS.imgPerMin, 60_000)) throw new BrandError(429, "rate_limited", "");
         const url = q.get("img") || "", exp = Number(q.get("e")), t = q.get("t") || "";
         if (url.length > 1600 || !Number.isFinite(exp) || exp < t0 || exp > t0 + SIGN_MS + 1000 || !same(t, await sign(secret, url, exp))) throw new BrandError(403, "bad_signature", "");
+        all();
         const { res } = await fetchUrl(new URL(url), deps, t0 + IMG_MS, IMG_MAX, CONNECT_MS, "image/webp,image/png,image/jpeg,image/svg+xml,image/*;q=0.8");
         if (res.status !== 200 || res.truncated) throw new BrandError(502, "unreachable", "image http " + res.status);
         const d = await decodeBody(res.body, res.headers.get("content-encoding"), IMG_MAX);
@@ -65,6 +67,7 @@ export function makeHandler(deps: Deps = { vet: (h) => vetHost(h, systemResolve)
       if (!host) throw new BrandError(400, "bad_host", "");
       if (!mem.hit("h:" + who, LIMITS.hostPerMin, 60_000)) throw new BrandError(429, "rate_limited", "");
       if (await dbHit(env.url && env.key ? { url: env.url, serviceRoleKey: env.key, schema: "mb" } : null, who, LIMITS.hostPerMin) === false) throw new BrandError(429, "rate_limited", "");
+      all();
       const deadline = t0 + TOTAL_MS;
       let got: { html: string; url: URL } | null = null, last: BrandError | null = null;
       for (const h of host.startsWith("www.") ? [host, host.slice(4)] : [host, "www." + host]) {

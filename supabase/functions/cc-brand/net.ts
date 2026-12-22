@@ -446,8 +446,10 @@ export async function fetchUrl(start: URL, deps: Deps, deadline: number, maxBody
     if (!host) throw new BrandError(403, "blocked_host", "refused host");
     const remaining = deadline - Date.now();
     if (remaining < 250) throw new BrandError(504, "timeout", "time budget exhausted");
-    const vet = await deps.vet(host);
-    const conn = await deps.dial(vet.ip, 443, host, Math.min(remaining, connectMs));
+    const vet = await withTimeout(Promise.resolve(deps.vet(host)), Math.min(remaining, connectMs), "dns");
+    const left = deadline - Date.now();
+    if (left < 100) throw new BrandError(504, "timeout", "time budget exhausted");
+    const conn = await deps.dial(vet.ip, 443, host, Math.min(left, connectMs));
     let res: HttpResult;
     try {
       res = await httpGet(conn, host, (url.pathname || "/") + (url.search || ""), deadline, maxBody, accept);

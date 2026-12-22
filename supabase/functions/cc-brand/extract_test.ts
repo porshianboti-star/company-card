@@ -1,6 +1,6 @@
 import { extract, firstSentence, nameFrom, phoneOf, sniffImage, socialOf } from "./extract.ts";
 import { makeHandler, sign } from "./handler.ts";
-import { MemLimiter } from "./ratelimit.ts";
+import { callerNet, MemLimiter } from "./ratelimit.ts";
 const eq = (a: unknown, b: unknown, m = "") => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(m + " got " + JSON.stringify(a) + " want " + JSON.stringify(b)); };
 const B = new URL("https://acme.com/");
 Deno.test("facts from one page", () => {
@@ -36,4 +36,18 @@ Deno.test("limits and hosts", async () => {
   const h = makeHandler({ vet: () => { throw new Error("no"); }, dial: () => { throw new Error("no"); } }, env, new MemLimiter());
   for (const x of ["127.0.0.1", "localhost", "a.internal", "0x7f.1", "[::1]", "acme.com/x", ""]) eq((await h(new Request("https://f/?host=" + encodeURIComponent(x)))).status, 400, x);
   const r = await h(new Request("https://f/?host=zz", { headers: { origin: "https://evil.com" } })); eq(r.headers.get("access-control-allow-origin"), null);
+});
+
+Deno.test("review fixes: Turkish capitals, odd JSON-LD, IPv6 networks", () => {
+  const f = extract(`<title>${"\u0130".repeat(40)}</title><a href="/"><img src="/logo.png"></a><a href="tel:+90 212 555 01 42">t</a>`, B);
+  eq([f.phone, f.logos[0]?.src], ["+90 212 555 01 42", "https://acme.com/logo.png"]);
+  for (const j of ['{"@type":"Organization","name":{"@value":"x"}}', '{"@type":"Organization","name":{"toString":1},"logo":{"url":{"toString":1}}}', '{"@type":"Organization","address":' + "[".repeat(5000) + "]".repeat(5000) + "}"]) eq(extract(`<title>Acme</title><script type="application/ld+json">${j}</script>`, B).name, "Acme");
+  eq([callerNet("2001:db8::1"), callerNet("2001:db8:0:0:ffff::2"), callerNet("::ffff:1.2.3.4"), callerNet("1.2.3.4")], ["2001:db8:0:0::/64", "2001:db8:0:0::/64", "1.2.3.4", "1.2.3.4"]);
+});
+Deno.test({ name: "one caller's junk does not lock out another; slow DNS is cut", sanitizeOps: false, sanitizeResources: false }, async () => {
+  const h = makeHandler({ vet: () => new Promise((r) => setTimeout(r, 30_000)), dial: () => { throw new Error("no"); } } as never, env, new MemLimiter());
+  const q = (u: string, ip: string) => h(new Request("https://f/?" + u, { headers: { "cf-connecting-ip": ip } }));
+  for (let i = 0; i < 1000; i++) await q("img=https://a.com/&e=1&t=x", "1.1.1.1");
+  eq((await q("img=https://a.com/&e=1&t=x", "2.2.2.2")).status, 403);
+  const t = Date.now(); eq((await q("host=acme.com", "3.3.3.3")).status, 502); if (Date.now() - t > 9800) throw new Error("took " + (Date.now() - t));
 });

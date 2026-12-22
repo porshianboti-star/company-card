@@ -25,7 +25,8 @@ const MAX_TEXT = 1_500_000, MAX_TAG = 8000, MAX_TAGS = 60_000;
 
 const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "-", mdash: "-", rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', middot: "·", bull: "•", copy: "", reg: "", trade: "", hellip: "..." };
 export function clean(s: unknown, max: number): string {
-  return String(s ?? "").slice(0, max * 8)
+  if (typeof s !== "string" && typeof s !== "number") return ""; // JSON-LD puts objects where text belongs
+  return String(s).slice(0, max * 8)
     .replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]{2,8});/gi, (m, e: string) => {
       if (e[0] === "#") { const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 31 && n < 0x110000 && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : " "; }
       return Object.prototype.hasOwnProperty.call(ENT, e.toLowerCase()) ? ENT[e.toLowerCase()] : m;
@@ -155,7 +156,7 @@ const BAD_PIC = /sprite|placeholder|pixel|spacer|blank|badge|award|client|partne
 const FACE = /head-?shot|portrait|profile-?(photo|pic|image)|about-?me|my-?photo/;
 
 export function extract(htmlIn: string, base: URL): Facts {
-  const html = htmlIn.slice(0, MAX_TEXT), lower = html.toLowerCase();
+  const html = htmlIn.slice(0, MAX_TEXT).replace(/\u0130/g, "I"), lower = html.toLowerCase();
   const logos = new Map<string, Pic>(), covers = new Map<string, Pic>();
   const add = (m: Map<string, Pic>, src: string | null, score: number, kind: string) => { if (!src || m.size > 200) return; if (m === covers && (BAD_PIC.test(src.toLowerCase()) || /logo|favicon/i.test(src))) return; const c = m.get(src); if (!c || c.score < score) m.set(src, { src, score, kind }); };
   const social: Record<string, string> = {}, colors: string[] = [], people: string[] = [];
@@ -170,7 +171,7 @@ export function extract(htmlIn: string, base: URL): Facts {
       if (!x || typeof x !== "object" || d > 6 || n++ > 400) return;
       if (Array.isArray(x)) { for (const y of x.slice(0, 60)) walk(y, d + 1, key); return; }
       const o = x as Record<string, unknown>, t = ([] as unknown[]).concat(o["@type"] ?? "").join(" ");
-      const img = (v: unknown): string | null => typeof v === "string" ? abs(v, base) : Array.isArray(v) ? img(v[0]) : v && typeof v === "object" ? abs(String((v as Record<string, unknown>).url || (v as Record<string, unknown>).contentUrl || ""), base) : null;
+      const img = (v: unknown): string | null => typeof v === "string" ? abs(v, base) : Array.isArray(v) ? img(v[0]) : v && typeof v === "object" ? ((u) => typeof u === "string" ? abs(u, base) : null)((v as Record<string, unknown>).url || (v as Record<string, unknown>).contentUrl) : null;
       if (/^Person$/.test(t) && !/author|creator|review|editor|contributor/i.test(key)) {
         const nm = clean(o.name, 60); if (nm && /^\S+(\s\S+){1,3}$/.test(nm)) people.push(nm);
         portrait = portrait || img(o.image);
@@ -184,7 +185,7 @@ export function extract(htmlIn: string, base: URL): Facts {
       if (/WebSite/i.test(t)) site = site || clean(o.name, 60) || null;
       for (const k of Object.keys(o).slice(0, 80)) if (typeof o[k] === "object") walk(o[k], d + 1, k);
     };
-    walk(j, 0, "");
+    try { walk(j, 0, ""); } catch { /* odd JSON-LD: the rest of the page still counts */ }
   };
 
   // a closing tag that is missing once is missing for the rest of the page: never search for it again (each search is O(page))

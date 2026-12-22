@@ -51,6 +51,16 @@ function hmacKey(secret: string): Promise<CryptoKey> {
   return hmacKeyP;
 }
 
+/** One IPv6 customer owns a whole /64, so that is the unit we count; IPv4 (also ::ffff:a.b.c.d) stays as it is. */
+export function callerNet(ip: string): string {
+  const s = ip.toLowerCase().split("%")[0], v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(s);
+  if (v4) return v4[1];
+  if (!s.includes(":")) return s;
+  const [a, b] = s.split("::"), h = a ? a.split(":") : [], t = b ? b.split(":") : [];
+  const full = b === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
+  return full.slice(0, 4).map((x) => (parseInt(x, 16) || 0).toString(16)).join(":") + "::/64";
+}
+
 /** hex HMAC-SHA256(secret, ip)[0:32] — stable across isolates (the DB window needs that), not reversible to the IP. */
 export async function callerKey(ip: string, secret: string): Promise<string> {
   const k = await hmacKey(secret || "mb-brand");

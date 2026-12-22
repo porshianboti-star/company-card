@@ -58,7 +58,7 @@
   function load(src) {
     return new Promise(function (res) {
       var i = new Image(), t = setTimeout(function () { res(null); }, 6000);
-      i.onload = function () { clearTimeout(t); res(i); }; i.onerror = function () { clearTimeout(t); res(null); };
+      i.onload = function () { clearTimeout(t); res(i.naturalWidth * i.naturalHeight > 4e7 ? null : i); }; i.onerror = function () { clearTimeout(t); res(null); };
       i.src = src;
     });
   }
