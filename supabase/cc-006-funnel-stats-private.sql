@@ -1,0 +1,22 @@
+-- ============================================================
+-- CompanyCard — cc-006: product-wide funnel totals are private (2026-12-22)
+-- ------------------------------------------------------------
+-- ROLLBACK (restores the grants exactly as they were before this file):
+--   grant execute on function public.funnel_stats(integer) to public, anon, authenticated;
+--   notify pgrst, 'reload schema';
+--
+-- Why: public.funnel_stats(p_days) counts every event of the whole product, and
+-- anyone holding the publishable key could call it over REST. Only
+-- app/analytics.html used it, and since 2026-12-22 that page shows a user their
+-- own cards only (cc_my_card_stats).
+--
+-- The function itself stays. postgres (the owner) and service_role can still
+-- run it; the owner's daily report reads it through the Supabase Management API
+-- (~/ceo/tools/cc_funnel.js), not through REST with the publishable key.
+--
+-- ORDER: the daily report was moved to that path BEFORE this file is applied.
+-- Never touches schema mb: mb.funnel_stats is a different function, still used
+-- by MeetingBrand's app/analytics.html.
+-- ============================================================
+revoke execute on function public.funnel_stats(integer) from public, anon, authenticated;
+notify pgrst, 'reload schema';
