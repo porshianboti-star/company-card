@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body>
 
@@ -36,6 +36,8 @@
   </div>
   <!-- FORM -->
   <div>
+    <button class="bfm-strip" id="bfm-open" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16v4M17 18h4"/></svg><span><b>Build it for me</b><i>Type your website. We bring the logo, colours, photo, contact details and social links.</i></span><em>Start</em></button>
+    <div class="bfm-done" id="bfm-done" role="status" hidden></div>
     <div class="panel">
       <h3>The basics</h3>
       <p class="hint">This is what people see first.</p>
@@ -100,6 +102,7 @@
           <button class="btn btn-ghost" type="button" id="cover-rm" hidden>Remove</button>
         </div>
         <input type="file" id="cover-input" accept="image/*" hidden>
+        <div class="cover-opts" id="cover-opts" hidden></div>
       </div>
 
       <div class="field" style="margin-bottom:0"><label class="fl">Save-contact button</label>
@@ -177,9 +180,30 @@
 <div class="modal tpl-modal" id="tpl-modal" role="dialog" aria-modal="true" aria-labelledby="tpl-modal-title" hidden>
   <div class="modal-box">
     <button class="modal-x" id="tpl-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <h3 id="tpl-modal-title">Choose a design</h3>
-    <p class="sub">Pick a starting template — different banners, dividers &amp; icon styles. You can change it anytime.</p>
-    <div class="tpl-grid" id="tpl-grid"></div>
+    <div id="start-pick">
+      <div class="bfm" id="bfm">
+        <h3 id="bfm-title">Build it for me</h3>
+        <p class="sub">Type your business website and get a finished card in seconds: logo, colours, photo, contact details and social links.</p>
+        <form class="bfm-form" id="bfm-form" novalidate>
+          <input class="inp" id="bfm-host" type="text" inputmode="url" placeholder="yourcompany.com" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" aria-label="Your business website" aria-describedby="bfm-err">
+          <button class="btn btn-primary" id="bfm-go" type="submit">Build my card</button>
+        </form>
+        <p class="bfm-err" id="bfm-err" role="alert" hidden></p>
+      </div>
+      <div class="or bfm-or" id="bfm-or"><span>or start from a design</span></div>
+      <h3 id="tpl-modal-title">Choose a design</h3>
+      <p class="sub" id="tpl-sub">Pick a starting template — different banners, dividers &amp; icon styles. You can change it anytime.</p>
+      <div class="tpl-grid" id="tpl-grid"></div>
+    </div>
+    <div class="bfm-run" id="bfm-run" hidden>
+      <div>
+        <h3>Building your card</h3>
+        <p class="sub">From <b id="bfm-run-host"></b></p>
+        <ul class="bfm-steps" id="bfm-steps" aria-live="polite"></ul>
+        <button class="btn btn-ghost" id="bfm-cancel" type="button">Cancel</button>
+      </div>
+      <div class="bfm-mini" id="bfm-mini" aria-hidden="true" inert></div>
+    </div>
   </div>
 </div>
 
@@ -194,6 +218,31 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125 0-.926.746-1.688 1.688-1.688H16.5c3.043 0 5.5-2.457 5.5-5.5C22 6.04 17.5 2 12 2z"/></svg>
       Custom colour…
     </button>
+  </div>
+</div>
+
+<!-- PRO OR FREE (shown at Save / Share when the card uses Pro features) -->
+<div class="modal cmp-modal" id="cmp-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-title" hidden>
+  <div class="modal-box">
+    <button class="modal-x" id="cmp-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h3 id="cmp-title">Save as Pro or Free</h3>
+    <p class="sub">This is your card in both plans. Pick the one you want to save.</p>
+    <div class="cmp">
+      <section class="cmp-col pro" aria-labelledby="cmp-p">
+        <h4 id="cmp-p">Pro</h4>
+        <p class="cmp-price" id="cmp-price"></p>
+        <div class="cmp-card" id="cmp-pro" aria-hidden="true" inert></div>
+        <ul class="cmp-list" id="cmp-pro-list"></ul>
+        <button class="btn btn-primary btn-block" id="cmp-go-pro" type="button">Continue with Pro</button>
+      </section>
+      <section class="cmp-col" aria-labelledby="cmp-f">
+        <h4 id="cmp-f">Free</h4>
+        <p class="cmp-price"><b>$0</b> <span>forever</span></p>
+        <div class="cmp-card" id="cmp-free" aria-hidden="true" inert></div>
+        <ul class="cmp-list off" id="cmp-free-list"></ul>
+        <button class="btn btn-ghost btn-block" id="cmp-go-free" type="button">Back to free</button>
+      </section>
+    </div>
   </div>
 </div>
 
@@ -264,6 +313,7 @@
 <script src="config.js"></script>
 <script src="auth.js?v=15"></script>
 <script src="product.js?v=15"></script>
+<script src="brand.js?v=16"></script>
 <script>
 (function () {
   var qs = new URLSearchParams(location.search);
@@ -308,11 +358,93 @@
       g.appendChild(el);
     });
   }
-  function openGallery() { buildGallery(); $("tpl-modal").hidden = false; }
-  function closeGallery() { $("tpl-modal").hidden = true; }
-  $("tpl-btn").addEventListener("click", openGallery);
+  /* withBuild: the first step, "Build it for me" above the designs. The "Browse
+     designs" button opens the same window with the designs only. */
+  function openGallery(withBuild) {
+    buildGallery();
+    ["bfm", "bfm-or"].forEach(function (id) { $(id).hidden = !withBuild; });
+    $("tpl-modal-title").hidden = $("tpl-sub").hidden = !!withBuild;
+    $("tpl-modal").setAttribute("aria-labelledby", withBuild ? "bfm-title" : "tpl-modal-title");
+    $("start-pick").hidden = false; $("bfm-run").hidden = true; bfmError("");
+    $("tpl-modal").hidden = false;
+  }
+  function closeGallery() { runId++; $("tpl-modal").hidden = true; }
+  $("tpl-btn").addEventListener("click", function () { openGallery(false); });
   $("tpl-close").addEventListener("click", closeGallery);
   $("tpl-modal").addEventListener("click", function (e) { if (e.target === $("tpl-modal")) closeGallery(); });
+
+  /* ---------- Build it for me (brand.js) ---------- */
+  var runId = 0, built = null, undoCard = null;
+  function bfmError(m) { $("bfm-err").textContent = m; $("bfm-err").hidden = !m; }
+  function copy(o) { return JSON.parse(JSON.stringify(o)); }
+  /* put `next` into the live card object: every control below holds a reference to it */
+  function setCard(next) { Object.keys(card).forEach(function (k) { if (k !== "id") delete card[k]; }); Object.keys(next).forEach(function (k) { if (k !== "id") card[k] = next[k]; }); }
+  function refreshAll() {
+    $("f-name").value = card.name || ""; $("f-title").value = card.title || ""; $("f-company").value = card.company || ""; $("f-tag").value = card.tagline || "";
+    buildIconStyles(); setPhotoUI(); setCoverUI(); setShapeUI(); setQrUI(); setIcUI(); setSaveUI(); setLeadUI(); refreshThemeUI(); renderLinks(); render();
+  }
+  function coverOptions() {
+    var box = $("cover-opts"), list = built ? built.covers : [];
+    box.hidden = !list.length; box.textContent = "";
+    if (!list.length) return;
+    var t = document.createElement("span"); t.textContent = "From your website"; box.appendChild(t);
+    list.forEach(function (u, i) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Use website image " + (i + 1)); b.className = card.cover === u ? "on" : "";
+      var im = document.createElement("img"); im.alt = ""; im.src = u; b.appendChild(im);
+      b.addEventListener("click", function () { card.cover = u; setCoverUI(); render(); coverOptions(); });
+      box.appendChild(b);
+    });
+  }
+  function doneBar(R) {
+    var has = [], miss = [], types = {}; card.fields.forEach(function (f) { if ((f.value || "").trim()) types[f.type] = 1; });
+    if (R.avatarKind === "logo" || R.coverKind === "logo") has.push("logo"); else if (!R.logoTile) miss.push("logo");
+    if (R.palette.length) has.push("brand colour"); else miss.push("brand colour");
+    if (R.coverKind === "photo") has.push("photo"); else miss.push("photo");
+    (types.phone ? has : miss).push("phone"); (types.email ? has : miss).push("email");
+    if (R.fields.some(function (f) { return f.type === "address"; })) has.push("address");
+    if (R.socials) has.push(R.socials + (R.socials === 1 ? " social link" : " social links")); else miss.push("social links");
+    var box = $("bfm-done"); box.textContent = "";
+    var d = document.createElement("div"), b = document.createElement("b"), p = document.createElement("p");
+    b.textContent = "Built from " + R.host; p.textContent = "Found: " + has.join(", ") + "." + (miss.length ? " Not on the website: " + miss.join(", ") + ". Add what you want below." : "") + (card.name ? "" : " Now add your name.");
+    d.appendChild(b); d.appendChild(p); box.appendChild(d);
+    var u = document.createElement("button"); u.type = "button"; u.className = "btn btn-ghost"; u.textContent = "Undo";
+    u.addEventListener("click", function () { if (!undoCard) return; setCard(undoCard); undoCard = null; built = null; box.hidden = true; $("bfm-open").hidden = false; coverOptions(); refreshAll(); });
+    box.appendChild(u); box.hidden = false; $("bfm-open").hidden = true;
+  }
+  var STEPS = [["logo", "Logo"], ["colors", "Brand colours"], ["photos", "Photos"], ["contact", "Contact details"], ["social", "Social links"]];
+  function startBuild(raw) {
+    var p = CCBrand.parse(raw); if (p.error) { bfmError(p.error); $("bfm-host").focus(); return; }
+    bfmError(""); var my = ++runId, base = copy(card), u = CC.user() || {};
+    $("start-pick").hidden = true; $("bfm-run").hidden = false; $("bfm-run-host").textContent = p.host;
+    var ul = $("bfm-steps"); ul.textContent = "";
+    STEPS.forEach(function (s, i) { var li = document.createElement("li"); li.id = "bfm-s-" + s[0]; li.className = i ? "" : "now"; li.textContent = s[1]; ul.appendChild(li); });
+    var mini = function (c) { $("bfm-mini").innerHTML = CC.renderCard(c); };
+    mini(Object.assign(copy(base), { company: p.host }));
+    track("build_start");
+    CCBrand.build(p.host, function (key, ok, R) {
+      if (my !== runId) return;
+      var li = $("bfm-s-" + key); li.className = ok ? "ok" : "none"; if (!ok) li.textContent += ": not found";
+      var nx = li.nextElementSibling; if (nx && !nx.className) nx.className = "now";
+      mini(CCBrand.apply(copy(base), R, u.email));
+    }).then(function (R) {
+      if (my !== runId) return;
+      undoCard = base; built = R; CCBrand.apply(card, R, u.email);
+      track(R.logoTile || R.cover || R.fields.length > 1 ? "build_done" : "build_thin");
+      setTimeout(function () {
+        if (my !== runId) return;
+        closeGallery(); refreshAll(); coverOptions(); doneBar(R);
+        window.scrollTo(0, 0); if (!card.name && window.innerWidth > 900) $("f-name").focus();
+      }, 700);
+    }).catch(function (e) {
+      if (my !== runId) return;
+      track("build_fail"); $("start-pick").hidden = false; $("bfm-run").hidden = true;
+      bfmError(e && e.message === "busy" ? "Too many tries in a minute. Wait a moment and try again." : "We couldn't read " + p.host + ". Check the address, or start from a design below.");
+    });
+  }
+  function track(ev) { try { if (window.CCTrack) CCTrack(ev); else document.addEventListener("DOMContentLoaded", function () { if (window.CCTrack) CCTrack(ev); }); } catch (e) {} }
+  $("bfm-form").addEventListener("submit", function (e) { e.preventDefault(); startBuild($("bfm-host").value); });
+  $("bfm-cancel").addEventListener("click", function () { runId++; $("start-pick").hidden = false; $("bfm-run").hidden = true; });
+  $("bfm-open").addEventListener("click", function () { openGallery(true); $("bfm-host").focus(); });
 
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove("show"); }, 2200); }
 
@@ -506,9 +638,14 @@
     var note = $("pro-note"); if (!note) return;
     if (CC.isPro()) { note.hidden = true; return; }
     var feats = CC.cardProFeatures(card);
-    if (!feats.length) { note.hidden = true; return; }
+    if (!feats.length) {
+      note.hidden = !proCopy(); if (note.hidden) return;
+      note.innerHTML = '<span class="pro-pill">PRO</span><span>This is your free version. <button class="linkbtn" type="button" id="pro-back">Bring back the Pro version</button></span>';
+      $("pro-back").addEventListener("click", function () { var c = proCopy(); if (!c) return; dropProCopy(); setCard(c); refreshAll(); coverOptions(); });
+      return;
+    }
     var names = feats.map(function (k) { return (CC.PRO_FEATURES[k] || {}).label || k; });
-    note.innerHTML = '<span class="pro-pill">PRO</span><span>Publishing uses <b>' + names.join("</b>, <b>") + '</b> — you\'ll upgrade at share.</span>';
+    note.innerHTML = '<span class="pro-pill">PRO</span><span>Publishing uses <b>' + names.join("</b>, <b>") + '</b>. When you save you can go Pro or keep it free.</span>';
     note.hidden = false;
   }
 
@@ -533,18 +670,54 @@
     finishSignup($("su-email").value.trim() || guess, $("su-name").value.trim() || card.name, "google");
   });
 
-  /* run `proceed` only after sign-in AND (Pro OR the card is fully free) */
+  /* The Pro version of a card that was saved as free, kept in this tab only. */
+  function proKey() { return "cc_pro_" + card.id; }
+  function proCopy() { try { return JSON.parse(sessionStorage.getItem(proKey())) || null; } catch (e) { return null; } }
+  function dropProCopy() { try { sessionStorage.removeItem(proKey()); } catch (e) {} }
+
+  /* A card with Pro features asks "Pro or Free" first, with both cards on screen;
+     then sign-in; then (Pro only) checkout. A fully free card goes straight on. */
   function gatedDeploy(intent, proceed) {
-    if (!card.name) { toast("Add your name first"); return; }
+    if (!(card.name || "").trim()) { toast("Add your name first"); $("f-name").focus(); return; }
+    if (CC.cardProFeatures(card).length && !CC.isPro()) { openCompare(intent, proceed); return; }
     if (!CC.isAuthed()) { openSignup(function () { gatedDeploy(intent, proceed); }); return; }
-    var feats = CC.cardProFeatures(card);
-    if (feats.length && !CC.isPro()) {
-      CC.save(card);
-      try { sessionStorage.setItem("cc_intent", intent); } catch (e) {}
-      location.href = "checkout.html?id=" + encodeURIComponent(card.id) + "&return=" + encodeURIComponent("builder.html?id=" + card.id);
-      return;
-    }
     proceed();
+  }
+  function li(ul, text) { var x = document.createElement("li"); x.textContent = text; ul.appendChild(x); }
+  function openCompare(intent, proceed) {
+    var free = CCBrand.toFree(card, built && built.logoTile), feats = CC.cardProFeatures(card), P = CC.PRICING;
+    var count = function (c) { return c.fields.filter(function (f) { return (f.value || "").trim(); }).length; }, all = count(card);
+    $("cmp-price").innerHTML = "<b>" + P.currency + P.annual.toFixed(2) + "</b> <span>/ month, billed yearly</span>";
+    $("cmp-pro").innerHTML = CC.renderCard(card); $("cmp-free").innerHTML = CC.renderCard(free);
+    if (card.showQR) { CC.fillQR($("cmp-pro"), card); CC.fillQR($("cmp-free"), free); }
+    var a = $("cmp-pro-list"), b = $("cmp-free-list"); a.textContent = b.textContent = "";
+    feats.forEach(function (k) {
+      li(a, k === "fields" ? "All " + all + " links" : CC.PRO_FEATURES[k].label);
+      li(b, k === "fields" ? all - count(free) + (all - count(free) === 1 ? " link" : " links") + " left out" : k === "customColor" ? "Closest standard colour" : "No " + CC.PRO_FEATURES[k].label.toLowerCase().replace("qr", "QR"));
+    });
+    $("cmp-go-pro").onclick = function () { track("compare_pro"); goPro(intent); };
+    $("cmp-go-free").onclick = function () {
+      track("compare_free");
+      try { sessionStorage.setItem(proKey(), JSON.stringify(card)); } catch (e) {}
+      setCard(free); $("cmp-modal").hidden = true; refreshAll(); coverOptions();
+      gatedDeploy(intent, proceed);
+    };
+    $("cmp-modal").hidden = false; track("compare_open"); $("cmp-go-pro").focus({ preventScroll: true });
+    $("cmp-modal").querySelector(".modal-box").scrollTop = 0;
+  }
+  $("cmp-close").addEventListener("click", function () { $("cmp-modal").hidden = true; });
+  $("cmp-modal").addEventListener("click", function (e) { if (e.target === $("cmp-modal")) $("cmp-modal").hidden = true; });
+  function goPro(intent) {
+    dropProCopy(); CC.save(card);
+    try { sessionStorage.setItem("cc_intent", intent); } catch (e) {}
+    var pay = "checkout.html?id=" + encodeURIComponent(card.id) + "&return=" + encodeURIComponent("builder.html?id=" + card.id);
+    if (window.CCAuth && CCAuth.enabled && !CCAuth.session) {
+      /* Pro lives on an account: create it first, then land on checkout */
+      var mail = ""; card.fields.forEach(function (f) { if (!mail && f.type === "email") mail = f.value; });
+      try { sessionStorage.setItem("cc_signup", JSON.stringify({ name: card.name, company: card.company, email: (CC.user() || {}).email || mail })); } catch (e) {}
+      pay = "signup.html?next=" + encodeURIComponent(pay);
+    }
+    location.href = pay;
   }
 
   /* save + share */
@@ -591,9 +764,18 @@
   if (qs.get("upgraded") && CC.isPro()) {
     toast("Welcome to Pro 🎉");
     var intent = null; try { intent = sessionStorage.getItem("cc_intent"); sessionStorage.removeItem("cc_intent"); } catch (e) {}
-    if (intent === "share") setTimeout(reallyOpenShare, 500);
-    else if (intent === "save") reallySave();
-  } else if (!existing) { openGallery(); }
+    /* wait for the session: a save before it is known would stay in this browser only */
+    var resume = function () { if (intent === "share") reallyOpenShare(); else if (intent === "save") reallySave(); };
+    if (window.CCAuth && CCAuth.enabled) CCAuth.init().then(function () { setTimeout(resume, 300); }, resume); else setTimeout(resume, 500);
+  } else if (!existing) {
+    /* ?build=acme.com (sign-up with a work email) starts right away. Otherwise the
+       website typed before, or the one behind a known work email, is filled in. */
+    var site = card.fields.filter(function (f) { return f.type === "website" && f.value; })[0];
+    var auto = CCBrand.parse(qs.get("build") || "").host;
+    $("bfm-host").value = auto || (site && site.value) || CCBrand.hostFromEmail((CC.user() || {}).email) || "";
+    openGallery(true);
+    if (auto) { try { history.replaceState(null, "", location.pathname); } catch (e) {} startBuild(auto); }
+  }
 })();
 </script>
 <script src="../assets/analytics.js"></script>

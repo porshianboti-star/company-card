@@ -72,12 +72,26 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="auth.js?v=15"></script>
+<script src="brand.js?v=16"></script>
 <script>
 (function () {
   var f = document.getElementById("f"), err = document.getElementById("err"),
       ok = document.getElementById("ok"), go = document.getElementById("go"),
       token = new URLSearchParams(location.search).get("invite");
   function show(el, m) { el.textContent = m; el.style.display = "block"; }
+  /* ?next= (the builder sends a new Pro customer here on the way to checkout):
+     same rule as login.html, only a same-folder page name is accepted. */
+  var next = new URLSearchParams(location.search).get("next");
+  if (token || (next && !/^[a-z0-9_-]+\.html(\?[A-Za-z0-9_.~%=&+-]{0,300})?$/i.test(next))) next = null;
+  if (next) {
+    document.querySelectorAll('a[href="login.html"]').forEach(function (a) { a.href = "login.html?next=" + encodeURIComponent(next); });
+    document.getElementById("title").textContent = "Create your account";
+    document.getElementById("sub").textContent = "Your card is kept on it. Checkout is the next step.";
+    try {
+      var pre = JSON.parse(sessionStorage.getItem("cc_signup")) || {};
+      ["name", "company", "email"].forEach(function (k) { if (typeof pre[k] === "string") document.getElementById(k).value = pre[k].slice(0, 120); });
+    } catch (e) {}
+  }
 
   if (!CCAuth.enabled) {
     document.getElementById("demo").style.display = "block";
@@ -121,7 +135,10 @@
         return;
       }
       return CCAuth.init().then(function (prof) {
-        location.replace(CCAuth.homeFor(prof ? prof.role : "employee"));
+        try { sessionStorage.removeItem("cc_signup"); } catch (e) {}
+        /* a work email: go straight to a card built from that website */
+        var site = !token && window.CCBrand ? CCBrand.hostFromEmail(email) : "";
+        location.replace(next || (site ? "builder.html?build=" + encodeURIComponent(site) : CCAuth.homeFor(prof ? prof.role : "employee")));
       });
     }).catch(function (ex) {
       go.disabled = false; go.textContent = "Create account";

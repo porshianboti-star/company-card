@@ -66,6 +66,9 @@
     go.disabled = true;
     return;
   }
+  /* a visitor on the way to checkout may need an account first: keep ?next= (signup.html checks it) */
+  var fwd = new URLSearchParams(location.search).get("next");
+  if (fwd) document.querySelectorAll('a[href="signup.html"]').forEach(function (a) { a.href = "signup.html?next=" + encodeURIComponent(fwd); });
   /* already signed in? go home */
   CCAuth.init().then(function (p) {
     if (p) location.replace(CCAuth.homeFor(p.role));
