@@ -236,7 +236,7 @@ A: Yes — two ways: paste your card link in the meeting chat, or use a branded 
 Q: Does a virtual business card work without internet?
 A: A saved image of your QR code displays offline on your phone; the receiver needs a connection to open the card — which they nearly always have, since they just scanned it with a smartphone.
 Q: Can my whole team use virtual business cards?
-A: Yes. Admins invite employees from one dashboard, lock the brand template, and every team member gets a matching card, email signature and video-call background.
+A: Yes. Admins invite employees from one dashboard, lock the brand template, and every team member gets a matching card. Each person can then make an email signature and a video-call background from their own card.
 
 ### Free Electronic Business Card (vCard + QR Code) | CompanyCard
 URL: https://company-card.com/electronic-business-card.html
