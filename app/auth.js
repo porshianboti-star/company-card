@@ -124,8 +124,15 @@
      and accepts only a version listed in public.marketing_consent_texts. */
   A.CONSENT_VERSION = "cc-2026-09-29";
   A.CONSENT_TEXT = "Send me CompanyCard tips and occasional offers by email. Unsubscribe anytime.";
+  /* Sign-up source (2026-12-22): the first touch assets/analytics.js keeps in
+     localStorage cc_ft (utm tags, click-id flag, external referrer, landing). */
+  function firstTouch() {
+    try { var o = JSON.parse(localStorage.getItem("cc_ft") || "null"); return (o && typeof o === "object" && o.ts) ? o : null; }
+    catch (e) { return null; }
+  }
   function withConsent(data, marketing) {
     if (marketing === true) { data.marketing_opt_in = true; data.marketing_consent_version = A.CONSENT_VERSION; }
+    var ft = firstTouch(); if (ft) data.first_touch = ft;
     return data;
   }
 

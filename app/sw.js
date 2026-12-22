@@ -1,6 +1,7 @@
 /* CompanyCard PWA service worker — cache the app shell for offline + installability.
    (Active only when the app is served over http(s)/localhost or wrapped natively.) */
-const CACHE = "companycard-v14"; /* v14 (2026-12-09): review round on team cards - a removed card is never saved again, the inbox key is never stored, the card page reads through cc_card_public (product.js, auth.js, app.css) */
+const CACHE = "companycard-v15"; /* v15 (2026-12-22): sign-up source - analytics.js keeps the first touch, auth.js sends it at sign-up */
+/* v14 (2026-12-09): review round on team cards - a removed card is never saved again, the inbox key is never stored, the card page reads through cc_card_public (product.js, auth.js, app.css) */
 /* v13 (2026-12-08): team cards on the account + the private leads inbox (product.js, auth.js, app.css, team/employee/onboarding pages); the inbox page is never cached */
 /* v12 (2026-12-08): leads, card counters, Pro credit removal; API calls are no longer cached (see fetch below) */
 /* v11 (2026-12-07): mobile.html / mobile.css lost the demo Wallet, Watch and widget controls - purge cache-first copies */

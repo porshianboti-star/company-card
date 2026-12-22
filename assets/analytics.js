@@ -11,6 +11,33 @@
   var URL = "https://ohobtgbyrlczfdztzvqi.supabase.co/rest/v1/events";
   var KEY = "sb_publishable_H3hDKJRE0oOH7dkg7496Rw_trmUMPW9";
 
+  /* First touch for sign-up attribution (2026-12-22, paid test): utm_* tags
+     (sanitised), a flag for a Google click id (never its value) and the
+     EXTERNAL referrer as origin + path (never its query), plus the landing
+     page. Kept in localStorage cc_ft: the first one wins, a paid touch (utm or
+     click id) replaces an unpaid one, and it expires after 90 days. auth.js
+     sends it as signUp metadata first_touch. */
+  (function () {
+    try {
+      var t = { ref: null, landing: String(location.pathname || "/").slice(0, 120), ts: new Date().toISOString() }, q;
+      try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+      if (q) {
+        ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+          var v = q.get(k); if (v) t[k] = String(v).replace(/[^A-Za-z0-9_.:+{} -]/g, "").slice(0, 80);
+        });
+        if (q.get("gclid") || q.get("gbraid") || q.get("wbraid")) t.gclid = true;
+      }
+      try {
+        var r = String(document.referrer || "");
+        if (r) { var u = new window.URL(r); if (u.hostname !== location.hostname) t.ref = (u.origin + u.pathname).slice(0, 200); }
+      } catch (e) {}
+      var paid = function (o) { return !!(o && (o.utm_source || o.gclid)); };
+      var o = null; try { o = JSON.parse(localStorage.getItem("cc_ft") || "null"); } catch (e) { o = null; }
+      if (!o || typeof o !== "object" || !o.ts || (paid(t) && !paid(o)) || Date.now() - Date.parse(o.ts) > 7776e6)
+        localStorage.setItem("cc_ft", JSON.stringify(t));
+    } catch (e) {}
+  })();
+
   function sid() {
     try {
       var s = localStorage.getItem("cc_sid");
