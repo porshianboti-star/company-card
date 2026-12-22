@@ -9,7 +9,7 @@
 <title>Virtual Background Generator — CompanyCard</title>
 <link rel="canonical" href="https://company-card.com/app/background.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="description" content="Generate a branded 1920×1080 virtual background with your name, role and QR code — for Zoom, Google Meet and Microsoft Teams.">
+<meta name="description" content="Generate a branded 1920×1080 virtual background: a professional room with your logo, name, role and QR code — for Zoom, Google Meet and Microsoft Teams.">
 <link rel="icon" href="../assets/logo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,22 +17,55 @@
 <link rel="stylesheet" href="../assets/styles.css">
 <link rel="stylesheet" href="app.css?v=15">
 <style>
-  .bg-wrap { max-width: 1080px; margin: 0 auto; padding: 34px 20px 70px; }
-  .bg-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 26px; align-items: start; }
-  @media (max-width: 900px) { .bg-grid { grid-template-columns: 1fr; } }
-  .panel { background: #fff; border: 1px solid var(--slate-200); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-xs); }
-  .panel h2 { font-size: 1.1rem; margin-bottom: 14px; }
-  #cv { width: 100%; border-radius: 12px; border: 1px solid var(--slate-200); display: block; }
-  .styles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-  .stylebtn { border: 2px solid var(--slate-200); background: #fff; border-radius: 12px; padding: 9px 16px; font-weight: 600; cursor: pointer; font-family: inherit; font-size: .92rem; color: var(--ink); }
-  .stylebtn.on { border-color: var(--indigo-500); background: var(--violet-50); }
-  .optrow { display: flex; align-items: center; gap: 9px; margin: 6px 0 14px; color: var(--slate-600); font-size: .94rem; }
-  .hint2 { color: var(--slate-500); font-size: .88rem; margin-top: 10px; }
-  details.help { border: 1px solid var(--slate-200); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: #fff; }
-  details.help summary { font-weight: 700; cursor: pointer; color: var(--ink); }
-  details.help p { margin-top: 10px; color: var(--slate-600); line-height: 1.65; font-size: .94rem; }
+  .bg-wrap { max-width: 1120px; margin: 0 auto; padding: 30px 20px 70px; }
+  .bg-grid { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 22px; align-items: start; }
+  .bg-grid > div { min-width: 0; }
+  .bg-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .bg-top h1 { font-size: 1.6rem; line-height: 1.2; }
+  .panel { background: #fff; border: 1px solid var(--slate-200); border-radius: 18px; padding: 18px; box-shadow: var(--shadow-xs); margin-bottom: 18px; }
+  .panel h2 { font-size: 1.02rem; margin-bottom: 12px; }
+  #cv { width: 100%; height: auto; border-radius: 12px; display: block; background: var(--slate-100); transition: opacity .2s; }
+  #cv.busy { opacity: .45; }
+  .scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .scenes.plain { margin-top: 14px; }
+  .scene { background: none; border: 0; padding: 0; font: 600 .84rem var(--font-body); color: var(--slate-600); text-align: left; cursor: pointer; border-radius: 12px; }
+  .scene img, .scene i { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px var(--slate-200); transition: box-shadow .15s; }
+  .scenes.plain .scene i { aspect-ratio: 16 / 5; }
+  .scene span { display: block; padding: 7px 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scene:hover img, .scene:hover i { box-shadow: 0 0 0 2px var(--slate-300); }
+  .scene[aria-pressed="true"] { color: var(--ink); }
+  .scene[aria-pressed="true"] img, .scene[aria-pressed="true"] i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--indigo-500); }
+  .scene:focus-visible, .seg button:focus-visible, .linkbtn:focus-visible { outline: 3px solid rgba(99,102,241,.45); outline-offset: 3px; }
+  #logobox.over { border-color: var(--indigo-500); background: var(--indigo-50); }
+  #logobox [hidden], .note[hidden] { display: none; }
+  .lgrow { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  #lgthumb { width: 112px; height: 64px; border-radius: 10px; background: var(--slate-50); box-shadow: 0 0 0 1px var(--slate-200); flex: none; }
+  #lgthumb.dark { background: #1F2937; }
+  .linkbtn { background: none; border: 0; padding: 6px 0; font: 600 .88rem var(--font-body); color: var(--indigo-600); cursor: pointer; display: block; }
+  .linkbtn.quiet { color: var(--slate-500); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .seg button { font: 600 .84rem var(--font-body); color: var(--slate-600); background: #fff; border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px 6px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { border-color: var(--indigo-500); background: var(--indigo-50); color: var(--indigo-700); }
+  #size { width: 100%; accent-color: var(--indigo-500); }
+  .optrow { display: flex; align-items: center; gap: 10px; padding: 6px 0; color: var(--slate-700); font-size: .94rem; cursor: pointer; }
+  .optrow input { width: 18px; height: 18px; accent-color: var(--indigo-500); }
+  .hint2 { color: var(--slate-500); font-size: .88rem; line-height: 1.55; }
+  .note { color: #B45309; font-size: .86rem; line-height: 1.5; margin-top: 10px; }
+  details.help { border-top: 1px solid var(--slate-100); padding: 11px 0; }
+  details.help summary { font-weight: 600; cursor: pointer; color: var(--ink); font-size: .94rem; }
+  details.help p { margin-top: 8px; color: var(--slate-600); line-height: 1.6; font-size: .9rem; }
   .no-card { text-align: center; padding: 40px 20px; }
-  #qrsrc { position: absolute; left: -9999px; top: 0; }
+  @media (max-width: 900px) { .bg-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @media (max-width: 600px) {
+    .bg-wrap { padding: 18px 14px 96px; }
+    .bg-top { margin-bottom: 14px; } .bg-top h1 { font-size: 1.3rem; }
+    .panel { padding: 14px; margin-bottom: 14px; }
+    #rooms { display: flex; overflow-x: auto; margin: 0 -14px; padding: 5px 14px 8px; scroll-snap-type: x proximity; scroll-padding: 14px; }
+    #rooms .scene { flex: 0 0 42%; scroll-snap-align: start; }
+    .scenes.plain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bg-top .btn { position: fixed; z-index: 40; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .linkbtn { padding: 9px 0; } .seg button { padding: 12px 6px; } .optrow { padding: 9px 0; }
+  }
 </style>
 </head>
 <body>
@@ -55,156 +88,74 @@
   </div>
 
   <div id="tool" style="display:none;">
+    <div class="bg-top">
+      <h1>Your video background</h1>
+      <button class="btn btn-primary" id="dl" type="button" disabled>Download PNG</button>
+    </div>
     <div class="bg-grid">
-      <div class="panel">
-        <h2>Preview (1920 × 1080)</h2>
-        <canvas id="cv" width="1920" height="1080"></canvas>
-        <div style="margin-top:16px;">
-          <button class="btn btn-primary btn-lg" id="dl" type="button">Download PNG</button>
+      <div>
+        <div class="panel">
+          <canvas id="cv" width="1920" height="1080" role="img" aria-label="Preview of your video background"></canvas>
+          <p class="note" id="err" role="alert" hidden></p>
+          <p class="note" id="qrnote" role="status" hidden></p>
         </div>
-        <p class="hint2">Sized for Zoom, Google Meet and Microsoft Teams. The QR opens your live card — people on the call can scan it straight off the screen.</p>
+        <div class="panel">
+          <h2>Room</h2>
+          <div class="scenes" id="rooms"></div>
+          <div class="scenes plain" id="plain"></div>
+        </div>
       </div>
 
       <div>
-        <div class="panel" style="margin-bottom:18px;">
-          <h2>Style</h2>
-          <div class="styles" id="styles">
-            <button class="stylebtn on" data-s="ink" type="button">Ink</button>
-            <button class="stylebtn" data-s="gold" type="button">Gold</button>
-            <button class="stylebtn" data-s="light" type="button">Light</button>
+        <div class="panel" id="logobox">
+          <h2>Your logo</h2>
+          <input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
+          <div id="nologo">
+            <button class="btn btn-ghost btn-block addlogo" id="addfirst" type="button">Add your logo</button>
+            <p class="hint2" style="margin-top:10px;">PNG, JPG or SVG. Until you add one, your company name is on the wall.</p>
           </div>
-          <label class="optrow"><input type="checkbox" id="showqr" checked> Include QR code to my card</label>
-          <div id="pickwrap" style="display:none;">
+          <div id="haslogo" hidden>
+            <div class="lgrow">
+              <canvas id="lgthumb" width="224" height="128" role="img" aria-label="Your logo"></canvas>
+              <div><button class="linkbtn addlogo" type="button">Replace</button><button class="linkbtn quiet" id="rmlogo" type="button">Remove</button></div>
+            </div>
+            <div class="seg" role="group" aria-label="Logo colours">
+              <button type="button" data-look="auto">Automatic</button><button type="button" data-look="original">Original</button><button type="button" data-look="mono">One colour</button><button type="button" data-look="plate">On a plate</button>
+            </div>
+            <label class="fl" for="size">Size</label>
+            <input type="range" id="size" min="60" max="120" step="5" value="100">
+            <p class="note" id="logonote" role="status" hidden></p>
+          </div>
+          <p class="note" id="logoerr" role="alert" hidden></p>
+        </div>
+        <div class="panel">
+          <h2>From your card</h2>
+          <div id="pickwrap" style="margin-bottom:8px;" hidden>
             <label class="fl" for="pick">Card</label>
             <select class="inp" id="pick"></select>
           </div>
+          <label class="optrow"><input type="checkbox" id="showname" checked> Name and title</label>
+          <label class="optrow"><input type="checkbox" id="showqr" checked> QR code to my card</label>
         </div>
         <div class="panel">
-          <h2>Set it (once)</h2>
-          <details class="help" open><summary>Zoom</summary><p>Zoom → Settings → <b>Background &amp; effects</b> → <b>+ Add image</b> → choose the downloaded PNG.</p></details>
-          <details class="help"><summary>Google Meet</summary><p>In a call → ⋮ → <b>Apply visual effects</b> → upload image.</p></details>
+          <h2>Use it in your calls</h2>
+          <details class="help"><summary>Zoom</summary><p>Settings → <b>Background &amp; effects</b> → <b>+</b> → <b>Add image</b> → choose the downloaded PNG.</p></details>
+          <details class="help"><summary>Google Meet</summary><p>In a call → ⋮ → <b>Apply visual effects</b> → upload the PNG.</p></details>
           <details class="help"><summary>Microsoft Teams</summary><p>Before joining → <b>Background filters</b> → <b>+ Add new</b> → choose the PNG.</p></details>
+          <p class="hint2" style="margin-top:10px;">Your own preview can look mirrored. Everyone else sees it the right way round.</p>
         </div>
       </div>
     </div>
   </div>
-  <div id="qrsrc"></div>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="auth.js?v=15"></script>
-<script>CCAuth.guard("any");</script>
+<script>window.CC_GUARD = CCAuth.guard("any");</script>
 <script src="product.js?v=15"></script>
-<script>
-(function () {
-  var STYLES = {
-    ink:   { bg: ["#12100C", "#1A1814", "#2A2418"], text: "#F5F2EC", sub: "rgba(245,242,236,.72)", accent: "#C6A15B", qrbg: "#F5F2EC", qrfg: "#1A1814" },
-    gold:  { bg: ["#8A6C33", "#C6A15B", "#D9BC82"], text: "#14120E", sub: "rgba(20,18,14,.72)", accent: "#14120E", qrbg: "#FFFFFF", qrfg: "#1A1814" },
-    light: { bg: ["#FDFCF9", "#F5F2EC", "#EAE3D3"], text: "#1A1814", sub: "rgba(26,24,20,.66)", accent: "#C6A15B", qrbg: "#FFFFFF", qrfg: "#1A1814" }
-  };
-  var style = "ink", cards = CC.all(), qrCanvas = null;
-
-  if (!cards.length) {
-    var tries = 0;
-    var t = setInterval(function () {
-      cards = CC.all(); tries++;
-      if (cards.length || tries > 6) { clearInterval(t); boot(); }
-    }, 500);
-  } else boot();
-
-  function current() { var p = document.getElementById("pick"); return cards[+((p && p.value) || 0)]; }
-
-  function makeQR(cb) {
-    var host = document.getElementById("qrsrc"); host.innerHTML = "";
-    var url = CC.shareUrl(current(), true);
-    try { new QRCode(host, { text: url, width: 232, height: 232, colorDark: "#1A1814", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); } catch (e) { cb(null); return; }
-    setTimeout(function () {
-      var c = host.querySelector("canvas"), img = host.querySelector("img");
-      if (c) cb(c); else if (img && img.src) { var i = new Image(); i.onload = function () { cb(i); }; i.src = img.src; } else cb(null);
-    }, 120);
-  }
-
-  function symbol(ctx, x, y, s, color) {
-    /* CompanyCard mark: rounded card + two interlocking C arcs */
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = color; ctx.lineCap = "round";
-    ctx.lineWidth = 2; ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(9, 18, 74, 48, 9); else ctx.rect(9, 18, 74, 48);
-    ctx.stroke();
-    ctx.globalAlpha = .4; ctx.beginPath(); ctx.arc(50, 36, 13, Math.PI * .32, Math.PI * 1.68, false); ctx.stroke();
-    ctx.globalAlpha = 1; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(36, 46, 13, Math.PI * .32, Math.PI * 1.68, false); ctx.stroke();
-    ctx.restore();
-  }
-
-  function draw() {
-    var card = current(), S = STYLES[style];
-    var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
-    var W = 1920, H = 1080;
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, S.bg[0]); g.addColorStop(.55, S.bg[1]); g.addColorStop(1, S.bg[2]);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    /* faint oversized brand mark, top-right */
-    ctx.save(); ctx.globalAlpha = .10; symbol(ctx, W - 560, -60, 6, S.accent); ctx.restore();
-
-    /* top-left brand */
-    symbol(ctx, 70, 46, 1.05, S.accent);
-    ctx.fillStyle = S.text; ctx.font = "500 34px Marcellus, Georgia, serif"; ctx.textBaseline = "middle";
-    ctx.fillText("CompanyCard", 175, 90);
-
-    /* bottom-left identity */
-    ctx.fillStyle = S.accent; ctx.fillRect(80, H - 250, 7, 150);
-    ctx.fillStyle = S.text; ctx.font = "700 76px Poppins, Arial, sans-serif"; ctx.textBaseline = "alphabetic";
-    ctx.fillText(card.name || "", 120, H - 168);
-    ctx.fillStyle = S.sub; ctx.font = "500 40px Inter, Arial, sans-serif";
-    var line2 = [card.title, card.company].filter(Boolean).join("  ·  ");
-    ctx.fillText(line2, 122, H - 108);
-
-    /* QR bottom-right */
-    if (document.getElementById("showqr").checked && qrCanvas) {
-      var qs = 232, pad = 22, x = W - qs - pad * 2 - 70, y = H - qs - pad * 2 - 70;
-      ctx.save();
-      ctx.fillStyle = S.qrbg;
-      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, qs + pad * 2, qs + pad * 2 + 44, 20); ctx.fill(); }
-      else ctx.fillRect(x, y, qs + pad * 2, qs + pad * 2 + 44);
-      ctx.drawImage(qrCanvas, x + pad, y + pad, qs, qs);
-      ctx.fillStyle = S.qrfg; ctx.font = "600 22px Inter, Arial, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("Scan to save my card", x + pad + qs / 2, y + pad + qs + 32);
-      ctx.restore(); ctx.textAlign = "left";
-    }
-  }
-
-  function refresh() { makeQR(function (q) { qrCanvas = q; draw(); }); }
-
-  function boot() {
-    if (!cards.length) { document.getElementById("nocard").style.display = "block"; return; }
-    document.getElementById("tool").style.display = "block";
-    var pick = document.getElementById("pick");
-    if (cards.length > 1) {
-      document.getElementById("pickwrap").style.display = "block";
-      cards.forEach(function (c, i) { var o = document.createElement("option"); o.value = i; o.textContent = c.name || ("Card " + (i + 1)); pick.appendChild(o); });
-      pick.addEventListener("change", refresh);
-    }
-    document.querySelectorAll(".stylebtn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll(".stylebtn").forEach(function (x) { x.classList.remove("on"); });
-        b.classList.add("on"); style = b.dataset.s; draw();
-      });
-    });
-    document.getElementById("showqr").addEventListener("change", draw);
-    document.getElementById("dl").addEventListener("click", function () {
-      var a = document.createElement("a");
-      a.download = "companycard-virtual-background.png";
-      a.href = document.getElementById("cv").toDataURL("image/png");
-      a.click();
-    });
-    /* draw after webfonts are ready so canvas text uses them */
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh); else refresh();
-    setTimeout(refresh, 1200); /* late font load safety */
-  }
-})();
-</script>
+<script src="background.js?v=1"></script>
 <script src="../assets/analytics.js"></script>
 </body>
 </html>

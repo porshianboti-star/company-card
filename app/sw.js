@@ -1,6 +1,7 @@
 /* CompanyCard PWA service worker — cache the app shell for offline + installability.
    (Active only when the app is served over http(s)/localhost or wrapped natively.) */
-const CACHE = "companycard-v16"; /* v16 (2026-12-22): Home page, own-card analytics, the logo goes Home for signed-in people (auth.js, app.css) */
+const CACHE = "companycard-v17"; /* v17 (2026-12-22): the video background tool has rooms and the person's own logo (background.html, background.js, rooms/) */
+/* v16 (2026-12-22): Home page, own-card analytics, the logo goes Home for signed-in people (auth.js, app.css) */
 /* v15 (2026-12-22): sign-up source - analytics.js keeps the first touch, auth.js sends it at sign-up */
 /* v14 (2026-12-09): review round on team cards - a removed card is never saved again, the inbox key is never stored, the card page reads through cc_card_public (product.js, auth.js, app.css) */
 /* v13 (2026-12-08): team cards on the account + the private leads inbox (product.js, auth.js, app.css, team/employee/onboarding pages); the inbox page is never cached */
