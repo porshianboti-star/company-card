@@ -322,8 +322,8 @@
   CC.FREE_CARD_LIMIT = 1;
   CC.PRICING = { currency: "$", monthly: 4.99, annual: 3.99, annualTotal: 47.88 }; /* annual = per-month, billed yearly (2026-09-29) */
   /* Business is per user and is not sold in checkout (pricing.html: "Talk to us about teams").
-     Business is Pro plus team tooling, so its per-seat price is never below Pro's. */
-  CC.BUSINESS_PRICING = { currency: "$", monthly: 4.99, annual: 3.99 };
+     $2 per user a month, 10-user minimum = $20 a month (owner, 2026-12-22). Same on monthly and yearly. */
+  CC.BUSINESS_PRICING = { currency: "$", monthly: 2, annual: 2, minUsers: 10 };
 
   /* ---------- Coupons ----------
      A code is accepted only if, trimmed and upper-cased, it is an own key of

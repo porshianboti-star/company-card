@@ -4,9 +4,8 @@
 Every figure here was read from pricing.html (the visible plan cards, the
 Pricing FAQ and the OFFERS JSON-LD) on VERIFIED_DATE. Prices changed on
 2026-09-29 (owner decision; seo/reprice_2026_09_29.py): Pro $4.99 monthly /
-$3.99 yearly, Business $4.99 / $3.99 per user. Business is "Everything in Pro,
-plus ...", so its per-seat price must never be below Pro's (the first version
-of the change had Pro at $5.99 / $4.99, above Business; fixed the same day). add_verified_facts.py
+$3.99 yearly. Business since 2026-12-22 (owner): $2 per user a month, 10-user minimum,
+same on monthly and yearly billing. add_verified_facts.py
 prints these constants into pages, build_llms_full.py prints them into
 llms-full.txt, and the FAQ answers hand-edited on the same day quote the same
 sentences — so an assistant that reads two of our pages cannot find two
@@ -30,8 +29,8 @@ analytics, no SSO. Enterprise is a contact point with no feature list of its
 own. seo/check_unbuilt_claims.py fails if these constants and the pages drift.
 """
 
-VERIFIED_DATE = "2026-09-29"
-VERIFIED_HUMAN = "29 September 2026"
+VERIFIED_DATE = "2026-12-22"
+VERIFIED_HUMAN = "22 December 2026"
 
 PLANS = [
     # name, monthly, yearly, seats, includes/limits
@@ -42,7 +41,7 @@ PLANS = [
     ("Pro", "$4.99", "$3.99 a month ($47.88 a year)", "1 person",
      "Everything in Free, plus unlimited links, custom branding and "
      "themes, lead capture and analytics. Removes the CompanyCard credit."),
-    ("Business", "$4.99 per user", "$3.99 per user", "No seat minimum",
+    ("Business", "$2 per user", "$2 per user", "10-user minimum ($20 a month)",
      "Everything in Pro, plus central admin dashboard, brand and template "
      "lock, team import from CSV or Google Workspace, and priority support. Bought by "
      "contacting us (“Talk to us about teams”), not self-serve."),
@@ -56,10 +55,11 @@ def _usd(s):
 
 
 _P = {p[0]: p for p in PLANS}
-# Business is "Everything in Pro, plus ..." with no seat minimum: one person can
-# buy one seat. Its per-seat price must never be below Pro on either term.
-assert _usd(_P["Business"][1]) >= _usd(_P["Pro"][1]), "plan ladder: Business monthly per seat below Pro"
-assert _usd(_P["Business"][2]) >= _usd(_P["Pro"][2]), "plan ladder: Business yearly per seat below Pro"
+# Business is "Everything in Pro, plus ..." at $2 per user with a 10-user minimum
+# (owner, 2026-12-22). Its smallest bill must never be below Pro on either term.
+BUSINESS_MIN_USERS = 10
+assert _usd(_P["Business"][1]) * BUSINESS_MIN_USERS >= _usd(_P["Pro"][1]), "plan ladder: Business floor below Pro monthly"
+assert _usd(_P["Business"][2]) * BUSINESS_MIN_USERS >= _usd(_P["Pro"][2]), "plan ladder: Business floor below Pro yearly"
 
 # No billing-status sentence is printed next to prices. Until 2026-09-29 a
 # BILLING_NOTE constant here added a "billing not yet live, plans in preview,
@@ -77,8 +77,8 @@ FACTS_PARAGRAPH = (
     "card; free cards carry a small clickable CompanyCard credit under the "
     "card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a "
     "year), and removes the credit while adding custom branding, unlimited "
-    "links, lead capture and analytics. Business is $4.99 per user a "
-    "month, or $3.99 per user a month billed yearly, with no seat minimum. "
+    "links, lead capture and analytics. Business is $2 per user a "
+    "month with a 10-user minimum ($20 a month). "
     "The person receiving a card needs no app — it opens in any browser "
     "with a one-tap Save contact button."
 )
@@ -93,8 +93,8 @@ FACTS_PLAIN = (
     "card; free cards carry a small clickable CompanyCard credit under the "
     "card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a "
     "year), and removes the credit while adding custom branding, unlimited "
-    "links, lead capture and analytics. Business is $4.99 per user a "
-    "month, or $3.99 per user a month billed yearly, with no seat minimum. "
+    "links, lead capture and analytics. Business is $2 per user a "
+    "month with a 10-user minimum ($20 a month). "
     "The person receiving a card needs no app — it opens in any browser "
     "with a one-tap Save contact button."
 )
@@ -104,8 +104,8 @@ LEAD_PRICING = (
     "CompanyCard is free for one digital business card — $0 forever, no "
     "credit card, with a small clickable CompanyCard credit under the card. Pro "
     "is $4.99 a month, or $3.99 a month billed yearly ($47.88 a year), and "
-    "removes the credit. Business is $4.99 per user a month, or $3.99 per user a "
-    "month billed yearly, with no seat minimum. Prices in US dollars, verified "
+    "removes the credit. Business is $2 per user a month with a "
+    "10-user minimum ($20 a month). Prices in US dollars, verified "
     f"{VERIFIED_HUMAN}."
 )
 LEAD_QR = (

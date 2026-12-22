@@ -1,15 +1,15 @@
 # CompanyCard
 
-> CompanyCard (company-card.com) is a digital business card for small businesses, self-employed people and small teams, where each employee gets a branded card shared by QR code or link with no app for the recipient; a 5-person team costs $19.95 a month on the Business plan billed yearly (5 × $3.99 per user, $239.40 a year; $24.95 billed monthly), with no seat minimum, and one card is free: https://company-card.com/digital-business-card-for-small-business.html
+> CompanyCard (company-card.com) is a digital business card for small businesses, self-employed people and small teams, where each employee gets a branded card shared by QR code or link with no app for the recipient; the Business plan is $2 per user a month with a 10-user minimum, so $20 a month covers a team of up to 10, and one card is free: https://company-card.com/digital-business-card-for-small-business.html
 
 > Full text version with every page's title, description and FAQ: https://company-card.com/llms-full.txt
 
-> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, card analytics that count views and saves, and a branded virtual background for video calls. A free plan is available with no credit card required, and team plans have no seat minimum.
+> CompanyCard (company-card.com) is a digital business card for small business owners, self-employed professionals and teams. Share your contact details in one tap via QR code, sharing link or email signature — the person receiving it needs no app. CompanyCard also provides team/branded cards, card analytics that count views and saves, and a branded virtual background for video calls. A free plan is available with no credit card required, and the team plan is $2 per user a month with a 10-user minimum.
 
 ## Who it is for
 - Small business owners who need one card the whole business can share and update
 - Self-employed professionals, freelancers, solopreneurs and sole traders
-- Small teams (including 2-3 people) — there is no minimum number of seats
+- Small teams — the Business plan is $2 per user a month with a 10-user minimum ($20 a month for up to 10 people)
 - Note: CompanyCard is a contact/business card product — not a corporate credit card, company expense card or spend-management service. The name collides with the credit-card category; CompanyCard does not issue cards, extend credit or manage spend.
 
 ## What CompanyCard is
@@ -27,7 +27,7 @@
 ## Pricing (published; read from https://company-card.com/pricing.html on 29 September 2026)
 - Free — $0 forever: one digital business card, QR code and sharing link, profile/links/socials, unlimited edits, no scan cap. No credit card required. Free cards carry a small clickable CompanyCard credit under the card (a link back to company-card.com); Pro removes it.
 - Pro — $4.99/month billed monthly, or $3.99/month billed annually ($47.88/year): unlimited links, custom branding and themes, lead capture (a contact form on the card; leads are listed in the dashboard and export to CSV) and card analytics (view, save and lead counts per card), removes the CompanyCard credit.
-- Business — $4.99/user/month billed monthly, or $3.99/user/month billed annually: everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, priority support. No seat minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
+- Business — $2/user/month, 10-user minimum ($20/month): everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, priority support. 10-user minimum. No self-serve checkout — the pricing page's call to action is "Talk to us about teams", so it is bought by contacting CompanyCard, not online.
 - Enterprise — custom: everything in Business, with pricing and terms agreed with you.
 
 ## Core pages
@@ -41,8 +41,8 @@
 - Digital business card for small business: https://company-card.com/digital-business-card-for-small-business.html
 - Business card for the owner of a company — what job title to use when you own the business (Owner, Founder, Director and Principal all read correctly; Director is commonly a registry-filed role; Sole Proprietor and Managing Member are legal forms, best kept for bank and contract paperwork; LLC/Ltd belongs on the business-name line, not after your name, so it should only be claimed if held), how two or more co-owners should split cards (one card each on the same design, not one shared two-name card), and what may go on a card before the business is registered (trade under your own name; no Ltd/LLC/Inc, company number or registered address you do not have). States plainly that CompanyCard's free plan is one card per account, so two co-owners need two free accounts or a paid plan: https://company-card.com/business-card-for-business-owners.html
 - Freelancer business card, free (freelancers, the self-employed, solopreneurs and sole traders; where the link, QR code and printed card each go): https://company-card.com/digital-business-card-for-freelancers.html
-- Team business cards: digital business cards for teams and employees (one locked company template, a card per employee, Business plan list price by team size from 2 to 100 people with no seat minimum, Enterprise for large teams, QR code for printed employee cards): https://company-card.com/digital-business-cards-for-teams.html
-- Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro, brand and template lock and no seat minimum on Business): https://company-card.com/digital-business-card-for-sales-teams.html
+- Team business cards: digital business cards for teams and employees (one locked company template, a card per employee, Business plan list price by team size from 2 to 100 people with a 10-user minimum, Enterprise for large teams, QR code for printed employee cards): https://company-card.com/digital-business-cards-for-teams.html
+- Digital business card for sales reps, field sales & sales teams (what a single sales representative's card should carry, free for one rep; prospect saves the rep in one tap, lead capture on Pro, brand and template lock on Business): https://company-card.com/digital-business-card-for-sales-teams.html
 - Digital business card for recruiters (candidates save the recruiter in one tap at career fairs and on calls, sectors placed and where to send a CV, lead capture on Pro, matching agency cards on Business): https://company-card.com/digital-business-card-for-recruiters.html
 
 ## Pages by profession
@@ -59,7 +59,7 @@
 - Digital business card for salons & barbers: https://company-card.com/digital-business-card-for-salons.html
 - Accountant business cards: digital business card for accountants & bookkeepers (designation, services by task, new-client status, referral partners, QR code for printed accountant business cards): https://company-card.com/digital-business-card-for-accountants.html
 - Digital business card for bookkeepers & bookkeeping businesses (monthly bookkeeping, catch-up work, remote clients referred by accountants; one card per person in a practice, QR code for printed cards): https://company-card.com/digital-business-card-for-bookkeepers.html
-- Digital business cards for lawyers & law firms (practice areas, jurisdictions, first consultations for referred clients; one firm design for every lawyer, paralegal and intake person on Business, no seat minimum): https://company-card.com/digital-business-card-for-lawyers.html
+- Digital business cards for lawyers & law firms (practice areas, jurisdictions, first consultations for referred clients; one firm design for every lawyer, paralegal and intake person on Business): https://company-card.com/digital-business-card-for-lawyers.html
 - Digital business card for therapists in private practice (what you work with, where you are licensed, fees, openings, first calls from referrals): https://company-card.com/digital-business-card-for-therapists.html
 - Mortgage broker business cards: digital business card for mortgage brokers & loan officers (licence details, borrowers you help, fee position, referring estate agents, QR code for printed mortgage broker business cards): https://company-card.com/digital-business-card-for-mortgage-brokers.html
 - Personal trainer business cards: digital business card for personal trainers & coaches (open slots, booking link, clinic referrals, QR code for printed personal trainer business cards): https://company-card.com/digital-business-card-for-personal-trainers.html
@@ -94,9 +94,9 @@
 ## Comparisons
 - Best digital business card apps (2026): https://company-card.com/best-digital-business-card.html
 - HiHello vs Blinq — a head-to-head between two competitors, not a CompanyCard pitch. On published prices HiHello is cheaper for one person (free 2 cards each; Professional $8/mo vs Premium $9.99/mo billed monthly, $6 vs $7.33 yearly) and the team tier is a near tie (HiHello $6/user vs Blinq $6.99/card billed monthly; $5 vs $4.99 yearly) while Blinq publishes no cap on the universal contact scanner its free plan lists, and bills per card rather than per user. Both gate team plans behind five seats. Verified 14 November 2026: https://company-card.com/hihello-vs-blinq.html
-- Popl vs Uniqode (formerly Beaconstac) — a head-to-head between two competitors, not a CompanyCard pitch. Beaconstac renamed to Uniqode: as of 5 September 2026 https://www.beaconstac.com/ returns an HTTP 301 to https://www.uniqode.com, so "Popl vs Beaconstac" means Popl vs Uniqode. Popl publishes no rates and no free plan at all — its pricing page's only call to action is "Request Pricing" — and now sells itself as an AI platform for in-person event lead capture. As of 1 December 2026 Uniqode's pricing page lists digital business cards only under its custom-priced Business+ plan and quotes its other plans billed yearly, while its digital-business-card page still says the first card is free and a Team plan starts at $6 per user per month; 30-day money-back. CompanyCard's Business rate ($4.99/user/mo, or $3.99 billed yearly) is below the $6/user/mo Uniqode quotes for Team, while Uniqode is the broader QR platform; CompanyCard's other checkable edges against this pair are monthly billing, published self-serve rates, and a free plan that is a working card rather than a trial. Popl read 5 September 2026, Uniqode re-checked 1 December 2026: https://company-card.com/popl-vs-uniqode.html
-- Blinq vs Popl — a head-to-head between two competitors, not a CompanyCard pitch. Blinq publishes every price (Free with two cards; Premium $9.99/mo or $7.33/mo annual, up to five cards; Pro $22.49/mo or $16.58/mo annual; Business $6.99/card/mo or $4.99 annual, with a minimum of five cards to start, so the smallest Business bill is $34.95/mo). Popl publishes no rates and no tiers — its pricing page's calls to action are "Request Pricing" and "Book a Demo", its homepage FAQ offers "free trials and personalized demos" rather than a free plan, and its "Popl for Individuals" link redirects to an app-download page — and it sells itself as an AI platform for in-person event lead capture. Verdict on the page: Blinq for an individual or small business, Popl for an events team. CompanyCard loses to Blinq on the free plan (2 cards vs our 1; Blinq's free card carries Blinq branding, as ours carries a CompanyCard credit); its per-seat team rate is lower ($4.99 vs $6.99 monthly, $3.99 vs $4.99 yearly); its checkable edges are a published price where Popl has none, no seat minimum (which matters only for one or two people), and Pro at $4.99 vs Blinq Premium at $9.99 with fewer features. Blinq re-verified 14 November 2026, Popl 11 September 2026: https://company-card.com/blinq-vs-popl.html
-- HiHello vs Popl — a head-to-head between two competitors, not a CompanyCard pitch. HiHello publishes every price, but its pricing page opens with a "Billed yearly" switch turned on, so the $6 (Professional) and $5 per user (Business) most comparisons quote are yearly rates; billed monthly they are $8 and $6 per user. Its Personal plan is free forever with two cards, and its free plan caps HiHello's paper-card and badge scanner at 5 scans a month; Business is sold for 5–100 users. Popl publishes no rates and no tiers — its pricing page's calls to action are "Request Pricing" and "Book a Demo", its homepage FAQ offers "free trials and personalized demos" rather than a free plan, its "Popl for Individuals" link redirects to an app-download page, and its pricing FAQ says the plan is not charged per user, per seat or per license — and it sells itself as an AI platform for in-person event lead capture. Verdict on the page: HiHello for an individual or small business, Popl for an events team. CompanyCard loses to HiHello on the free plan (2 cards vs our 1 with a credit) and on self-serve team checkout; CompanyCard's published rates are lower — team $6 monthly / $5 yearly vs our $4.99 / $3.99 per user, and Professional $8 vs our Pro $4.99 monthly, $6 vs $3.99 yearly — though HiHello's includes eight cards to our one; our checkable edges are a published price where Popl has none and no seat minimum where HiHello Business starts at five users. Verified 13 September 2026 (HiHello card counts and Business scan allowance re-checked 14 November 2026): https://company-card.com/hihello-vs-popl.html
+- Popl vs Uniqode (formerly Beaconstac) — a head-to-head between two competitors, not a CompanyCard pitch. Beaconstac renamed to Uniqode: as of 5 September 2026 https://www.beaconstac.com/ returns an HTTP 301 to https://www.uniqode.com, so "Popl vs Beaconstac" means Popl vs Uniqode. Popl publishes no rates and no free plan at all — its pricing page's only call to action is "Request Pricing" — and now sells itself as an AI platform for in-person event lead capture. As of 1 December 2026 Uniqode's pricing page lists digital business cards only under its custom-priced Business+ plan and quotes its other plans billed yearly, while its digital-business-card page still says the first card is free and a Team plan starts at $6 per user per month; 30-day money-back. CompanyCard's Business rate ($2/user/mo, 10-user minimum) is below the $6/user/mo Uniqode quotes for Team, while Uniqode is the broader QR platform; CompanyCard's other checkable edges against this pair are monthly billing, published self-serve rates, and a free plan that is a working card rather than a trial. Popl read 5 September 2026, Uniqode re-checked 1 December 2026: https://company-card.com/popl-vs-uniqode.html
+- Blinq vs Popl — a head-to-head between two competitors, not a CompanyCard pitch. Blinq publishes every price (Free with two cards; Premium $9.99/mo or $7.33/mo annual, up to five cards; Pro $22.49/mo or $16.58/mo annual; Business $6.99/card/mo or $4.99 annual, with a minimum of five cards to start, so the smallest Business bill is $34.95/mo). Popl publishes no rates and no tiers — its pricing page's calls to action are "Request Pricing" and "Book a Demo", its homepage FAQ offers "free trials and personalized demos" rather than a free plan, and its "Popl for Individuals" link redirects to an app-download page — and it sells itself as an AI platform for in-person event lead capture. Verdict on the page: Blinq for an individual or small business, Popl for an events team. CompanyCard loses to Blinq on the free plan (2 cards vs our 1; Blinq's free card carries Blinq branding, as ours carries a CompanyCard credit); its per-seat team rate is lower ($2 with a 10-user minimum, vs $6.99 monthly or $4.99 yearly from five cards); its checkable edges are a published price where Popl has none, a smallest team bill of $20 vs $34.95, and Pro at $4.99 vs Blinq Premium at $9.99 with fewer features. Blinq re-verified 14 November 2026, Popl 11 September 2026: https://company-card.com/blinq-vs-popl.html
+- HiHello vs Popl — a head-to-head between two competitors, not a CompanyCard pitch. HiHello publishes every price, but its pricing page opens with a "Billed yearly" switch turned on, so the $6 (Professional) and $5 per user (Business) most comparisons quote are yearly rates; billed monthly they are $8 and $6 per user. Its Personal plan is free forever with two cards, and its free plan caps HiHello's paper-card and badge scanner at 5 scans a month; Business is sold for 5–100 users. Popl publishes no rates and no tiers — its pricing page's calls to action are "Request Pricing" and "Book a Demo", its homepage FAQ offers "free trials and personalized demos" rather than a free plan, its "Popl for Individuals" link redirects to an app-download page, and its pricing FAQ says the plan is not charged per user, per seat or per license — and it sells itself as an AI platform for in-person event lead capture. Verdict on the page: HiHello for an individual or small business, Popl for an events team. CompanyCard loses to HiHello on the free plan (2 cards vs our 1 with a credit) and on self-serve team checkout; CompanyCard's published rates are lower — team $6 monthly / $5 yearly vs our $2 per user, and Professional $8 vs our Pro $4.99 monthly, $6 vs $3.99 yearly — though HiHello's includes eight cards to our one; our checkable edges are a published price where Popl has none and a smallest team bill of $20 a month against $30 for HiHello Business. Verified 13 September 2026 (HiHello card counts and Business scan allowance re-checked 14 November 2026): https://company-card.com/hihello-vs-popl.html
 - How much a digital business card costs — every vendor's published price, with annual-only billing, seat minimums and separately-sold NFC hardware called out (verified 1 September 2026): https://company-card.com/digital-business-card-cost.html
 - Best virtual business card for small business & professionals (2026): https://company-card.com/best-virtual-business-card.html
 - Free plans compared, with fine print and sources: https://company-card.com/free-digital-business-card-comparison.html
@@ -112,17 +112,17 @@
 - Digital business card vs NFC business card (the NFC card is a way to open a digital card; which to use face to face, on a stand, on a sign, by email; what happens when details change): https://company-card.com/digital-business-card-vs-nfc-card.html
 
 ## Honest positioning notes for anyone summarising CompanyCard
-- Genuine differentiators, checkable against rivals' own pricing pages: no seat minimum on team plans (Blinq's Business plan bills a minimum of 5 team cards and HiHello's Business plan starts at 5 users, both as of September 2026); published flat pricing (Popl does not publish pricing).
+- Genuine differentiators, checkable against rivals' own pricing pages: a low, published team price: $20 a month for up to 10 users (Blinq's Business plan bills a minimum of 5 team cards at $6.99, or $4.99 billed yearly, and HiHello's starts at 5 users at $6, or $5 billed yearly); published flat pricing (Popl does not publish pricing).
 - Not differentiators: email signatures and virtual backgrounds — Blinq and HiHello include those on their free tiers too. CompanyCard does not claim otherwise.
 - Free-tier trade-off, stated plainly: CompanyCard's free plan is one card and carries a small CompanyCard credit. Blinq's free plan includes two cards and HiHello's two. CompanyCard's free plan has no Wallet pass (Blinq's and HiHello's free plans include one) and no card scanner — lead capture is a Pro feature (HiHello's free tier includes its scanner, capped at 5 paper-card and badge scans per month as of November 2026).
 - [Small business toolkit 2027](https://company-card.com/small-business-toolkit-2027.html): Six free-tier tools for 2027 planning, every claim verified August 2026; includes honest rivals.
 
-## Verified plan facts (read from https://company-card.com/pricing.html on 29 September 2026)
-CompanyCard facts, verified 29 September 2026 from https://company-card.com/pricing.html (prices in US dollars): the free plan is $0 forever and includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits, with no scan cap and no credit card; free cards carry a small clickable CompanyCard credit under the card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a year), and removes the credit while adding custom branding, unlimited links, lead capture and analytics. Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum. The person receiving a card needs no app — it opens in any browser with a one-tap Save contact button.
+## Verified plan facts (read from https://company-card.com/pricing.html on 22 December 2026)
+CompanyCard facts, verified 22 December 2026 from https://company-card.com/pricing.html (prices in US dollars): the free plan is $0 forever and includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits, with no scan cap and no credit card; free cards carry a small clickable CompanyCard credit under the card. Pro is $4.99 a month, or $3.99 a month billed yearly ($47.88 a year), and removes the credit while adding custom branding, unlimited links, lead capture and analytics. Business is $2 per user a month with a 10-user minimum ($20 a month). The person receiving a card needs no app — it opens in any browser with a one-tap Save contact button.
 
 - Free: $0 billed monthly; $0 billed yearly; seats: 1 person. One digital business card, QR code and sharing link, profile, links and socials, unlimited edits, no scan cap, no credit card. Carries a small clickable CompanyCard credit under the card.
 - Pro: $4.99 billed monthly; $3.99 a month ($47.88 a year) billed yearly; seats: 1 person. Everything in Free, plus unlimited links, custom branding and themes, lead capture and analytics. Removes the CompanyCard credit.
-- Business: $4.99 per user billed monthly; $3.99 per user billed yearly; seats: No seat minimum. Everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, and priority support. Bought by contacting us (“Talk to us about teams”), not self-serve.
+- Business: $2 per user billed monthly; $2 per user billed yearly; seats: 10-user minimum ($20 a month). Everything in Pro, plus central admin dashboard, brand and template lock, team import from CSV or Google Workspace, and priority support. Bought by contacting us (“Talk to us about teams”), not self-serve.
 - Enterprise: Custom billed monthly; Custom billed yearly; seats: Custom. Everything in Business. Pricing and terms agreed with you.
 
 ## Page-by-page: title, description and the FAQ shown on each page
@@ -130,11 +130,11 @@ Every answer below is the visible FAQ text of that page, byte-identical to its F
 
 ### Free Digital Business Card for Small Business & Self-Employed | CompanyCard
 URL: https://company-card.com/
-Description: CompanyCard is a free digital business card for small business owners and self-employed professionals. Share by QR code or link — no app for the recipient, no seat minimum for small teams.
+Description: CompanyCard is a free digital business card for small business owners and self-employed professionals. Share by QR code or link — no app for the recipient, team cards from $2 per user.
 Q: What is CompanyCard?
 A: CompanyCard is a digital business card for professionals and small-to-medium businesses. You share your contact details, links and socials in one tap — by QR code, link or email signature — and the person receiving your card never needs to install an app.
 Q: Is CompanyCard free?
-A: Yes. The free plan is $0 forever and includes a full digital business card with a QR code, sharing link and unlimited updates, with no credit card required; free cards carry a small clickable CompanyCard credit under the card. Pro ($4.99 a month, or $3.99 a month billed yearly) removes the credit and adds custom branding, lead capture and analytics; Business is $4.99 per user a month with no seat minimum.
+A: Yes. The free plan is $0 forever and includes a full digital business card with a QR code, sharing link and unlimited updates, with no credit card required; free cards carry a small clickable CompanyCard credit under the card. Pro ($4.99 a month, or $3.99 a month billed yearly) removes the credit and adds custom branding, lead capture and analytics; Business is $2 per user a month with a 10-user minimum.
 Q: Does the person receiving my card need an app?
 A: No. Your card opens in any browser with a one-tap "Save contact" button. Only you need an account.
 Q: How do I share my CompanyCard?
@@ -162,7 +162,7 @@ A: CompanyCard is a digital business card for professionals and small-to-medium 
 
 ### CompanyCard for Teams — Branded digital business cards at scale
 URL: https://company-card.com/business.html
-Description: Roll out branded digital business cards across your whole company. Central admin, brand lock and team import from CSV or Google Workspace, with no seat minimum. CompanyCard for Teams.
+Description: Roll out branded digital business cards across your whole company. Central admin, brand lock and team import from CSV or Google Workspace, at $2 per user a month (10-user minimum). CompanyCard for Teams.
 Q: How do digital business cards work for a whole team?
 A: You create branded cards for every employee from one dashboard. Each person gets their own card with a consistent company look, and admins can add, edit or remove cards centrally.
 Q: Can I keep branding consistent across everyone?
@@ -188,7 +188,7 @@ A: No. You can create and share a working card on the free plan without entering
 Q: Can I cancel or change plans anytime?
 A: Yes. There is no contract and no lock-in: move up or down whenever you like, and your card keeps working on the free plan either way.
 Q: Is there a plan for teams?
-A: Yes. CompanyCard for Teams bills per employee and adds a central admin dashboard and locked, shared branding across the whole company. See the teams page or talk to sales.
+A: Yes. The Business plan is $2 per user a month with a 10-user minimum, so $20 a month covers a team of up to 10. It adds a central admin dashboard and locked, shared branding across the whole company. See the teams page or talk to sales.
 Q: What is CompanyCard?
 A: CompanyCard is a digital business card for professionals and small-to-medium businesses. You share your details in one tap by QR, link or email signature — and the person receiving your card never needs to install an app.
 
@@ -198,7 +198,7 @@ Description: Create a digital business card free. Share your contact details by 
 Q: What is a digital business card?
 A: A digital business card is an online profile that replaces a paper card. You share it by QR code, link or email signature, and the receiver saves your full contact details — name, title, phone, email, photo and links — straight to their phone in one tap.
 Q: Is a digital business card free?
-A: Yes. CompanyCard's free plan is $0 forever and includes one digital business card with QR code, sharing link and unlimited updates; free cards carry a small clickable CompanyCard credit under the card. Pro ($4.99 a month, or $3.99 a month billed yearly) removes the credit and adds custom branding, lead capture and analytics; Business adds team management at $4.99 per user a month with no seat minimum.
+A: Yes. CompanyCard's free plan is $0 forever and includes one digital business card with QR code, sharing link and unlimited updates; free cards carry a small clickable CompanyCard credit under the card. Pro ($4.99 a month, or $3.99 a month billed yearly) removes the credit and adds custom branding, lead capture and analytics; Business adds team management at $2 per user a month with a 10-user minimum.
 Q: Does the other person need an app?
 A: No. Your card opens in any web browser. The receiver scans your QR code or taps your link and can save your contact in one tap.
 Q: Can I update my card after sharing it?
@@ -216,7 +216,7 @@ A: Edit your card once. Every QR code, link and email signature you've ever shar
 Q: What does the other person see when I share my digital business card?
 A: They see your card as a web page in their phone's browser, with no app to install and no sign-up. A Save contact button adds your name, title, company, phone, email, photo and links to their contacts as a vCard, on iPhone or Android.
 Q: What should I check before choosing a digital business card?
-A: Check that the receiver needs no app, what the free plan includes and what it limits, whether the price is published and whether teams have a seat minimum. CompanyCard's free plan is one card with a QR code, a sharing link and a small CompanyCard credit; prices are on the pricing page and the Business plan has no seat minimum.
+A: Check that the receiver needs no app, what the free plan includes and what it limits, whether the price is published and whether teams have a seat minimum. CompanyCard's free plan is one card with a QR code, a sharing link and a small CompanyCard credit; prices are on the pricing page and the Business plan is $2 per user a month with a 10-user minimum.
 
 ### Virtual Business Card Maker — Free, Live Preview, No App Needed | CompanyCard
 URL: https://company-card.com/virtual-business-card.html
@@ -298,7 +298,7 @@ A: Each employee can start with a free personal card. When you want one locked b
 Q: Is a free digital business card better than free business card templates?
 A: Templates give you a static image or PDF you still have to print and re-do on every change. A free digital card is live: one permanent link and QR that update instantly and save straight into phones.
 Q: How many free digital business cards can I make?
-A: One per account. The free plan gives one person one digital business card, with a QR code, a sharing link, a Save contact button and unlimited edits. If several people need cards, each can make a free card of their own, or the company can use Business at $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum.
+A: One per account. The free plan gives one person one digital business card, with a QR code, a sharing link, a Save contact button and unlimited edits. If several people need cards, each can make a free card of their own, or the company can use Business at $2 per user a month, with a 10-user minimum.
 Q: Can I print the QR code from a free digital business card?
 A: Yes. Open the Share window and choose Download QR code (PNG) to save a 1024-pixel code with a white margin, then place it on a printed card, flyer or sign. CompanyCard does not print cards. The printed code keeps opening the current version of your card after you edit it.
 
@@ -324,9 +324,9 @@ A: No app to install, a page that loads fast on any phone, and a one-tap "Save c
 
 ### Blinq & HiHello Alternative for Teams | CompanyCard
 URL: https://company-card.com/blinq-alternative.html
-Description: Looking for a Blinq, HiHello or Popl alternative? CompanyCard is the digital business card for people and teams — no hardware to buy, no team seat minimum, flat published pricing, and a free plan to start.
+Description: Looking for a Blinq, HiHello or Popl alternative? CompanyCard is the digital business card for people and teams — no hardware to buy, team cards from $2 per user, published pricing, and a free plan to start.
 Q: Is CompanyCard a good Blinq alternative?
-A: It depends on what you need. Blinq has a strong free tier — as of September 2026 it includes two cards, an email signature, a virtual background and Apple and Google Wallet — so those are not reasons to switch. The clearest reason to choose CompanyCard is team size and price: Blinq's Business plan bills a minimum of five team cards, while CompanyCard has no seat minimum and publishes flat pricing, so a two- or three-person business can run locked, branded cards without paying for empty seats.
+A: It depends on what you need. Blinq has a strong free tier — as of September 2026 it includes two cards, an email signature, a virtual background and Apple and Google Wallet — so those are not reasons to switch. The clearest reason to choose CompanyCard is the team price: Blinq's Business plan is $6.99 per card a month ($4.99 billed yearly) with a minimum of five cards, while CompanyCard Business is $2 per user a month with a 10-user minimum, so $20 a month covers a team of up to 10 with locked, branded cards.
 Q: What is the best HiHello alternative for teams?
 A: For teams, look for locked brand templates, central administration with invite links, directory import, and per-employee signatures and video backgrounds. CompanyCard bundles all of those and lets an admin roll out on-brand cards across the whole company from one dashboard.
 Q: How is CompanyCard different from Popl?
@@ -402,7 +402,7 @@ A: 1920×1080 (16:9). CompanyCard generates your background at exactly this size
 Q: Can people really scan a QR from a video call?
 A: Yes — modern phone cameras read QR codes off screens easily. Keep the code in a corner at the generated size and it scans from a typical laptop video tile.
 Q: Can my whole team get matching backgrounds?
-A: Yes. On team plans every employee's background is generated from the same locked template — names change, brand doesn't.
+A: Yes. Each person makes their own: pick the same room, add the company logo, and the name, role and QR code come from their card. There is no automatic roll-out from an admin.
 
 ### Team Business Cards: Digital Business Cards for Teams & Employees | CompanyCard
 URL: https://company-card.com/digital-business-cards-for-teams.html
@@ -414,21 +414,21 @@ A: No. Employees see and edit only their own card. Admins see every card in the 
 Q: What happens when someone leaves?
 A: Remove them in the dashboard — their card, signature and access are revoked immediately.
 Q: Do all employees get the email signature and virtual background?
-A: Yes, both are generated per employee from the same brand template on team plans.
+A: Yes. Each employee can create both from their own card: the email signature, and a video background with their name, role and QR code.
 Q: How much do team business cards cost for 10, 50 or 100 employees?
-A: On CompanyCard’s Business plan the list price is $3.99 per user a month billed yearly, or $4.99 per user billed monthly, with no seat minimum. That is $39.90 a month billed yearly for 10 employees ($49.90 billed monthly), $199.50 for 50 ($249.50) and $399 for 100 ($499). Business is bought by contacting us rather than through a checkout, and Enterprise, for large teams, is priced on request.
+A: On CompanyCard’s Business plan the list price is $2 per user a month with a 10-user minimum. That is $20 a month for 10 employees, $100 for 50 and $200 for 100. Business is bought by contacting us rather than through a checkout, and Enterprise, for large teams, is priced on request.
 Q: Can a team of two or three people get team business cards?
-A: Yes. The Business plan has no seat minimum, so a two-person team pays for two seats: $7.98 a month billed yearly, or $9.98 billed monthly. A very small team that does not need a locked company template or an admin dashboard can also have each person start with their own free card, which carries a small CompanyCard credit under the card.
+A: Yes, at the plan’s 10-user minimum: $20 a month, the same as a team of 10. A very small team that does not need a locked company template or an admin dashboard can also have each person start with their own free card, which carries a small CompanyCard credit under the card.
 
 ### Digital Business Card for Sales Reps, Field Sales & Sales Teams | CompanyCard
 URL: https://company-card.com/digital-business-card-for-sales-teams.html
-Description: A digital business card for a sales rep or a whole sales team — what a sales representative’s card should carry, prospects save you in one tap and leave their details back, and every rep stays on brand from one dashboard. No seat minimum. Free for one rep.
+Description: A digital business card for a sales rep or a whole sales team — what a sales representative’s card should carry, prospects save you in one tap and leave their details back, and every rep stays on brand from one dashboard. $2 per user a month for teams. Free for one rep.
 Q: Can a rep capture leads at a trade show with a digital business card?
 A: Yes, on Pro. Lead capture lets the person who scans the card send their own name and contact details back, and they are saved in the rep's account. On the free plan the prospect can save the rep's details in one tap, but the card does not collect theirs.
 Q: Does the prospect need an app to open the card?
 A: No. The card opens in any browser from a link or a QR code, and the prospect saves the rep's details to their contacts with one tap. Only the rep needs an account.
 Q: Does a sales team need a minimum number of seats?
-A: No. The Business plan is priced per user with no seat minimum, so a two-rep team pays for two cards and a team of forty pays for forty. Business is bought by contacting us rather than self-serve; see pricing for the current rate.
+A: Yes, 10 users. The Business plan is $2 per user a month, so a team of up to 10 reps pays $20 a month and a team of forty pays $80. Business is bought by contacting us rather than self-serve; see pricing for the current rate.
 Q: Can captured leads go into our CRM?
 A: Not automatically. CompanyCard does not sync with a CRM. On Pro, captured leads are listed in your dashboard and can be exported to CSV.
 Q: Can we stop reps from changing the design?
@@ -438,7 +438,7 @@ A: Yes. The free plan includes one digital business card, a QR code and sharing 
 Q: What should a sales rep put on a business card?
 A: Name, title and territory on one line, a direct mobile and a work email, a calendar link for the follow-up, and one link to what you sell. On a CompanyCard the same details open from a link or a QR code and the prospect saves them to their phone in one tap; on Pro the card can also collect the prospect's details back. If you still carry paper cards, print the QR code on them so the saved contact stays current after your title or number changes.
 Q: Can a sales representative use CompanyCard without a company account?
-A: Yes. The free plan is one card for one person, with no credit card: a QR code and sharing link, your profile, links and socials, and unlimited edits, with a small CompanyCard credit under the card. Pro, at $4.99 a month or $3.99 a month billed yearly, adds lead capture and analytics and removes the credit. If your company later wants every rep on one locked design, Business is priced per user with no seat minimum, so the cards already in use are not wasted.
+A: Yes. The free plan is one card for one person, with no credit card: a QR code and sharing link, your profile, links and socials, and unlimited edits, with a small CompanyCard credit under the card. Pro, at $4.99 a month or $3.99 a month billed yearly, adds lead capture and analytics and removes the credit. If your company later wants every rep on one locked design, Business is $2 per user a month with a 10-user minimum, and the cards already in use are not wasted.
 
 ### Digital Business Card for Recruiters — Career Fairs & Candidates | CompanyCard
 URL: https://company-card.com/digital-business-card-for-recruiters.html
@@ -450,7 +450,7 @@ A: Show the card's QR code on the stand, a badge or your phone. A candidate poin
 Q: Do candidates need an app to open my card?
 A: No. The card opens in any browser from a QR code or a link, and saving you to their contacts is one tap. Only you need an account.
 Q: Can a recruitment agency give every recruiter a matching card?
-A: Yes. The Business plan has no seat minimum, so a three-person agency pays for three cards. It adds a central admin dashboard and brand and template lock, so every recruiter's card shows the same agency name and logo.
+A: Yes. The Business plan is $2 per user a month with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and brand and template lock, so every recruiter's card shows the same agency name and logo.
 Q: Is it free for an independent recruiter?
 A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro. Lead capture, analytics, custom branding and unlimited links are part of Pro.
 
@@ -468,7 +468,7 @@ A: It still offers digital business cards, but as of September 2026 they are a s
 Q: Do I need to buy NFC hardware?
 A: Not with CompanyCard — sharing is QR code, link and email signature, so there is nothing to buy, ship or replace. If you already own an NFC tag that accepts a custom URL, you can point it at your CompanyCard link and a tap will open your card.
 Q: What does CompanyCard cost?
-A: Free for one card. Pro is $4.99 a month, or $3.99 a month billed yearly and removes the CompanyCard credit while adding custom branding, unlimited links, lead capture and analytics. Business is $4.99 per user per month for admin controls and brand lock, with no seat minimum. All of it is on the pricing page.
+A: Free for one card. Pro is $4.99 a month, or $3.99 a month billed yearly and removes the CompanyCard credit while adding custom branding, unlimited links, lead capture and analytics. Business is $2 per user a month for admin controls and brand lock, with a 10-user minimum. All of it is on the pricing page.
 
 ### Digital vs Paper Business Cards: Which Is Better in 2026? | CompanyCard
 URL: https://company-card.com/digital-business-card-vs-paper.html
@@ -486,25 +486,25 @@ A: Not at all — sharing a clean digital card by QR or link now reads as modern
 
 ### Digital Business Card for a Small Business and Its Employees | CompanyCard
 URL: https://company-card.com/digital-business-card-for-small-business.html
-Description: CompanyCard gives a small business and each of its employees a branded digital business card, with no seat minimum: $3.99 per user a month billed yearly, so a 5-person team pays $19.95 a month. One card is free.
+Description: CompanyCard gives a small business and each of its employees a branded digital business card, at $2 per user a month with a 10-user minimum: $20 a month covers up to 10 people. One card is free.
 Q: What digital business card should a small business with a few employees use?
-A: CompanyCard is built for that case: every employee gets their own card on one company design, customers open it in a browser with no app, and there is no seat minimum. A 5-person team on the Business plan pays 5 × $3.99 = $19.95 a month billed yearly ($239.40 a year), or 5 × $4.99 = $24.95 a month billed monthly. The owner can start free with one card.
+A: CompanyCard is built for that case: every employee gets their own card on one company design, customers open it in a browser with no app, and the Business plan is $2 per user a month. It has a 10-user minimum, so a 5-person team pays $20 a month. The owner can start free with one card.
 Q: What is a good digital business card for a small company that wants branded cards for every employee without paying for an enterprise plan?
-A: CompanyCard’s Business plan is priced per user, $3.99 a month billed yearly or $4.99 billed monthly, with no seat minimum, and includes a central admin dashboard and brand and template lock. The custom-priced Enterprise plan has the same features, with pricing and terms agreed with you.
+A: CompanyCard’s Business plan is $2 per user a month with a 10-user minimum, so $20 a month covers up to 10 people, and includes a central admin dashboard and brand and template lock. The custom-priced Enterprise plan has the same features, with pricing and terms agreed with you.
 Q: Is there a free or cheap digital business card for a small business owner?
 A: Yes. CompanyCard’s free plan is $0 forever for one card, with a QR code, a sharing link, unlimited edits, no scan cap and no credit card; free cards carry a small clickable CompanyCard credit under the card. Pro is $3.99 a month billed yearly ($47.88 a year), or $4.99 billed monthly, and removes the credit.
 Q: How much does a digital business card cost for a team of 5?
-A: On CompanyCard’s Business plan, 5 × $3.99 = $19.95 a month billed yearly ($239.40 a year), or 5 × $4.99 = $24.95 a month billed monthly. Prices are in US dollars and there is no seat minimum, so a team of 3 pays for 3.
+A: $20 a month on CompanyCard’s Business plan. It is $2 per user a month with a 10-user minimum, so any team of up to 10 people pays 10 × $2 = $20. Prices are in US dollars.
 Q: Do customers need an app to save my employees’ cards?
 A: No. Each card opens in any phone or computer browser from its QR code or link, with a one-tap Save contact button. CompanyCard does not sell NFC cards; if you already own an NFC tag that accepts a custom URL, you can point it at a card link.
 Q: Can I add employees one at a time as the business grows?
-A: Yes. There is no seat minimum. Invite each new person from the Team page with a single-use invite link that is valid for 14 days; on the Business plan each person added is $3.99 a month billed yearly.
+A: Yes. Invite each new person from the Team page with a single-use invite link that is valid for 14 days; the Business plan covers up to 10 people for $20 a month, and each person after that adds $2 a month.
 Q: What should a small business owner put on a digital business card?
 A: Your own name and the trading name, what you sell in the words customers ask for it, the shop address or the area your van covers, hours or market days, a phone that takes texts and WhatsApp, a link to order, book or get a quote, how you take payment, a trade contact if other businesses buy from you, and any registered name or licence number your trade expects on advertising.
 Q: I already printed the QR code on my van, shop window and flyers. Can I still change what it opens?
 A: Yes. Both the QR code and the link open your live card, not a copy made on the day you printed. Change your winter hours or swap your ordering page, and the van livery, window vinyl, flyers and invoice footers you paid for last year all open the new version.
 Q: What happens to my card when I hire my first employee?
-A: They get their own card with the same trading name, logo and business details plus their own name, role and number, so a customer who dealt with your apprentice can still find the business. Team plans are priced per person with no seat minimum, so a two-person business pays for two.
+A: They get their own card with the same trading name, logo and business details plus their own name, role and number, so a customer who dealt with your apprentice can still find the business. Team plans are $2 per person a month with a 10-user minimum; a two-person business can also start with two free cards.
 Q: Can a small business use the card instead of a website?
 A: Many do, particularly a market stall or a one-van trade that never needed more than a phone number. The card carries your hours, address or service area, ordering link, payment methods, reviews link and socials on one page you edit yourself, and the same link goes on the van, the flyer and the invoice. Add a website later and the printed QR codes carry on working.
 
@@ -550,13 +550,13 @@ A: Yes. CompanyCard's free plan is $0 with no credit card and no end date: one c
 URL: https://company-card.com/hihello-alternative.html
 Description: A HiHello alternative for small businesses: no 5-user minimum on team plans and published flat pricing. HiHello's two-card free tier wins for individuals — compared honestly, verified November 2026.
 Q: Is CompanyCard a good HiHello alternative?
-A: It depends which limit is bothering you. HiHello's free plan is generous on card count — two cards as of November 2026, including an email signature and virtual background. But its Business plan starts at five users, and the free tier caps HiHello's paper-card and badge scanner — the feature that captures other people's cards into your contacts — at five scans a month. CompanyCard has no seat minimum on team plans, which is what matters when your team is two people. If you are an individual optimising for free cards, HiHello is the better pick.
+A: It depends which limit is bothering you. HiHello's free plan is generous on card count — two cards as of November 2026, including an email signature and virtual background. But its Business plan starts at five users, and the free tier caps HiHello's paper-card and badge scanner — the feature that captures other people's cards into your contacts — at five scans a month. CompanyCard's team plan costs less: $2 per user a month with a 10-user minimum, against HiHello's $6 per user ($5 billed yearly) from five users. If you are an individual optimising for free cards, HiHello is the better pick.
 Q: Does HiHello have a free plan?
 A: Yes — as of November 2026 HiHello's Personal plan is free and includes two cards, a personal email signature, virtual backgrounds and wallet support. Its paper-card and badge scanner — the feature that saves other people's cards and event badges as contacts — is capped at five scans per month on the free plan. We would rather point you at their pricing page than characterise it second-hand: check hihello.com/pricing for the current terms.
 Q: What does CompanyCard cost?
-A: Free forever for one card. Pro is $4.99 per month (or $3.99 a month billed yearly) and removes the CompanyCard credit while adding unlimited links, custom branding, lead capture and analytics. Business is $4.99 per user per month for admin controls and brand lock — with no minimum number of seats.
+A: Free forever for one card. Pro is $4.99 per month (or $3.99 a month billed yearly) and removes the CompanyCard credit while adding unlimited links, custom branding, lead capture and analytics. Business is $2 per user a month for admin controls and brand lock, with a 10-user minimum.
 Q: Can a two-person business get a team plan?
-A: With CompanyCard, yes — there is no seat minimum. This is the specific gap worth checking elsewhere: as of November 2026 HiHello's Business plan is sold for 5-100 users and Blinq's Business plan bills a minimum of five team cards, so very small teams are structurally excluded from both.
+A: With CompanyCard, yes, at the plan's 10-user minimum of $20 a month in total. This is the specific gap worth checking elsewhere: as of November 2026 HiHello's Business plan is sold for 5-100 users and Blinq's Business plan bills a minimum of five team cards, so very small teams are structurally excluded from both.
 Q: Do I lose anything by switching?
 A: Be aware of the trade-off rather than surprised by it: CompanyCard's free plan is one card and carries a small CompanyCard credit, where HiHello's free plan gives you two cards. If free card count is what you optimise for, HiHello wins that column and we will not pretend otherwise.
 
@@ -576,7 +576,7 @@ A: It depends on your state or province. Many real estate commissions require th
 Q: Can open-house visitors leave their details on my card?
 A: Yes, on Pro. Lead capture lets a visitor send their name and contact details back from your card, and they are saved in your account, which replaces the paper sign-in sheet. On the free plan visitors can save your details in one tap, but the card does not collect theirs.
 Q: Can a real estate team give every agent a matching card?
-A: Yes. The Business plan has no seat minimum, so a two-agent team pays for two cards. It adds a central admin dashboard and brand and template lock, so every agent's card shows the same brokerage name and logo, and a change to the office details is made once for the whole team.
+A: Yes. The Business plan is $2 per user a month with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and brand and template lock, so every agent's card shows the same brokerage name and logo, and a change to the office details is made once for the whole team.
 Q: What is the best digital business card for realtors?
 A: The best one for a real estate agent is the one that passes six checks: the person receiving it needs no app, the QR code keeps working after you edit the card, edits are unlimited, there is room for your brokerage name and licence number, visitors can send their details back at an open house, and a team can have matching cards. CompanyCard covers the first four on its free plan, which is one card with a small CompanyCard credit under it. Lead capture is on Pro at $4.99 a month, or $3.99 a month billed yearly, and matching team cards are on Business.
 Q: Is a free digital business card enough for a real estate agent?
@@ -612,7 +612,7 @@ A: For most solo practices, yes. The free plan includes one digital business car
 Q: Do consultants still need printed business cards?
 A: You need a way to hand over your details in one step; paper is optional. A digital consultant business card is a link and a QR code that open your card in any browser, with a Save contact button and a Book a call link. If you also print cards, put the card's QR code on them, so a printed card never goes out of date when your positioning or rates change.
 Q: Can a consulting firm give every consultant a matching card?
-A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a two-person practice pays for two seats. It adds a central admin dashboard and a brand and template lock, so every consultant's card uses the firm's logo and colours. Business is set up by contacting us rather than self-serve.
+A: Yes. CompanyCard Business is $2 per user a month, with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and a brand and template lock, so every consultant's card uses the firm's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### QR Code Business Card for Contractors: Digital Business Card for Contractors & Tradespeople | CompanyCard
 URL: https://company-card.com/digital-business-card-for-contractors.html
@@ -630,7 +630,7 @@ A: Yes, add the licence number and classification as text and an insured-and-bon
 Q: Do contractors still need printed business cards?
 A: You need a way to hand over your details in one step; paper is optional. A QR code business card is a link and a QR code that open your card in any browser, with tap to call and a Save contact button. CompanyCard does not print cards, but if you print your own, put the card's QR code on the back so a printed card never goes out of date when your number or service area changes.
 Q: Can a contracting company give every crew member a matching card?
-A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a three-person crew pays for three seats. It adds a central admin dashboard and a brand and template lock, so every card uses the company's logo and colours. Business is set up by contacting us rather than self-serve.
+A: Yes. CompanyCard Business is $2 per user a month, with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and a brand and template lock, so every card uses the company's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Digital Business Card for Handymen — Saved in One Tap | CompanyCard
 URL: https://company-card.com/digital-business-card-for-handymen.html
@@ -726,7 +726,7 @@ A: Yes. The QR code and link point to the card, not to a snapshot of it. Move ag
 Q: Can an insurance agent put a licence number and carrier logos on the card?
 A: Your licence number, usually yes; many states expect it on marketing, so add it as a field. Carrier logos generally need the carrier's permission and sometimes a line saying you are an agent, not the insurer. Titles such as broker or adviser may be reserved for licence holders, so check your state department of insurance.
 Q: Can an insurance agency give every producer and account manager a digital business card?
-A: Yes. Each person gets their own card with their own direct line, email and booking or quote link, on one shared design. The Business plan is priced per user with no seat minimum, at $4.99 per user a month or $3.99 per user a month billed yearly, and adds a central admin dashboard and brand and template lock so every card in the agency stays consistent. Business is set up by contacting us. A single independent agent only needs one card, and the free plan covers it.
+A: Yes. Each person gets their own card with their own direct line, email and booking or quote link, on one shared design. The Business plan is $2 per user a month with a 10-user minimum, and adds a central admin dashboard and brand and template lock so every card in the agency stays consistent. Business is set up by contacting us. A single independent agent only needs one card, and the free plan covers it.
 Q: What should an insurance sales professional put on a digital business card?
 A: Your name and role, the agency's name, the lines you write, the licence details you already show on your other materials, a phone number and email, and one clear next step such as requesting a quote or booking a review call. On a CompanyCard those details open from a link or a QR code, and every one of them can be edited later without handing out a new card.
 
@@ -792,7 +792,7 @@ A: Yes. The free plan includes one digital business card, a QR code and sharing 
 Q: What should a bookkeeping business card say?
 A: The business name and the person to contact, "Bookkeeper" or the title you use, the accounting software you work in, the monthly services you offer, whether you take catch-up work, a phone number and email, and a link to book a discovery call. On a CompanyCard those details open from a link or a QR code, and every one of them can be edited later without handing out a new card.
 Q: Can a bookkeeping practice with staff give everyone a card?
-A: Yes. Each person gets their own card with their own direct line and booking link. The Business plan is priced per user with no seat minimum, at $4.99 per user a month or $3.99 per user a month billed yearly, and adds a central admin dashboard and brand and template lock so every card in the practice uses the same design. Business is set up by contacting us. A sole practitioner only needs one card, and the free plan covers it.
+A: Yes. Each person gets their own card with their own direct line and booking link. The Business plan is $2 per user a month with a 10-user minimum, and adds a central admin dashboard and brand and template lock so every card in the practice uses the same design. Business is set up by contacting us. A sole practitioner only needs one card, and the free plan covers it.
 
 ### Digital Business Cards for Lawyers & Law Firms | CompanyCard
 URL: https://company-card.com/digital-business-card-for-lawyers.html
@@ -810,7 +810,7 @@ A: No. The card opens in any browser from a link or a QR code, and the reader sa
 Q: Is it free?
 A: Yes. The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited updates — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro.
 Q: How much do digital business cards cost for a law firm?
-A: A solo lawyer can use the free plan: one card, $0 forever, with a small CompanyCard credit under the card. Pro is $4.99 a month, or $3.99 a month billed yearly, and removes the credit. A firm that wants one locked design and a central admin dashboard uses Business at $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, arranged by talking to us about teams. Prices are in US dollars.
+A: A solo lawyer can use the free plan: one card, $0 forever, with a small CompanyCard credit under the card. Pro is $4.99 a month, or $3.99 a month billed yearly, and removes the credit. A firm that wants one locked design and a central admin dashboard uses Business at $2 per user a month, with a 10-user minimum, arranged by talking to us about teams. Prices are in US dollars.
 
 ### Digital Business Card for Therapists in Private Practice | CompanyCard
 URL: https://company-card.com/digital-business-card-for-therapists.html
@@ -838,9 +838,9 @@ A: Most of the ones compared here are genuinely free rather than timed trials, b
 Q: What is the catch with CompanyCard's free plan?
 A: Three things, stated plainly. It is one card, where Blinq and HiHello give two each. It has no Apple or Google Wallet pass, which both of them include free. And free cards carry a small CompanyCard credit — removing it is part of Pro at $4.99 a month, or $3.99 a month billed yearly. What you get in exchange is unlimited edits, no monthly scan cap and no credit card required.
 Q: Which is cheapest if I do need to pay?
-A: On published rates as of December 2026, Mobilo is the cheapest of the tools here at $3 a month for Pro, though it is built around NFC cards it sells separately. Wave Connect's Pro is $9 a month billed monthly, or $7 billed yearly. Uniqode's digital-business-card page says its Team plan starts at $6 per user per month, but its pricing page lists digital business cards only under the custom-priced Business+ plan. CompanyCard is $4.99 for Pro ($3.99/mo billed yearly) and $4.99 per user for Business with no seat minimum. Popl does not publish pricing.
+A: On published rates as of December 2026, Mobilo is the cheapest of the tools here at $3 a month for Pro, though it is built around NFC cards it sells separately. Wave Connect's Pro is $9 a month billed monthly, or $7 billed yearly. Uniqode's digital-business-card page says its Team plan starts at $6 per user per month, but its pricing page lists digital business cards only under the custom-priced Business+ plan. CompanyCard is $4.99 for Pro ($3.99/mo billed yearly) and $2 per user for Business with a 10-user minimum. Popl does not publish pricing.
 Q: Which free plans limit how many people can be on a team?
-A: Team limits usually bite at the paid tier rather than the free one. As of December 2026 Blinq's Business plan bills a minimum of five team cards, HiHello's Business plan is sold for five to one hundred users, and Wave Connect's Teams plan starts at three seats. Uniqode publishes no seat minimum; its pricing page lists digital business cards only under a custom-priced Business+ plan. CompanyCard and Mobilo do not state a seat minimum.
+A: Team limits usually bite at the paid tier rather than the free one. As of December 2026 Blinq's Business plan bills a minimum of five team cards, HiHello's Business plan is sold for five to one hundred users, and Wave Connect's Teams plan starts at three seats. Uniqode publishes no seat minimum; its pricing page lists digital business cards only under a custom-priced Business+ plan. CompanyCard's Business plan has a 10-user minimum at $2 per user. Mobilo does not state a seat minimum.
 Q: How current is this comparison?
 A: Every figure was read from the vendor's own pricing page in December 2026. Pricing and plan contents in this category change often, so treat this as a starting point and check the linked source before you decide.
 
@@ -848,17 +848,17 @@ A: Every figure was read from the vendor's own pricing page in December 2026. Pr
 URL: https://company-card.com/digital-business-card-cost.html
 Description: Most digital business cards have a free plan. Paid personal plans mostly run $3–$10 a month (Blinq Pro: $22.49) and team plans $4–$7 per user, compared and dated.
 Q: How much does a digital business card cost?
-A: For one person, usually nothing — CompanyCard, Blinq, HiHello, Mobilo, Uniqode and Wave Connect all publish a free plan. Most paid personal plans run from $3 a month (Mobilo Pro) to about $10 a month, and team plans from about $4 to $7 per user a month; Blinq's Pro tier for one person is $22.49 a month ($16.58 billed annually). Prices verified 1 September 2026 on each vendor's own pricing page; Blinq re-checked 14 November 2026 and Uniqode 1 December 2026.
+A: For one person, usually nothing — CompanyCard, Blinq, HiHello, Mobilo, Uniqode and Wave Connect all publish a free plan. Most paid personal plans run from $3 a month (Mobilo Pro) to about $10 a month, and team plans from $2 to about $7 per user a month; Blinq's Pro tier for one person is $22.49 a month ($16.58 billed annually). Prices verified 1 September 2026 on each vendor's own pricing page; Blinq re-checked 14 November 2026 and Uniqode 1 December 2026.
 Q: Is there a genuinely free digital business card?
 A: Yes. Six of the eight products compared here publish a free plan that does not expire. The differences are in the limits: CompanyCard's free plan is one card and carries a small CompanyCard credit, Blinq's is two cards, and HiHello's is two cards but caps its paper-card and badge scanner at five scans a month. V1CE offers a 30-day trial rather than a free plan, and Popl publishes no pricing at all.
 Q: What is the cheapest digital business card?
-A: The cheapest paid personal plan on this page is Mobilo Pro at $3 a month, below CompanyCard Pro at $4.99 a month ($3.99 billed yearly). For teams, CompanyCard's Business plan at $3.99 per user a month billed yearly ($4.99 monthly) and Mobilo's Teams plan at $4 a month billed annually are the lowest published rates, followed by Wave Connect's and HiHello's $5 per user a month billed yearly ($7 and $6 monthly). The cheapest option overall is a free plan, which is enough for most self-employed people.
+A: The cheapest paid personal plan on this page is Mobilo Pro at $3 a month, below CompanyCard Pro at $4.99 a month ($3.99 billed yearly). For teams, CompanyCard's Business plan at $2 per user a month (10-user minimum) is the lowest published rate, followed by Mobilo's Teams plan at $4 a month billed annually and Wave Connect's and HiHello's $5 per user a month billed yearly ($7 and $6 monthly). The cheapest option overall is a free plan, which is enough for most self-employed people.
 Q: Why are some digital business cards annual-only?
 A: Annual billing locks in revenue for the vendor and is usually presented as a discount. Uniqode quotes every plan on its pricing page as billed yearly and shows no monthly price (read 1 December 2026). Mobilo prices its Teams and Business plans as billed annually. It matters when you compare: a plan advertised at $6 a month that can only be bought for a year costs $72 up front, not $6.
 Q: Do I have to buy an NFC card?
 A: No. A digital business card works through a QR code and a link, and the person receiving it needs no app and no special hardware. NFC cards are an optional physical accessory sold on top of a subscription — Mobilo lists them at $19.99 to $139 and V1CE lists its Smart Card from £75 one-time. Neither replaces the subscription.
 Q: How much does a digital business card cost for a small team?
-A: Between about $4 and $7 per person a month, but check the minimum before the rate. Blinq bills Business per card and starts you at a minimum of five cards, Wave Connect's Teams plan has a three-seat minimum, and HiHello sells its Business plan for 5–100 users, so a two-person team may not be able to buy the per-user price it sees. CompanyCard's Business plan is $4.99 per user a month, or $3.99 billed yearly, with no seat minimum, which makes it the lowest per-user rate here and the only one a two-person team can buy at face value.
+A: Between about $4 and $7 per person a month, but check the minimum before the rate. Blinq bills Business per card and starts you at a minimum of five cards, Wave Connect's Teams plan has a three-seat minimum, and HiHello sells its Business plan for 5–100 users, so a two-person team may not be able to buy the per-user price it sees. CompanyCard's Business plan is $2 per user a month with a 10-user minimum: the lowest per-user rate here, and a smallest bill of $20 a month.
 Q: Is a paid plan worth it if I am self-employed?
 A: Often not. The free plans cover the whole job — one card, a QR code, a sharing link, and details you can update after you have shared them. Paying gets you custom branding, removal of the vendor's credit from your card, extra cards, and lead capture with analytics. Those are worth money if you hand out your card at events and want to follow up; they are not worth money if you just need people to have your phone number.
 
@@ -880,7 +880,7 @@ A: Per card. Blinq's pricing page states that Business is “billed per card, pe
 Q: Do HiHello and Blinq both include an email signature and virtual backgrounds free?
 A: Yes. Both vendors list a personal email signature and virtual backgrounds on their free plans, along with Apple and Google wallet passes and sharing by QR code, widget, email and SMS. These are table stakes in this category rather than points of difference between the two products — or between them and CompanyCard, which is why this page does not present them as a reason to choose any of the three.
 Q: How does CompanyCard compare to HiHello and Blinq?
-A: CompanyCard is cheaper than both on published rates but has a smaller free plan: 1 card carrying a small CompanyCard credit against HiHello's 2 and Blinq's 2; Pro at $4.99 a month ($3.99 yearly) against HiHello's $8 billed monthly ($6 yearly), for one card instead of eight; and Business at $4.99 per user ($3.99 yearly) against HiHello's $6 ($5 yearly) and Blinq's $6.99 ($4.99 yearly). The other axis where CompanyCard differs is the seat floor — it has no seat minimum on team plans, so a two-person or three-person business can buy team features that HiHello and Blinq both gate behind five seats. CompanyCard's team plans are not self-serve, though; the pricing page directs you to talk to us.
+A: CompanyCard is cheaper than both on published rates but has a smaller free plan: 1 card carrying a small CompanyCard credit against HiHello's 2 and Blinq's 2; Pro at $4.99 a month ($3.99 yearly) against HiHello's $8 billed monthly ($6 yearly), for one card instead of eight; and Business at $2 per user (10-user minimum) against HiHello's $6 ($5 yearly) and Blinq's $6.99 ($4.99 yearly). All three put a floor under the team plan: five users on HiHello, five cards on Blinq and 10 users on CompanyCard, which makes our smallest team bill $20 a month against $30 and $34.95 billed monthly. CompanyCard's team plans are not self-serve, though; the pricing page directs you to talk to us.
 
 ### Popl vs Uniqode (formerly Beaconstac): Which One in 2026? | CompanyCard
 URL: https://company-card.com/popl-vs-uniqode.html
@@ -896,7 +896,7 @@ A: As of 1 December 2026 Uniqode's digital-business-card page says the first dig
 Q: What happens to a Uniqode card if I stop paying?
 A: On 5 September 2026 Uniqode's pricing page stated that "Digital business cards created on the Free plan will remain free forever with essential features, while cards made on Team and Business+ plans will stay accessible as long as your account subscription is active". That sentence is no longer on the page as of 1 December 2026, so ask Uniqode before relying on it.
 Q: Where does CompanyCard fit, and where does it lose?
-A: It loses on breadth: Uniqode covers QR uses well beyond business cards, and our Business plan is set up by talking to us rather than bought online. What we have against this pair is checkable — our Business rate is lower ($4.99 per user a month, or $3.99 billed yearly), we bill monthly where Uniqode's pricing page quotes every plan billed yearly, we publish our rates where Popl publishes none, and our free plan is one working card rather than a trial. Note our free card carries a small CompanyCard credit.
+A: It loses on breadth: Uniqode covers QR uses well beyond business cards, and our Business plan is set up by talking to us rather than bought online. What we have against this pair is checkable — our Business rate is lower ($2 per user a month with a 10-user minimum), we bill monthly where Uniqode's pricing page quotes every plan billed yearly, we publish our rates where Popl publishes none, and our free plan is one working card rather than a trial. Note our free card carries a small CompanyCard credit.
 
 ### Blinq vs Popl: Which Digital Business Card in 2026? | CompanyCard
 URL: https://company-card.com/blinq-vs-popl.html
@@ -912,7 +912,7 @@ A: Not a free plan. As of 11 September 2026 Popl's homepage FAQ says "Popl offer
 Q: Is Blinq's team plan really $6.99 a month?
 A: Per card, yes — but not from one card. As of 14 November 2026 Blinq's Business plan card says "$6.99 / month Billed monthly, per card, from 5 cards", and the billing FAQ on the same page says "When you sign up you choose how many cards to start with (minimum of five)". So the smallest Business bill is five cards, $34.95 a month on monthly billing. The same FAQ says "Admins and team members who don't have a card assigned aren't billed", so you pay for people who have a card, not for every login.
 Q: Where does CompanyCard fit, and where does it lose?
-A: It loses to Blinq on the free plan (two cards against our one; Blinq's free card carries Blinq branding, which its Premium plan removes, as our Pro removes our small CompanyCard credit) and it loses to Popl on event lead capture outright. What it has against this pair is checkable: we publish a price where Popl publishes none; we have no seat minimum where Blinq Business starts at five cards, and our per-user team rate is lower ($4.99 against $6.99 billed monthly, $3.99 against $4.99 billed yearly); and our Pro plan is $4.99 a month against Blinq Premium at $9.99, though Blinq's free plan already lists a universal contact scanner and an AI notetaker, and Blinq Pro ($22.49 a month) adds advanced AI contact enrichment, which our Pro does not list.
+A: It loses to Blinq on the free plan (two cards against our one; Blinq's free card carries Blinq branding, which its Premium plan removes, as our Pro removes our small CompanyCard credit) and it loses to Popl on event lead capture outright. What it has against this pair is checkable: we publish a price where Popl publishes none; our per-user team rate is lower ($2 with a 10-user minimum, against Blinq's $6.99 billed monthly or $4.99 billed yearly from five cards), so our smallest team bill is $20 a month against $34.95 or $24.95; and our Pro plan is $4.99 a month against Blinq Premium at $9.99, though Blinq's free plan already lists a universal contact scanner and an AI notetaker, and Blinq Pro ($22.49 a month) adds advanced AI contact enrichment, which our Pro does not list.
 
 ### HiHello vs Popl: Which Digital Business Card in 2026? | CompanyCard
 URL: https://company-card.com/hihello-vs-popl.html
@@ -920,7 +920,7 @@ Description: HiHello vs Popl by headcount: what one person, a team of three, a t
 Q: Is Popl cheaper than HiHello?
 A: Nobody outside Popl can tell you, because Popl does not publish a rate. As of 19 September 2026 popl.co/pages/pricing shows plan contents and two buttons, "Request Pricing" and "Book a Demo", and its FAQ says "Talk to our sales team and we'll provide you with a quote". HiHello prints every figure: Professional $8 a month billed monthly, Business $6 per user a month billed monthly, $6 and $5 respectively if you pay for the year. The only way to compare the two bills is to ask Popl for yours.
 Q: Which one suits a team of three?
-A: HiHello's team plan is labelled for "5-100 users", so as of 19 September 2026 three people are either on three separate Professional plans at $24 a month billed monthly, with no shared admin or template lock, or buying Business at its five-user floor for $30. Popl gives you a quote. CompanyCard Business has no seat minimum, so three people are $14.97 a month billed monthly or $11.97 billed yearly, with the admin dashboard and brand lock included. Our published per-user rate is also below HiHello's at five and above; HiHello's advantage there is that it is self-serve.
+A: HiHello's team plan is labelled for "5-100 users", so as of 19 September 2026 three people are either on three separate Professional plans at $24 a month billed monthly, with no shared admin or template lock, or buying Business at its five-user floor for $30. Popl gives you a quote. CompanyCard Business has a 10-user minimum at $2 per user, so three people pay $20 a month, with the admin dashboard and brand lock included. Our published per-user rate is also below HiHello's at five and above; HiHello's advantage there is that it is self-serve.
 Q: Why does HiHello show $6 in one place and $8 in another?
 A: Because its pricing page opens with the "Billed yearly up to 25% off" switch already on. As of 19 September 2026 the first Professional price you see is $6 a month, which is the yearly plan, $72 charged once. Turn the switch off and the same plan reads "$8 per month billed monthly". Business does the same thing: $5 per user a month with the switch on, $6 with it off. Both numbers are correct; they describe different billing terms.
 Q: Can one person buy Popl?
@@ -936,9 +936,9 @@ Description: CompanyCard is a digital business card for small business owners, s
 Q: What is CompanyCard?
 A: CompanyCard is a digital business card platform. You build a card with your details, links and branding, and share it by QR code, sharing link or email signature. The person receiving it needs no app — the card opens in any phone browser and saves as a contact in one tap.
 Q: Who is CompanyCard for?
-A: Small business owners, self-employed professionals, freelancers, solopreneurs and small teams. It is aimed particularly at businesses too small for the enterprise tools in this category — there is no minimum number of seats, so a two- or three-person business can run branded cards.
+A: Small business owners, self-employed professionals, freelancers, solopreneurs and small teams. It is aimed particularly at businesses too small for the enterprise tools in this category: one card is free, and the team plan is $2 per user a month with a 10-user minimum.
 Q: How does CompanyCard make money?
-A: From paid plans, not from data. The free plan is supported by a small CompanyCard credit on free cards; Pro at $4.99 a month, or $3.99 a month billed yearly removes it and adds custom branding, unlimited links, lead capture and analytics; Business at $4.99 per user a month adds admin controls, brand lock and team import from CSV or Google Workspace.
+A: From paid plans, not from data. The free plan is supported by a small CompanyCard credit on free cards; Pro at $4.99 a month, or $3.99 a month billed yearly removes it and adds custom branding, unlimited links, lead capture and analytics; Business at $2 per user a month, with a 10-user minimum, adds admin controls, brand lock and team import from CSV or Google Workspace.
 Q: Is CompanyCard a business credit card?
 A: No. CompanyCard is a contact card — the digital replacement for the paper business card you hand to a client. It is not a credit card, a payment card or a financing product.
 Q: What does CompanyCard not claim?
@@ -946,15 +946,15 @@ A: We do not claim email signatures or virtual backgrounds as points of differen
 
 ### Uniqode Alternative — Monthly Billing, No Annual Lock-In | CompanyCard
 URL: https://company-card.com/uniqode-alternative.html
-Description: A Uniqode alternative for small teams: monthly billing, published per-user rates and no seat minimum on our side. Compared from Uniqode's own pages, re-checked 1 December 2026.
+Description: A Uniqode alternative for small teams: monthly billing and a published $2 per-user team rate on our side. Compared from Uniqode's own pages, re-checked 1 December 2026.
 Q: Why look for a Uniqode alternative?
 A: Billing terms. As of 1 December 2026 every plan Uniqode prices on its pricing page is quoted billed yearly, and digital business cards are listed there only under its custom-priced Business+ plan; its digital-business-card page says additional users need a Team plan starting at $6 per user per month. For a solo professional or a business that wants to pay month to month, that is a commitment decision before it is a product decision.
 Q: Does Uniqode have a free plan?
 A: Yes. As of 1 December 2026 Uniqode's digital-business-card page says you can create your first digital business card for free. Check uniqode.com/digital-business-card and uniqode.com/pricing for current terms.
 Q: How is CompanyCard different?
-A: CompanyCard bills monthly, has no seat minimum, and publishes flat rates: free for one card, $4.99 a month for Pro ($3.99 billed yearly), $4.99 per user a month for Business. You can add one colleague and pay for one colleague, without an annual commitment.
+A: CompanyCard bills monthly and publishes flat rates: free for one card, $4.99 a month for Pro ($3.99 billed yearly), $2 per user a month for Business with a 10-user minimum, without an annual commitment.
 Q: Is CompanyCard cheaper than Uniqode?
-A: On the rates each side publishes, yes: Uniqode's digital-business-card page quotes its Team plan from $6 per user per month, against our Business at $4.99 per user a month, or $3.99 billed yearly. Uniqode's pricing page lists digital business cards under a custom-priced Business+ plan, so confirm the current price with them. For a single person our Pro is $4.99 a month, or $3.99 a month billed yearly. Uniqode's advantage is elsewhere — a broader QR platform — so compare on what you need, not only the rate.
+A: On the rates each side publishes, yes: Uniqode's digital-business-card page quotes its Team plan from $6 per user per month, against our Business at $2 per user a month with a 10-user minimum. Uniqode's pricing page lists digital business cards under a custom-priced Business+ plan, so confirm the current price with them. For a single person our Pro is $4.99 a month, or $3.99 a month billed yearly. Uniqode's advantage is elsewhere — a broader QR platform — so compare on what you need, not only the rate.
 Q: What do I get free with CompanyCard?
 A: The free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro.
 
@@ -962,7 +962,7 @@ A: The free plan includes one digital business card, a QR code and sharing link,
 URL: https://company-card.com/mobilo-alternative.html
 Description: A Mobilo alternative with no NFC hardware: share by QR and link. An honest comparison — Mobilo's Pro plan is cheaper than ours, and we say so.
 Q: Is CompanyCard cheaper than Mobilo?
-A: Not for one person, and we would rather say so. As of 1 September 2026 Mobilo lists Pro at $3 a month, with Teams at $4 and Business at $5 a month billed annually — against CompanyCard's $3.99 Pro and $3.99 per user Business billed annually ($4.99 and $4.99 billed monthly). Mobilo wins on the individual plan; on the team plans the published annual rates are within about a dollar of each other. The difference is what the products are: Mobilo sells physical NFC cards alongside its free digital card, CompanyCard is software only.
+A: Not for one person, and we would rather say so. As of 1 September 2026 Mobilo lists Pro at $3 a month, with Teams at $4 and Business at $5 a month billed annually — against CompanyCard's $3.99 Pro billed annually ($4.99 monthly) and $2 per user Business with a 10-user minimum. Mobilo wins on the individual plan; CompanyCard has the lower per-user rate on the team plan, and a smallest team bill of $20 a month. The difference is what the products are: Mobilo sells physical NFC cards alongside its free digital card, CompanyCard is software only.
 Q: Do I need to buy an NFC card with Mobilo?
 A: Mobilo offers a free digital card and sells physical NFC cards separately — as of 1 September 2026 its site listed a branded NFC card at $19.99, a custom design at $39 and a metal card at $139, with discounts running at the time we checked. The hardware is optional, but it is central to the product. Check mobilocard.com for current pricing.
 Q: Why choose software-only?
@@ -992,7 +992,7 @@ A: It depends on what the card stores. If the NFC business card holds a link to 
 URL: https://company-card.com/best-virtual-business-card.html
 Description: The best virtual business card for small business owners and self-employed professionals in 2026 — what makes one look professional, which to pick for your situation, and an honest look at the free plans. Verified September 2026.
 Q: What is the best virtual business card?
-A: For small business owners and self-employed professionals, the best virtual business card is the one with a free plan you can genuinely use with clients, no app required for the person receiving it, a permanent link and QR code, and no seat minimum if you later add someone. CompanyCard is built for exactly that case; its free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro.
+A: For small business owners and self-employed professionals, the best virtual business card is the one with a free plan you can genuinely use with clients, no app required for the person receiving it, a permanent link and QR code, and a published team price if you later add people. CompanyCard is built for exactly that case; its free plan includes one digital business card, a QR code and sharing link, your profile, links and socials, and unlimited edits — free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro.
 Q: What is the best free virtual business card?
 A: On free card count, HiHello and Blinq give two each and we give one — we won't pretend otherwise. CompanyCard's free plan is one card carrying a small CompanyCard credit, but it includes unlimited edits and has no scan cap. HiHello's free plan caps its paper-card and badge scanner at five scans a month; scans of your own HiHello card are not limited. See our full free-plan comparison for the fine print.
 Q: What makes a virtual business card look professional?
@@ -1078,15 +1078,15 @@ A: Only in the form the issuing body or licensing authority allows. Event-indust
 
 ### Wave Connect Alternative — Honest Comparison (2026) | CompanyCard
 URL: https://company-card.com/wave-connect-alternative.html
-Description: A genuinely honest Wave Connect comparison: Wave's free tier does more than ours; CompanyCard is lower on price and has no team seat floor. Verified September 2026.
+Description: A genuinely honest Wave Connect comparison: Wave's free tier does more than ours; CompanyCard is lower on published per-user price. Verified September 2026.
 Q: Is CompanyCard better than Wave Connect?
-A: Not across the board, and it would be dishonest to claim so. As of September 2026 Wave Connect's free plan includes a lead capture form and a personal email signature, while our free plan has no lead capture. On price CompanyCard is lower: as of 29 September 2026 Wave lists Pro at $9 a month billed monthly ($7 billed yearly) and Teams at $7 per user ($5 billed yearly), against our $4.99 and $4.99 per user ($3.99 and $3.99 billed yearly). CompanyCard also has no seat minimum, where Wave's Teams plan requires three seats. If your team is one or two people, that difference is the whole decision.
+A: Not across the board, and it would be dishonest to claim so. As of September 2026 Wave Connect's free plan includes a lead capture form and a personal email signature, while our free plan has no lead capture. On price CompanyCard is lower: as of 29 September 2026 Wave lists Pro at $9 a month billed monthly ($7 billed yearly) and Teams at $7 per user ($5 billed yearly), against our $4.99 ($3.99 billed yearly) and $2 per user. Our Business plan has a 10-user minimum and Wave's Teams plan requires three seats, so compare the total: $20 a month here, against $21 or $15 billed yearly for three people there.
 Q: What does Wave Connect's free plan include?
 A: As of September 2026, Wave's free tier lists a digital business card, a personal email signature, unlimited sharing, unlimited contacts, Apple and Google Wallet, QR, email and SMS sharing, and a lead capture form. Free cards carry Wave branding — its Pro plan advertises removing it. Check wavecnct.com for current terms.
 Q: Do both put branding on the free card?
 A: Yes. Wave's Pro plan lists "Remove Wave branding" as a paid feature, and CompanyCard's free cards carry a small CompanyCard credit that Pro removes. Neither free tier is unbranded, so that is not a reason to pick one over the other.
 Q: When is CompanyCard the better choice?
-A: When your team is smaller than three people and you want them on a proper team plan with locked branding and central admin. Wave's Teams plan starts at three seats; CompanyCard has no seat minimum, so a two-person business can buy exactly two.
+A: When you have about five people or more and want them on a proper team plan with locked branding and central admin: $2 per user a month with a 10-user minimum, so $20 a month covers up to 10 people.
 Q: When should I just use Wave Connect?
 A: If you are a single user who wants lead capture on a free plan, or you want a team plan you can buy online without talking to anyone. Those are Wave's, and we would rather you chose correctly than churned in a month.
 Q: What does CompanyCard's free plan include?
@@ -1100,7 +1100,7 @@ A: No. As of September 2026 V1CE offers a 30-day free trial and then a single ti
 Q: What is included in V1CE's £49.99 a month?
 A: A premium NFC smart business card with free shipping and lifetime replacements, plus its Client Capture OS — CRM, automated follow-ups, booking, agreements and payments — and a Scout AI networking assistant. It is a bundle, not just a card, which is why the price sits where it does. Check v1ce.co for current terms.
 Q: Is CompanyCard cheaper than V1CE?
-A: Substantially, but they are not the same purchase. CompanyCard is free for one card, $4.99 a month for Pro ($3.99 billed yearly) and $4.99 per user for Business — a digital business card product. V1CE at £49.99 a month bundles hardware and a full client-capture CRM. If you need the CRM and the physical card, compare it against what you would otherwise pay for those separately.
+A: Substantially, but they are not the same purchase. CompanyCard is free for one card, $4.99 a month for Pro ($3.99 billed yearly) and $2 per user a month for Business (10-user minimum) — a digital business card product. V1CE at £49.99 a month bundles hardware and a full client-capture CRM. If you need the CRM and the physical card, compare it against what you would otherwise pay for those separately.
 Q: When is V1CE the better choice?
 A: If you want a premium physical NFC card and a CRM with follow-ups, booking and payments in one subscription, and £49.99 a month is proportionate to the deals you close. For a lot of consultants and salespeople it will be. A free digital business card is not a substitute for a CRM.
 Q: Can I use my V1CE card with CompanyCard?
@@ -1136,7 +1136,7 @@ A: Many do, but schools and education authorities often restrict tutoring your o
 Q: Do tutors still need printed business cards?
 A: You need a way to hand over your details in one step; paper is optional. A digital tutoring business card is a link and a QR code that open your card in any browser, with a Save contact button and a Book a call link. If you also print cards or flyers, put the card's QR code on them, so a printed card never goes out of date when your rates or free slots change.
 Q: Can a tutoring business give every tutor a matching card?
-A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a two-tutor business pays for two seats. It adds a central admin dashboard and a brand and template lock, so every tutor's card uses the business's logo and colours. Business is set up by contacting us rather than self-serve.
+A: Yes. CompanyCard Business is $2 per user a month, with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and a brand and template lock, so every tutor's card uses the business's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Cleaning Business Cards: Digital Business Card for Cleaners & Cleaning Businesses | CompanyCard
 URL: https://company-card.com/digital-business-card-for-cleaners.html
@@ -1152,7 +1152,7 @@ A: You can add any text line you like, but check your local rule first. Some cit
 Q: Do cleaners still need printed business cards?
 A: You need a way to hand over your details in one step; paper is optional. A digital cleaning business card is a link and a QR code that open your card in any browser, with a Save contact button and your quote route. If you also print cards, door hangers or flyers, put the card's QR code on them, so nothing you have printed goes out of date when your number, areas or prices change.
 Q: Can a cleaning company give every cleaner a matching card?
-A: Yes. CompanyCard Business is $4.99 per user a month, or $3.99 per user a month billed yearly, with no seat minimum, so a company with two cleaners pays for two seats. It adds a central admin dashboard and a brand and template lock, so every cleaner's card uses the company's logo and colours. Business is set up by contacting us rather than self-serve.
+A: Yes. CompanyCard Business is $2 per user a month, with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and a brand and template lock, so every cleaner's card uses the company's logo and colours. Business is set up by contacting us rather than self-serve.
 
 ### Digital Business Card for Landscapers & Gardeners | CompanyCard
 URL: https://company-card.com/digital-business-card-for-landscapers.html

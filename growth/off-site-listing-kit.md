@@ -31,7 +31,7 @@ The digital business card for small business owners and self-employed profession
 
 **Short (under 250 chars):**
 ```
-CompanyCard is a digital business card for small business owners, self-employed professionals and small teams. Share by QR code or link — no app for the person receiving it. Free plan available; no seat minimum on team plans.
+CompanyCard is a digital business card for small business owners, self-employed professionals and small teams. Share by QR code or link — no app for the person receiving it. Free plan available; team plan $2 per user a month (10-user minimum).
 ```
 
 **Long:**
@@ -44,13 +44,13 @@ Your link and QR code are permanent. Change your number, role, prices or logo an
 
 The free plan is a full working card: one digital business card, QR code and sharing link, profile, links and socials, and unlimited edits. Free forever, no credit card. Free cards carry a small CompanyCard credit; removing it is part of Pro ($4.99/month, or $3.99/month billed yearly).
 
-For teams, Business ($4.99/user/month, or $3.99 billed yearly) adds a central admin dashboard, brand and template lock, and team import from CSV or Google Workspace — with no minimum number of seats, so a two-person business can run branded cards without paying for five.
+For teams, Business ($2/user/month, 10-user minimum) adds a central admin dashboard, brand and template lock, and team import from CSV or Google Workspace. $20 a month covers up to 10 people.
 ```
 
 **Categories:** Digital Business Card · Business Card Software · Contact
 Management · Sales Enablement
 **Website:** https://company-card.com
-**Pricing:** Free · Pro $4.99/mo ($3.99/mo billed yearly) · Business $4.99/user/mo ($3.99 billed yearly) · Enterprise custom
+**Pricing:** Free · Pro $4.99/mo ($3.99/mo billed yearly) · Business $2/user/mo (10-user minimum) · Enterprise custom
 
 ---
 
@@ -104,7 +104,7 @@ you on all three, which is the best effort-to-coverage ratio available.
 
 https://www.producthunt.com/posts/new — a launch gives a durable, frequently
 cited page. Use the one-liner as the tagline; lead the first comment with the
-small-business/self-employed angle and the no-seat-minimum fact.
+small-business/self-employed angle and the $20-a-month team price (up to 10 users).
 
 ## 4. AlternativeTo
 

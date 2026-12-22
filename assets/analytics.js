@@ -131,6 +131,20 @@
      owner opening the bare page is correctly excluded. */
   if (_viewingSharedCard()) CCTrack("card_view");
 
+  /* Pricing page (2026-12-22, owner): a view, and one event per plan button, so the
+     dashboard can say how many came and what they clicked. contact_sent fires on the
+     thank-you page the contact form lands on. */
+  if (/\/pricing(\.html)?$/.test(location.pathname)) {
+    CCTrack("pricing_view");
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest && e.target.closest(".plan a.btn");
+      var h = b && b.closest(".plan").querySelector("h3");
+      var n = h ? h.textContent.trim().toLowerCase() : "";
+      if (/^(free|pro|business|enterprise)$/.test(n)) CCTrack("pricing_click_" + n);
+    }, true);
+  }
+  if (/\/contact-thanks(\.html)?$/.test(location.pathname)) CCTrack("contact_sent");
+
   /* checkout page view = entered payment (covers JS-driven navigation too) */
   if (/checkout\.html$/.test(location.pathname) || /\/checkout$/.test(location.pathname)) CCTrack("checkout_click");
 
