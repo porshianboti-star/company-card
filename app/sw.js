@@ -1,6 +1,7 @@
 /* CompanyCard PWA service worker — cache the app shell for offline + installability.
    (Active only when the app is served over http(s)/localhost or wrapped natively.) */
-const CACHE = "companycard-v15"; /* v15 (2026-12-22): sign-up source - analytics.js keeps the first touch, auth.js sends it at sign-up */
+const CACHE = "companycard-v16"; /* v16 (2026-12-22): Home page, own-card analytics, the logo goes Home for signed-in people (auth.js, app.css) */
+/* v15 (2026-12-22): sign-up source - analytics.js keeps the first touch, auth.js sends it at sign-up */
 /* v14 (2026-12-09): review round on team cards - a removed card is never saved again, the inbox key is never stored, the card page reads through cc_card_public (product.js, auth.js, app.css) */
 /* v13 (2026-12-08): team cards on the account + the private leads inbox (product.js, auth.js, app.css, team/employee/onboarding pages); the inbox page is never cached */
 /* v12 (2026-12-08): leads, card counters, Pro credit removal; API calls are no longer cached (see fetch below) */
@@ -11,7 +12,7 @@ const SHELL = [
   /* the ?v= matches the tags in mobile.html: a page that changed together with
      a shared file asks for it under a new URL, so a cache-first copy of the old
      file can never be paired with the new page */
-  "mobile.html", "mobile.css", "product.js?v=14", "app.css?v=14", "config.js", "auth.js?v=14",
+  "mobile.html", "mobile.css", "product.js?v=15", "app.css?v=15", "config.js", "auth.js?v=15",
   "../assets/styles.css", "../assets/logo-primary.svg", "../assets/logo-white.svg", "../assets/logo-icon.svg",
   "../assets/png/logo-icon-256.png", "../assets/png/favicon-512.png",
   "manifest.webmanifest"

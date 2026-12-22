@@ -87,7 +87,8 @@
       if (name) name.textContent = nameIn.value || "Jordan Diaz";
       if (role && roleIn) role.textContent = roleIn.value || "Head of Sales";
       if (co && coIn) co.textContent = coIn.value || "CompanyCard";
-      if (avatar) avatar.textContent = initials(nameIn.value || "Jordan Diaz");
+      /* the homepage card carries a photo (home.js); initials are for a card without one */
+      if (avatar && !avatar.querySelector("img")) avatar.textContent = initials(nameIn.value || "Jordan Diaz");
     }
     [nameIn, roleIn, coIn].forEach(function (el) { if (el) el.addEventListener("input", sync); });
     sync();

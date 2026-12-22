@@ -282,7 +282,7 @@
 .badge-film .pd { width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; animation: livePulse 1.6s infinite; }
 
 /* ============================================================
-   Blinq-style colourful feature gallery
+   Colourful feature gallery
    ============================================================ */
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .gtile { position: relative; border-radius: 26px; overflow: hidden; background: #fff;
@@ -309,7 +309,7 @@
 .gtile:hover .arrow { background: var(--grad); color: #fff; }
 .gtile .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* CTA tile */
-.gtile.cta { background: #F5654A; justify-content: center; }
+.gtile.cta { background: var(--grad); justify-content: center; }
 /* 2026-12-07: the Wallet and Apple Watch tiles are gone; row two is Live analytics + CTA, two columns each on desktop */
 @media (min-width: 981px) { .gallery .gtile.span2d { grid-column: span 2; } }
 @media (min-width: 621px) { .gallery .gtile.cta { grid-column: span 2; } }
@@ -507,3 +507,84 @@
   .gtile .arrow, .demo-step-btn { transition: none !important; }
   .gtile:hover .arrow, .demo-step-btn:hover { transform: none !important; }
 }
+
+/* ============================================================
+   2026-12-22: sample people on the hero card, change-photo, real call tile
+   ============================================================ */
+.av-photos img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #fff; margin-left:-12px; box-shadow:var(--shadow-xs); background:#e8ecf4; }
+.av-photos img:first-child { margin-left:0; }
+
+.phone-screen { --pc:#4E2A59; position:relative; }
+.dcard-cover.has-img { overflow:hidden; background:var(--pc); height:150px; }
+.dcard-cover.has-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.06); transition:opacity .7s ease, transform 5s ease-out; }
+.dcard-cover.has-img img.on { opacity:1; transform:none; }
+.dcard-cover.has-img::after { background:linear-gradient(180deg, color-mix(in srgb, var(--pc) 88%, transparent) 0%, color-mix(in srgb, var(--pc) 46%, transparent) 48%, color-mix(in srgb, var(--pc) 8%, transparent) 100%); transition:background .7s; }
+.dcard-logo { position:absolute; top:20px; left:0; right:0; height:36px; z-index:2; pointer-events:none; }
+.dcard-logo img { position:absolute; left:50%; top:0; height:36px; width:auto; max-width:190px; object-fit:contain; transform:translateX(-50%); opacity:0; transition:opacity .5s ease; }
+.dcard-logo img.on { opacity:1; }
+.dcard-avatar.has-img { position:relative; overflow:hidden; padding:0; cursor:pointer; background:#e9ebf0; width:100px; height:100px; margin-top:-52px; font:inherit; }
+.dcard-avatar.has-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease; }
+.dcard-avatar.has-img img.on { opacity:1; }
+.dcard-avatar.has-img:focus-visible, .b-photo:focus-visible { outline:3px solid var(--indigo-500); outline-offset:2px; }
+.phone-screen .dcard-name { min-height:1.6em; }
+.phone-screen .dcard-company, .phone-screen .dcard-actions a { color:var(--pc); transition:color .5s, transform .15s, box-shadow .2s; }
+.phone-screen .dcard-company img { width:20px; height:20px; object-fit:contain; }
+.phone-screen .dcard-company svg { display:none; }
+.phone-screen .dcard-save { background:var(--pc); transition:background .6s; }
+.phone-screen .dcard-actions { margin:14px 0 14px; }
+.phone-screen .dcard-qr img, .demo-screen .dcard-qr img { width:100%; height:100%; display:block; }
+.own-brand .dcard-logo, .own-brand .dcard-company img { display:none; }
+.own-brand .dcard-company svg { display:inline; }
+
+.b-photo { grid-column:span 2; display:flex; align-items:center; gap:13px; width:100%; padding:9px 12px 9px 9px; border:1px solid var(--slate-200); border-radius:13px; background:var(--slate-50); font-family:inherit; text-align:left; cursor:pointer; transition:border-color .15s, background .15s; }
+.b-photo:hover { border-color:var(--indigo-500); background:#fff; }
+.b-thumb { position:relative; width:52px; height:52px; border-radius:13px; overflow:hidden; flex:0 0 auto; background:#e9ebf0; }
+.b-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease; }
+.b-thumb img.on, .b-thumb img:only-child { opacity:1; }
+.b-ptx { flex:1; min-width:0; }
+.b-ptx b { display:block; font-size:.92rem; font-weight:600; color:var(--ink); }
+.b-ptx i { font-style:normal; font-size:.8rem; color:var(--slate-500); }
+.b-pcta { display:inline-flex; align-items:center; gap:7px; font-size:.84rem; font-weight:600; color:var(--indigo-600); white-space:nowrap; }
+.b-pcta svg { width:17px; height:17px; }
+
+.ph-dialog { border:0; border-radius:26px; padding:34px 34px 26px; width:min(400px, calc(100vw - 32px)); text-align:center; margin:auto; box-shadow:var(--shadow-xl); }
+.ph-dialog::backdrop { background:rgba(11,10,31,.5); backdrop-filter:blur(4px); }
+.ph-dialog[open] { animation:phIn .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes phIn { from { opacity:0; transform:translateY(10px) scale(.98); } }
+.ph-dialog h3 { font-size:1.3rem; margin-top:18px; text-wrap:balance; }
+.ph-dialog p { margin:8px 0 20px; }
+.ph-dialog .btn { width:100%; justify-content:center; }
+.ph-in { display:inline-block; margin-top:14px; font-size:.9rem; font-weight:600; color:var(--indigo-600); }
+.ph-x { position:absolute; top:14px; right:14px; width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--slate-100); color:var(--slate-600); cursor:pointer; }
+.ph-x svg { width:18px; height:18px; }
+.ph-art { position:relative; width:96px; margin:0 auto; }
+.ph-art img { width:96px; height:96px; border-radius:28px; display:block; background:#e9ebf0; }
+.ph-art span { position:absolute; right:-8px; bottom:-8px; width:36px; height:36px; border-radius:50%; background:var(--grad); color:#fff; display:grid; place-items:center; border:3px solid #fff; }
+.ph-art svg { width:17px; height:17px; }
+
+.gtile .media.bg-sky { background:linear-gradient(160deg,#DCEBFB,#C9DDF7); }
+.gtile.span2 .vcall { max-width:none; border-radius:16px; background:#20242c; }
+.gtile.span2 .media.bg-sky { padding:22px; }
+.vcall .vc-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.vcall .tag { display:flex; align-items:center; gap:6px; font-size:.74rem; padding:6px 10px; background:rgba(11,14,24,.66); }
+.vcall .tag svg { width:12px; height:12px; }
+.vcall .bar span { width:30px; height:30px; display:grid; place-items:center; color:#fff; background:rgba(11,14,24,.6); }
+.vcall .bar span.end { background:#E5484D; }
+.vcall .bar svg { width:15px; height:15px; }
+.mk-qr img.pf { object-fit:cover; background:#e9ebf0; }
+.mk-qr .q img { width:100%; height:100%; display:block; }
+.sig.sig-re { align-items:center; }
+.sig.sig-re .pf { width:54px; height:54px; border-radius:14px; object-fit:cover; }
+.sig.sig-re b { display:block; color:var(--ink); font-size:.95rem; }
+.sig.sig-re div span { display:block; font-size:.78rem; color:var(--slate-500); }
+.sig.sig-re div .co { color:#12448A; font-weight:600; }
+.design-card .dc2-cover.photo { background-size:cover; background-position:center; animation:none; }
+.design-card .dc2-av.photo { display:block; object-fit:cover; background:#e9ebf0; animation:none; }
+@media (max-width:420px) { .b-ptx i { display:none; } }
+@media (prefers-reduced-motion: reduce) { .dcard-cover.has-img img, .dcard-logo img, .dcard-avatar.has-img img, .b-thumb img { transition:none; } .ph-dialog[open] { animation:none; } }
+/* hero balance: the phone starts level with the headline instead of centring on the taller form column */
+@media (min-width:981px) { .hero-x .hero-grid { align-items:start; } .hero-x h1 { font-size:clamp(2.4rem, 3.6vw, 3.25rem); } .hero-x .phone-stage { margin-top:8px; position:sticky; top:104px; } }
+.av-photos { flex:0 0 auto; } .av-photos img { flex:0 0 auto; max-width:none; }
+.sig.sig-re { width:auto; max-width:calc(100% - 28px); padding:12px; gap:11px; }
+.section-head .eyebrow, .split .eyebrow { margin-bottom:14px; }
+@media (max-width:720px) { .hero-x .tap-pill { top:-20px; right:4px; } }

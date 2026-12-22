@@ -6,32 +6,35 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-33HCVG9DKG');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Funnel Analytics — CompanyCard</title>
+<title>Card analytics — CompanyCard</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../assets/logo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=15">
 <style>
-  .an-wrap { max-width: 860px; margin: 0 auto; padding: 34px 20px 70px; }
-  .an-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
-  .an-head h1 { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
-  .ranges { display: flex; gap: 8px; margin-left: auto; }
-  .rbtn { border: 2px solid var(--slate-200); background: #fff; border-radius: 11px; padding: 8px 14px; font-weight: 600; cursor: pointer; font-family: inherit; font-size: .9rem; color: var(--ink); }
-  .rbtn.on { border-color: var(--indigo-500); background: var(--violet-50); }
-  .step { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; display: grid; grid-template-columns: 34px 1fr auto auto; gap: 16px; align-items: center; }
-  .step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #C6A15B; font-weight: 700; display: grid; place-items: center; }
-  .step .t b { display: block; color: var(--ink); font-size: 1.02rem; }
-  .step .t span { color: var(--slate-500); font-size: .85rem; }
-  .step .num { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; color: var(--ink); min-width: 70px; text-align: right; }
-  .step .cv { font-size: .85rem; font-weight: 700; color: var(--slate-400); min-width: 84px; text-align: right; }
-  .step .cv.good { color: #15803D; }
-  .bar { grid-column: 2 / 5; height: 8px; border-radius: 6px; background: var(--slate-100); overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #C6A15B, #8A6C33); }
-  .meta { color: var(--slate-500); font-size: .88rem; margin-top: 18px; line-height: 1.6; }
-  .err { display: none; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+  .an-wrap { max-width: 940px; margin: 0 auto; padding: 34px 20px 80px; }
+  .an-wrap h1 { font-size: 1.8rem; }
+  .an-wrap .sub { color: var(--slate-500); margin: 6px 0 26px; }
+  .an-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .an-tile { background: #fff; border: 1px solid var(--slate-200); border-radius: 20px; padding: 22px; }
+  .an-tile span { color: var(--slate-600); font-weight: 600; font-size: .92rem; }
+  .an-tile b { display: block; font-family: var(--font-display); font-size: 2.5rem; line-height: 1.15; color: var(--ink); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .an-tile i { font-style: normal; color: var(--slate-500); font-size: .86rem; }
+  .an-cards { margin-top: 30px; background: #fff; border: 1px solid var(--slate-200); border-radius: 20px; overflow: hidden; }
+  .an-cards table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .an-cards th, .an-cards td { padding: 15px 20px; text-align: right; white-space: nowrap; }
+  .an-cards th:first-child, .an-cards td:first-child { text-align: left; white-space: normal; }
+  .an-cards th { font-size: .82rem; color: var(--slate-500); font-weight: 600; background: var(--slate-50); }
+  .an-cards tr + tr td { border-top: 1px solid var(--slate-100); }
+  .an-cards td b { color: var(--ink); }
+  .an-cards td small { display: block; color: var(--slate-500); font-size: .78rem; }
+  .an-empty { background: #fff; border: 1px solid var(--slate-200); border-radius: 22px; padding: 46px 24px; text-align: center; }
+  .an-empty p { color: var(--slate-600); max-width: 430px; margin: 10px auto 22px; }
+  .meta { color: var(--slate-500); font-size: .86rem; margin-top: 18px; line-height: 1.6; }
+  @media (max-width: 640px) { .an-tiles { gap: 10px; } .an-tile { padding: 15px 14px; } .an-tile b { font-size: 1.7rem; } .an-tile i { font-size: .76rem; } .an-cards { overflow-x: auto; } .an-cards th, .an-cards td { padding: 13px 12px; } }
 </style>
 </head>
 <body>
@@ -39,90 +42,61 @@
 <header class="app-bar">
   <div class="inner">
     <a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 84" width="388" height="84" role="img" aria-label="CompanyCard" class="logo-lockup"><rect x="9" y="18" width="74" height="48" rx="9" stroke="#1A1814" stroke-width="2" fill="none"/><path d="M 57.19,26.81 A 13,13 0 1 0 57.19,45.19" stroke="#1A1814" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/><path d="M 43.19,36.81 A 13,13 0 1 0 43.19,55.19" stroke="#1A1814" stroke-width="6" stroke-linecap="round" fill="none"/><text x="104" y="56.5" font-family="Marcellus, Georgia, serif" font-size="42" letter-spacing="1" fill="#1A1814">CompanyCard</text></svg></a>
-    <span style="margin-left:6px;font-weight:600;color:var(--slate-500);font-size:.92rem;" class="hide-sm">Funnel analytics</span>
+    <span style="margin-left:6px;font-weight:600;color:var(--slate-500);font-size:.92rem;" class="hide-sm">Card analytics</span>
     <span class="sp"></span>
-    <a class="btn btn-ghost" href="dashboard.html">My cards</a>
+    <a class="btn btn-ghost" href="dashboard.html">Home</a>
   </div>
 </header>
 
 <main class="an-wrap">
-  <div class="an-head">
-    <h1>Product funnel</h1>
-    <div class="ranges">
-      <button class="rbtn" data-d="1" type="button">Today</button>
-      <button class="rbtn" data-d="7" type="button">7 days</button>
-      <button class="rbtn" data-d="30" type="button">30 days</button>
-      <button class="rbtn on" data-d="36500" type="button">All time</button>
-    </div>
-  </div>
-
-  <div class="err" id="err"></div>
-  <div id="funnel"></div>
-
-  <p class="meta">Numbers are <b>unique visitors</b> (by device session; signed-in actions count by user). The grey number in each row is total clicks. Percentages are conversion from step 1. Data updates live — refresh to see new events.</p>
+  <h1>Card analytics</h1>
+  <p class="sub">How many times your card was opened and saved, and how many people sent you their details.</p>
+  <div id="an" aria-live="polite"></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
-<script>CCAuth.guard("any");</script>
+<script src="auth.js?v=15"></script>
+<script src="product.js?v=15"></script>
 <script>
+/* Only the signed-in person's own cards. The numbers come from cc_my_card_stats(),
+   which the database limits to cards this account owns (and to Pro accounts).
+   The product-wide funnel that used to be here is internal and is not in the app. */
 (function () {
-  var URL = "https://ohobtgbyrlczfdztzvqi.supabase.co/rest/v1/rpc/funnel_stats";
-  var KEY = "sb_publishable_H3hDKJRE0oOH7dkg7496Rw_trmUMPW9";
-  var STEPS = [
-    ["card_view", "Shared card viewed", "Someone opened a card that was shared with them — step one of the viral loop, unmeasured until 2026-08-11"],
-    ["card_save_contact", "Recipient saved the contact", "A recipient tapped Save contact on a card that was SHARED with them (card in the URL). Fixed 2026-08-31: until then this branch matched only element ids, and the recipient's button is rendered with data-save and no id, so this event could never fire — while two OWNER actions were being counted into it. Rows before 2026-08-31 are owner actions, not viral signals, and must not be read as such."],
-    ["owner_save_own_vcard", "Owner saved their own card", "The card owner downloaded their own vCard from the builder share modal or their own preview — NOT a viral signal. Split out of card_save_contact on 2026-08-31."],
-    ["lead_saved", "Owner saved a lead", "Our user filed a contact they collected, in the mobile lead editor — NOT a viral signal. Split out of card_save_contact on 2026-08-31."],
-    ["create_card_click", "Create your free card", "Clicked a 'Create your free card' button anywhere on the site"],
-    ["card_share_open", "Owner opened share", "The card owner opened the share sheet"],
-    ["builder_save_draft", "Owner saved a draft", "The card owner saved their own card in the builder — NOT a viral signal"],
-    ["signup", "Signed up", "Created an account"],
-    ["checkout_click", "Reached payment", "Clicked upgrade / opened the checkout page"],
-    ["pay_submitted", "Submitted payment — payers", "Filled the card form and pressed Pay on checkout (billing not connected; card details are never stored or sent). The pay-intent KPI since 2026-09-29."],
-    ["pro_paid", "Got Pro", "Account switched to Pro after the checkout submit"]
-  ];
-
-  function load(days) {
-    fetch(URL, {
-      method: "POST",
-      headers: { apikey: KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_days: days })
-    }).then(function (r) { return r.json(); }).then(function (rows) {
-      if (!Array.isArray(rows)) throw new Error(JSON.stringify(rows).slice(0, 120));
-      var by = {}; rows.forEach(function (r) { by[r.event] = r; });
-      var base = (by.create_card_click || {}).uniques || 0;
-      var html = "";
-      STEPS.forEach(function (s, i) {
-        var d = by[s[0]] || { total: 0, uniques: 0 };
-        var pct = base ? Math.round(d.uniques / base * 100) : 0;
-        var w = base ? Math.max(2, d.uniques / base * 100) : 2;
-        html += '<div class="step">' +
-          '<div class="n">' + (i + 1) + '</div>' +
-          '<div class="t"><b>' + s[1] + '</b><span>' + s[2] + '</span></div>' +
-          '<div class="cv' + (i > 0 && pct >= 20 ? " good" : "") + '">' + (i === 0 ? (d.total + " clicks") : (pct + "% · " + d.total + " total")) + '</div>' +
-          '<div class="num">' + d.uniques + '</div>' +
-          '<div class="bar"><i style="width:' + w + '%"></i></div>' +
-        '</div>';
-      });
-      document.getElementById("funnel").innerHTML = html;
-      document.getElementById("err").style.display = "none";
-    }).catch(function (e) {
-      var el = document.getElementById("err");
-      el.textContent = "Could not load stats: " + e.message;
-      el.style.display = "block";
-    });
+  var box = document.getElementById("an");
+  function num(n) { n = Number(n); return isFinite(n) ? n.toLocaleString("en-US") : "0"; }
+  function empty(title, text, label, href) {
+    box.innerHTML = '<div class="an-empty"><h2>' + title + '</h2><p>' + text + '</p><a class="btn btn-primary btn-lg" href="' + href + '">' + label + '</a></div>';
   }
-
-  document.querySelectorAll(".rbtn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll(".rbtn").forEach(function (x) { x.classList.remove("on"); });
-      b.classList.add("on"); load(+b.dataset.d);
+  function name(slug) {
+    var c = CC.get(slug); if (c && c.name) return c.name;
+    var m = CC.teamMemberBySlug ? CC.teamMemberBySlug(slug) : null;
+    return m && m.name ? m.name + " (team)" : slug;
+  }
+  function draw(rows) {
+    var cols = [["views", "Card opens"], ["saves", "Contact saves"], ["leads", "Leads"]];
+    var sum = function (k) { return rows.reduce(function (a, r) { return a + (Number(r[k]) || 0); }, 0); };
+    rows = rows.slice().sort(function (a, b) { return (Number(b.views) || 0) - (Number(a.views) || 0); });
+    box.innerHTML = '<div class="an-tiles">' + cols.map(function (c) {
+      return '<div class="an-tile"><span>' + c[1] + '</span><b>' + num(sum(c[0])) + '</b><i>' + num(sum(c[0] + "_30d")) + ' in the last 30 days</i></div>';
+    }).join("") + '</div><div class="an-cards"><table><thead><tr><th>Card</th>' + cols.map(function (c) { return "<th>" + c[1] + "</th>"; }).join("") + '</tr></thead><tbody>' +
+    rows.map(function (r) {
+      return '<tr><td><b>' + CC.esc(name(r.slug)) + '</b></td>' + cols.map(function (c) {
+        return '<td><b>' + num(r[c[0]]) + '</b><small>' + num(r[c[0] + "_30d"]) + ' in 30 days</small></td>';
+      }).join("") + '</tr>';
+    }).join("") + '</tbody></table></div><p class="meta">Opens are counted once per visit, and your own visits from this browser are left out. We count totals only and do not record who opened the card.</p>';
+  }
+  CCAuth.guard("any").then(function (p) {
+    if (!p) { if (CCAuth.mode === "demo") empty("No numbers yet", "Sign in to see how your card is doing.", "Sign in", "login.html"); return; }
+    if (!CCAuth.isPro()) { empty("See how your card is doing", "With Pro you see how many times your card was opened and saved, and how many people sent you their details.", "Upgrade to Pro", "checkout.html?feat=analytics&return=analytics.html"); return; }
+    CCAuth.cardStats().then(function (r) {
+      if (r.error) { empty("The numbers did not load", "Check your connection and try again.", "Try again", "analytics.html"); return; }
+      if (!r.data.length) { empty("No cards to count yet", "Counting starts once a card is saved to your account.", "Create a card", "builder.html"); return; }
+      draw(r.data);
     });
   });
-  load(36500);
 })();
 </script>
+<script src="../assets/analytics.js"></script>
 </body>
 </html>

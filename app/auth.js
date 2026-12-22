@@ -78,10 +78,18 @@
           A.profile = p.data;
           A.company = p.data.companies || null;
           syncPlan(A.profile);
+          brandHome(A.profile);
           return A.profile;
         });
     });
   };
+
+  /* The logo goes Home: the app's own home for someone signed in, the site's
+     homepage for a visitor (the href in the page). */
+  function brandHome(p) {
+    var links = document.querySelectorAll(".app-bar a.brand");
+    for (var i = 0; i < links.length; i++) links[i].setAttribute("href", p.role && p.role !== "admin" ? "employee.html" : "dashboard.html");
+  }
 
   /* The plan lives on the account (profiles.plan), but product.js reads it from
      this browser (cc_user_v1.pro), so a Pro account looked free on a second

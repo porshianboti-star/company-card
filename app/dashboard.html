@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-33HCVG9DKG');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My cards — CompanyCard</title>
+<title>Home — CompanyCard</title>
 <link rel="canonical" href="https://company-card.com/app/dashboard.html">
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="Manage your CompanyCard digital business cards.">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css?v=14">
+<link rel="stylesheet" href="app.css?v=15">
 </head>
 <body>
 
@@ -23,12 +23,12 @@
   <div class="inner">
     <a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 84" width="388" height="84" role="img" aria-label="CompanyCard" class="logo-lockup"><rect x="9" y="18" width="74" height="48" rx="9" stroke="#1A1814" stroke-width="2" fill="none"/><path d="M 57.19,26.81 A 13,13 0 1 0 57.19,45.19" stroke="#1A1814" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/><path d="M 43.19,36.81 A 13,13 0 1 0 43.19,55.19" stroke="#1A1814" stroke-width="6" stroke-linecap="round" fill="none"/><text x="104" y="56.5" font-family="Marcellus, Georgia, serif" font-size="42" letter-spacing="1" fill="#1A1814">CompanyCard</text></svg></a>
     <span class="sp"></span>
+    <a class="tab hide-sm active" href="dashboard.html" aria-current="page">Home</a>
     <a class="tab hide-sm" href="team.html">Team</a>
     <a class="tab hide-sm" href="signature.html">Signature</a>
     <a class="tab hide-sm" href="background.html">Video BG</a>
     <a class="tab hide-sm" href="analytics.html">Analytics</a>
-    <a class="tab active" href="dashboard.html">My cards</a>
-    <span id="acct-slot"></span>
+        <span id="acct-slot"></span>
     <a class="btn btn-ghost" href="#" data-signout style="display:none" data-authonly>Sign out</a>
     <a class="btn btn-primary" id="new-card-btn" href="builder.html">New card</a>
   </div>
@@ -44,14 +44,53 @@
   </div>
   <div class="dash-head">
     <div>
-      <h1>My cards</h1>
-      <p style="color:var(--slate-500);margin-top:4px;">Create, edit and share your digital business cards.</p>
+      <h1 id="hello">Welcome</h1>
+      <p id="hello-sub" style="color:var(--slate-500);margin-top:4px;">Your card, and every way to share it.</p>
     </div>
-    <a class="btn btn-primary btn-lg" href="builder.html">
+    <a class="btn btn-primary btn-lg only-sm" href="builder.html">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
       Create a card
     </a>
   </div>
+  <!-- Home: the newest card, live, with everything needed to share it -->
+  <section class="hm" id="hm" hidden aria-label="Your card">
+    <div class="hm-stage"><div class="hm-phone"><div class="hm-scr" id="hm-card"></div></div></div>
+    <div class="hm-main">
+      <div class="hm-block">
+        <h2>Share your card</h2>
+        <div class="hm-share">
+          <div class="hm-qr" id="hm-qr"></div>
+          <div class="hm-link">
+            <label class="fl" for="hm-url">Your link</label>
+            <div class="share-link"><input class="inp" id="hm-url" type="text" readonly><button class="btn btn-primary" id="hm-copy" type="button">Copy</button></div>
+            <div class="hm-ops">
+              <a class="btn btn-ghost" id="hm-edit" href="builder.html">Edit card</a>
+              <a class="btn btn-ghost" id="hm-open" href="card.html">Open</a>
+              <button class="btn btn-ghost" id="hm-more" type="button">More ways to share</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hm-block" id="hm-stats-box" hidden>
+        <div class="hm-todo-head"><h2>How it is doing</h2><a href="analytics.html">All analytics</a></div>
+        <div class="hm-stats" id="hm-stats"></div>
+      </div>
+      <div class="hm-block" id="hm-todo-box">
+        <div class="hm-todo-head"><h2>Finish your card</h2><span id="hm-todo-n"></span></div>
+        <div class="hm-bar"><i id="hm-bar"></i></div>
+        <ul class="hm-todo" id="hm-todo"></ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="hm-tools" aria-label="Tools">
+    <a href="background.html"><span class="im"><img src="../assets/home/video-background.webp" alt="" loading="lazy"></span><b>Video background</b><span>Your name and QR on every call</span></a>
+    <a href="signature.html"><span class="im sg"><i><img src="../assets/home/samira.webp" alt="" loading="lazy"><em><u></u><u></u><u></u></em></i></span><b>Email signature</b><span>Your card under every email</span></a>
+    <a href="analytics.html"><span class="im an"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:72%"></i><i style="height:92%"></i></span><b>Card analytics</b><span>Card opens and contact saves</span></a>
+    <a href="team.html"><span class="im tm"><img src="../assets/home/desmond.webp" alt="" loading="lazy"><img src="../assets/home/rosalind.webp" alt="" loading="lazy"><img src="../assets/home/robert.webp" alt="" loading="lazy"></span><b>Team cards</b><span>One design for everyone</span></a>
+  </nav>
+
+  <div class="hm-h" id="cards-h"><h2>Your cards</h2></div>
   <div id="list"></div>
 
   <!-- Leads (Pro): what visitors sent through the form on a card. Filled by the
@@ -113,10 +152,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js?v=14"></script>
+<script src="auth.js?v=15"></script>
 <script src="email-prefs.js"></script>
 <script>CCAuth.guard("admin");</script>
-<script src="product.js?v=14"></script>
+<script src="product.js?v=15"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -128,12 +167,55 @@
     del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>'
   };
 
+  /* ---------- Home panel ---------- */
+  var featured = null;
+  function hello() {
+    var u = CC.user() || {}, p = (window.CCAuth && CCAuth.profile) || {};
+    var first = String(p.full_name || u.name || "").trim().split(/\s+/)[0] || "";
+    var h = new Date().getHours(), part = h < 5 ? "Good evening" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    $("hello").textContent = part + (first ? ", " + first.charAt(0).toUpperCase() + first.slice(1) : "");
+  }
+  function renderHome(cards) {
+    var box = $("hm"); hello();
+    $("cards-h").hidden = !cards.length;
+    featured = cards.length ? cards[0] : null;
+    box.hidden = !featured;
+    if (!featured) return;
+    var c = CC.cleanCard(featured), view = {}, k;
+    for (k in c) view[k] = c[k];
+    view.showQR = false;   /* the real code sits next to the phone */
+    $("hm-card").innerHTML = CC.renderCard(view);
+    /* a picture of the card, not a second set of links to tab through */
+    $("hm-card").setAttribute("inert", "");
+    var full = CC.shareUrl(featured);
+    $("hm-url").value = full;
+    if (!CC.qr($("hm-qr"), full, 148)) CC.qr($("hm-qr"), CC.shareUrl(featured, true), 148);
+    $("hm-edit").href = "builder.html?id=" + encodeURIComponent(featured.id);
+    $("hm-open").href = "card.html?id=" + encodeURIComponent(featured.id);
+    var has = function (types) { return c.fields.some(function (f) { return types.indexOf(f.type) >= 0 && f.value.trim(); }); };
+    var steps = [
+      ["Add your name", !!c.name.trim()],
+      ["Add your title and company", !!(c.title.trim() && c.company.trim())],
+      ["Add a profile photo", !!c.photo],
+      ["Add a phone or email", has(["phone", "whatsapp", "email"])],
+      ["Add your website or a social link", has(["website", "linkedin", "instagram", "facebook", "tiktok", "youtube", "twitter", "pinterest"])]
+    ];
+    var done = steps.filter(function (x) { return x[1]; }).length;
+    $("hm-todo-box").hidden = done === steps.length;
+    $("hm-todo-n").textContent = done + " of " + steps.length;
+    $("hm-bar").style.width = (done / steps.length * 100) + "%";
+    $("hm-todo").innerHTML = steps.filter(function (x) { return !x[1]; }).map(function (x) {
+      return '<li><a href="' + CC.esc($("hm-edit").getAttribute("href")) + '"><span></span>' + x[0] + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></a></li>';
+    }).join("");
+  }
+
   function render() {
     var cards = CC.all();
+    renderHome(cards);
     if (!cards.length) {
       list.innerHTML =
         '<div class="empty-state"><div class="em-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h5"/></svg></div>' +
-        '<h2>No cards yet</h2><p>Create your first digital business card — it takes about a minute.</p>' +
+        '<h2>Create your first card</h2><p>Add your name, photo and links. It takes about a minute, and you can change it any time.</p>' +
         '<a class="btn btn-primary btn-lg" href="builder.html">Create your free card</a></div>';
       return;
     }
@@ -171,7 +253,15 @@
      a stranger. */
   var pro = null /* unknown until the profile loads */, stats = null, leads = null, shareCard = null;
   function num(n) { n = Number(n); return isFinite(n) ? n.toLocaleString("en-US") : "0"; }
+  function paintHomeStats() {
+    var r = pro && stats && featured ? stats[featured.id] : null;
+    $("hm-stats-box").hidden = !r;
+    if (r) $("hm-stats").innerHTML = [["Card opens", "views"], ["Contact saves", "saves"], ["Leads", "leads"]].map(function (m) {
+      return '<div><span>' + m[0] + '</span><b>' + num(r[m[1]]) + '</b><i>' + num(r[m[1] + "_30d"]) + ' in 30 days</i></div>';
+    }).join("");
+  }
   function paintStats() {
+    paintHomeStats();
     var slots = list.querySelectorAll("[data-stats]");
     for (var i = 0; i < slots.length; i++) {
       var el = slots[i], cid = el.getAttribute("data-stats");
@@ -256,7 +346,7 @@
     if (!window.CCAuth || CCAuth.mode !== "supabase") { pro = false; paintStats(); return; }
     CCAuth.init().then(function (p) {
       if (!p) return;
-      pro = CCAuth.isPro();
+      pro = CCAuth.isPro(); renderHome(CC.all());
       renderAcct(); renderOffer(); paintStats(); paintLeads();
       if (!pro) return;
       CCAuth.cardStats().then(function (r) { stats = bySlug(r.data); paintStats(); });
@@ -267,7 +357,14 @@
   list.addEventListener("click", function (e) {
     var s = e.target.closest("[data-share]"), d = e.target.closest("[data-del]");
     if (s) {
-      var c = CC.get(s.getAttribute("data-share")); if (!c) return;
+      openShare(CC.get(s.getAttribute("data-share")));
+    } else if (d) {
+      var id = d.getAttribute("data-del"); var c2 = CC.get(id);
+      if (confirm('Delete "' + (c2 ? c2.name : "this card") + '"? This cannot be undone.')) { CC.remove(id); toast("Card deleted"); render(); }
+    }
+  });
+  function openShare(c) {
+      if (!c) return;
       shareCard = c;
       var full = CC.shareUrl(c); $("share-url").value = full;
       var note = $("qr-note"), ok = CC.qr($("share-qr"), full, 192);
@@ -275,20 +372,19 @@
       else if (note) { note.hidden = true; }
       CC.fillEmbedPanel(c);
       $("share-modal").hidden = false;
-    } else if (d) {
-      var id = d.getAttribute("data-del"); var c2 = CC.get(id);
-      if (confirm('Delete "' + (c2 ? c2.name : "this card") + '"? This cannot be undone.')) { CC.remove(id); toast("Card deleted"); render(); }
-    }
-  });
-
-  $("modal-close").addEventListener("click", function () { $("share-modal").hidden = true; });
-  $("share-modal").addEventListener("click", function (e) { if (e.target === $("share-modal")) $("share-modal").hidden = true; });
-  $("copy-link").addEventListener("click", function () {
-    var inp = $("share-url"); inp.select();
+  }
+  $("hm-more").addEventListener("click", function () { openShare(featured); });
+  $("hm-copy").addEventListener("click", function () { copyFrom($("hm-url")); });
+  function copyFrom(inp) {
+    inp.select();
     function done() { toast("Link copied"); }
     if (navigator.clipboard) { navigator.clipboard.writeText(inp.value).then(done, function () { document.execCommand("copy"); done(); }); }
     else { document.execCommand("copy"); done(); }
-  });
+  }
+
+  $("modal-close").addEventListener("click", function () { $("share-modal").hidden = true; });
+  $("share-modal").addEventListener("click", function (e) { if (e.target === $("share-modal")) $("share-modal").hidden = true; });
+  $("copy-link").addEventListener("click", function () { copyFrom($("share-url")); });
   CC.wireEmbedPanel(toast, "/app/dashboard");
   $("dl-qr").addEventListener("click", function () {
     var c = shareCard; if (!c) return;

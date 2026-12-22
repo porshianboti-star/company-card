@@ -67,36 +67,50 @@
     }
   }
 
-  /* ---------- Auto-typing persona cycle ---------- */
+  /* ---------- Hero card: sample people, each with a photo, cover, logo and brand colour ----------
+     Typing in a field stops the cycle and keeps what is on screen; a company the
+     visitor types drops the sample logo, since that logo is not theirs. */
   function initTyper() {
     var nameIn = document.getElementById("b-name");
     if (!nameIn) return;
-    var roleIn = document.getElementById("b-role");
-    var coIn = document.getElementById("b-company");
-    var dName = document.getElementById("dc-name");
-    var dRole = document.getElementById("dc-role");
-    var dCo = document.getElementById("dc-company-name");
-    var dAv = document.getElementById("dc-avatar");
+    var $ = function (id) { return document.getElementById(id); };
+    var roleIn = $("b-role"), coIn = $("b-company");
+    var dName = $("dc-name"), dRole = $("dc-role"), dCo = $("dc-company-name"), screen = $("dc-screen"), mark = $("dc-mark");
     var people = [
-      { n: "Jordan Diaz", r: "Head of Sales", c: "CompanyCard" },
-      { n: "Mia Chen", r: "Product Designer", c: "Lumen" },
-      { n: "Samuel Okoro", r: "Founder & CEO", c: "Vertex" },
-      { n: "Aria Bianchi", r: "Marketing Lead", c: "Atlas Co" }
+      { k: "samira",   l: "juniper",   n: "Samira Haddad",   r: "REALTOR®, Broker-Owner",   c: "Juniper Key Realty",     a: "#4E2A59" },
+      { k: "desmond",  l: "birchline", n: "Desmond Avery",   r: "Real Estate Agent",        c: "Birchline Realty Group", a: "#C22F27" },
+      { k: "rosalind", l: "evergate",  n: "Rosalind Mercer", r: "Principal Broker & Owner", c: "Evergate Properties",    a: "#13294B" },
+      { k: "robert",   l: "oakmantle", n: "Robert Medina",   r: "Agency Principal",         c: "Oakmantle Insurance",    a: "#12448A" }
     ];
-    var stopped = false, timers = [];
+    var B = "assets/home/", stopped = false, timers = [], idx = 0, layers = {}, cur = people[0];
+    function layer(boxId, p, src, alt) {
+      var box = $(boxId); if (!box) return;
+      var set = layers[boxId] || (layers[boxId] = { samira: box.querySelector("img") });
+      if (!set[p.k]) { var im = new Image(); im.alt = alt || ""; im.src = src; box.appendChild(im); set[p.k] = im; void im.offsetWidth; }
+      for (var k in set) set[k].classList.toggle("on", k === p.k);
+    }
+    function dress(p) {
+      cur = p;
+      layer("dc-cover", p, B + "cover-" + p.k + ".webp");
+      layer("dc-avatar", p, B + p.k + ".webp");
+      layer("b-thumb", p, B + p.k + ".webp");
+      layer("dc-logo", p, B + "logo-" + p.l + ".webp", p.c + " logo");
+      if (mark) mark.src = B + "mark-" + p.l + ".webp";
+      if (screen) screen.style.setProperty("--pc", p.a);
+      if (roleIn) roleIn.value = p.r; if (coIn) coIn.value = p.c;
+      if (dRole) dRole.textContent = p.r; if (dCo) dCo.textContent = p.c;
+    }
+    function preload(p) { ["cover-" + p.k, p.k, "logo-" + p.l, "mark-" + p.l].forEach(function (f) { new Image().src = B + f + ".webp"; }); }
     function stop() {
+      if (stopped) return;
       stopped = true;
       timers.forEach(clearTimeout);
       if (dName) dName.classList.remove("type-caret");
+      nameIn.value = cur.n; if (dName) dName.textContent = cur.n;
     }
     [nameIn, roleIn, coIn].forEach(function (el) { if (el) el.addEventListener("focus", stop); });
-    function initials(s) { return s.trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ""; }).join("").toUpperCase(); }
-    function setMeta(p) {
-      if (roleIn) roleIn.value = p.r; if (coIn) coIn.value = p.c;
-      if (dRole) dRole.textContent = p.r; if (dCo) dCo.textContent = p.c;
-      if (dAv) dAv.textContent = initials(p.n);
-    }
-    var idx = 0;
+    if (coIn) coIn.addEventListener("input", function () { if (screen) screen.classList.toggle("own-brand", coIn.value.trim() !== cur.c); });
+
     function typeName(p, done) {
       if (dName) dName.classList.add("type-caret");
       var i = 0;
@@ -104,22 +118,39 @@
         if (stopped) return;
         i++;
         var s = p.n.slice(0, i);
-        if (nameIn) nameIn.value = s;
-        if (dName) dName.textContent = s || " ";
-        if (dAv) dAv.textContent = initials(p.n.slice(0, i));
-        if (i < p.n.length) timers.push(setTimeout(step, 70 + Math.random() * 50));
-        else { if (dName) dName.classList.remove("type-caret"); done && done(); }
+        nameIn.value = s; if (dName) dName.textContent = s;
+        if (i < p.n.length) timers.push(setTimeout(step, 55 + Math.random() * 40));
+        else { if (dName) dName.classList.remove("type-caret"); if (done) done(); }
       })();
     }
-    function cycle() {
+    function next() {
       if (stopped) return;
-      var p = people[idx % people.length];
-      setMeta(p);
-      if (nameIn) nameIn.value = "";
-      typeName(p, function () { timers.push(setTimeout(function () { idx++; cycle(); }, 2600)); });
+      idx = (idx + 1) % people.length;
+      var p = people[idx];
+      dress(p); preload(people[(idx + 1) % people.length]);
+      typeName(p, function () { timers.push(setTimeout(next, 3600)); });
     }
-    if (reduce) { setMeta(people[0]); if (nameIn) nameIn.value = people[0].n; if (dName) dName.textContent = people[0].n; }
-    else { timers.push(setTimeout(cycle, 1200)); }
+    dress(cur); nameIn.value = cur.n; if (dName) dName.textContent = cur.n;
+    if (!reduce) { timers.push(setTimeout(function () { preload(people[1]); }, 1500)); timers.push(setTimeout(next, 4200)); }
+
+    /* Changing the photo needs an account: say so, then the same step as "Create your
+       free card". Only what the visitor typed travels to the builder, never a sample. */
+    var dlg = $("ph-dialog"), go = $("ph-go");
+    function openPhoto(from) {
+      stop();
+      var q = new URLSearchParams();
+      if (nameIn.value.trim() && nameIn.value.trim() !== cur.n) q.set("name", nameIn.value.trim());
+      if (roleIn && roleIn.value.trim() && roleIn.value.trim() !== cur.r) q.set("title", roleIn.value.trim());
+      if (coIn && coIn.value.trim() && coIn.value.trim() !== cur.c) q.set("company", coIn.value.trim());
+      var href = "app/builder.html" + (q.toString() ? "?prefill=1&" + q.toString() : "");
+      try { if (typeof gtag === "function") gtag("event", "hero_photo_click", { from: from }); } catch (e) {}
+      if (!dlg || !dlg.showModal) { location.href = href; return; }
+      go.href = href; $("ph-img").src = B + cur.k + ".webp";
+      dlg.showModal();
+    }
+    if ($("b-photo")) $("b-photo").addEventListener("click", function () { openPhoto("field"); });
+    if ($("dc-avatar")) $("dc-avatar").addEventListener("click", function () { openPhoto("card"); });
+    if (dlg) dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
 
   /* ---------- Count-up stats ---------- */
