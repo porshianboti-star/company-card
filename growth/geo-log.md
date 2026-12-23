@@ -2,6 +2,40 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-23 — Virtual background with QR code, on the video background page (batch 58)
+
+- SHIPPED (115c707, live 200 on poll 2, IndexNow 200): NOT a new page.
+  virtual-background-for-video-calls.html via seo/improve_virtual_background_qr_2026_12_23.py
+  (idempotent): title -> "Virtual Background With QR Code and Logo: Zoom, Meet, Teams" (H1 unchanged);
+  description leads with the QR code; the real sample picture and the eight rooms (images already on the
+  site); a "what goes on it" table; 3 FAQs (Zoom background with a QR code; free or paid; mirrored
+  preview). dateModified + sitemap lastmod 2026-12-23; llms.txt line; llms-full rebuilt (73 pages, 430 Q&A).
+- Corrected on the page: "scans easily from a typical laptop video tile" (never tested by us) -> scans when
+  the tile is large enough, else pin or paste the link; "built from your brand colours" -> room + own logo.
+- Why this page: GSC 28d (read 12-23) 204 impressions @ 28.8, 0 clicks. Baseline rows: "vc background"
+  67 @ 33.3, "virtual background with qr code" 29 @ 34.1, "zoom background with qr code" 29 @ 27.8, "are
+  branded virtual backgrounds free or usually part of a paid team plan" 9 @ 5.8. The tool changed 12-22
+  (e337a4d: 8 rooms, own logo) and the page did not show it.
+- Facts: app/background.html + app/background.js read today; no plan check in the tool. No competitor, no
+  statistic, not presented as a differentiator.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0 (text reworded, ALLOW untouched);
+  check_vendor_claims 0 stale; FAQ schema 0 mismatches (FAQPage 7); 1 h1, title, description, canonical;
+  JSON-LD parses; xmllint sitemap OK; desktop + 375 px viewed, no overflow. Frozen pages: 0 diff lines.
+- MEASURED 12-23: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1, robots
+  1, discovered 6, crawled-not-indexed 2; report still 12-18) — flat, no new reason. Performance 28d:
+  impressions 13.4K (13.2K), clicks 55 (57), avg position 24.9 (25.1), 762 query rows (754). By page:
+  owners 25 clicks / 2,354 @ 6.3, homepage 5 / 994 @ 18.8, e-name-card 4 / 287 @ 19.2. Earlier batches:
+  "cleaning business cards" 43 @ 34.1 (28 @ 32.8, 2 days), "online business card" 125 @ 59.9, "free digital
+  business cards" 23 @ 15.2, "free digital business card" 89 @ 30.7, "tutoring business cards" 8 @ 25.5.
+  Realtors page 630 @ 43.3. CC-3 watch: popl vs beaconstac 58 @ 2.6, beaconstac vs popl 41 @ 4.6.
+- CONFOUNDER for the 12-24 read: the price change of 12-22 (c958c87, owner) edited two passages of
+  business-card-for-business-owners.html (co-owner cost + SBPOINTER price sentence). Title, H1, H2s and
+  description untouched; vcard-qr-code.html untouched.
+- Off-site: G2 returned 403 to a script (not resolved); Organization.sameAs still G2 + Chrome Web Store only.
+  No sign of Capterra / Product Hunt / AlternativeTo / Trustpilot / social profiles; not re-opened.
+- Next: frozen-page read 12-24; then realtors cluster; vendor re-verify due ~01-01. Still open for the
+  owner: Microsoft 365 import named on digital-business-cards-for-teams.html and privacy-policy.html.
+
 ## 2026-12-21 — Cleaning business cards on the cleaners page (batch 57)
 
 - SHIPPED (d475a8a, live 200 on poll 1, IndexNow 200): NOT a new page. digital-business-card-for-cleaners.html
