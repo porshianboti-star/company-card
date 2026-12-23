@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 </head>
 <body>
 
@@ -252,18 +252,17 @@
     <button class="modal-x" id="signup-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <img src="../assets/logo-icon.svg" alt="" style="height:42px;margin:2px auto 14px;display:block">
     <h3 id="signup-title">Create your free account</h3>
-    <p class="sub">Save your card and get a shareable link — no credit card needed.</p>
-    <button class="btn btn-ghost btn-block btn-google" id="su-google" type="button">
-      <svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35 24 35c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.2C29.2 35.5 26.7 36 24 36c-5.3 0-9.7-3.6-11.3-8.4l-6.6 5.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.6l6.3 5.2C41.9 35.7 44 30.3 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
-      Continue with Google
-    </button>
-    <div class="or"><span>or</span></div>
-    <form id="su-form">
-      <div class="field" style="text-align:left;margin-bottom:12px"><label class="fl" for="su-name">Name</label><input class="inp" id="su-name" type="text" placeholder="Jordan Diaz" autocomplete="name"></div>
-      <div class="field" style="text-align:left;margin-bottom:14px"><label class="fl" for="su-email">Email</label><input class="inp" id="su-email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
-      <button class="btn btn-primary btn-block" id="su-submit" type="submit">Create account &amp; continue</button>
+    <p class="sub" id="su-sub">Your card is kept on it, so you can open and edit it on any device. No credit card needed.</p>
+    <form id="su-form" novalidate>
+      <div class="field" id="su-name-f"><label class="fl" for="su-name">Name</label><input class="inp" id="su-name" type="text" placeholder="Jordan Diaz" autocomplete="name"></div>
+      <div class="field"><label class="fl" for="su-email">Email</label><input class="inp" id="su-email" type="email" placeholder="you@company.com" autocomplete="username" required></div>
+      <div class="field"><label class="fl" for="su-pass">Password <span id="su-pass-hint">(8+ characters)</span></label><input class="inp" id="su-pass" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••" required></div>
+      <!-- Same wording and version as signup.html: A.CONSENT_TEXT in auth.js -->
+      <label class="su-consent" id="su-mkt-f" for="su-mkt"><input type="checkbox" id="su-mkt"><span>Send me CompanyCard tips and occasional offers by email. Unsubscribe anytime.</span></label>
+      <p class="bfm-err" id="su-err" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" id="su-submit" type="submit">Create account &amp; save</button>
     </form>
-    <p class="su-fine">Already have an account? Signing in with the same email restores your cards.</p>
+    <p class="su-fine"><span id="su-alt">Already have an account?</span> <button class="linkbtn" id="su-mode" type="button">Sign in</button></p>
   </div>
 </div>
 
@@ -311,7 +310,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js?v=15"></script>
+<script src="auth.js?v=17"></script>
 <script src="product.js?v=15"></script>
 <script src="brand.js?v=16"></script>
 <script>
@@ -649,25 +648,55 @@
     note.hidden = false;
   }
 
-  var pendingNext = null;
+  /* The account behind a save is a real one (auth.js), made or opened right here
+     so the card on screen is never lost on the way. */
+  var pendingNext = null, signIn = false;
+  function suError(m) { $("su-err").textContent = m; $("su-err").hidden = !m; }
+  function suMode(on) {
+    signIn = on; suError("");
+    $("signup-title").textContent = on ? "Sign in" : "Create your free account";
+    $("su-sub").textContent = on ? "This card is saved to your account." : "Your card is kept on it, so you can open and edit it on any device. No credit card needed.";
+    $("su-name-f").hidden = $("su-mkt-f").hidden = $("su-pass-hint").hidden = on;
+    $("su-pass").setAttribute("autocomplete", on ? "current-password" : "new-password");
+    $("su-submit").textContent = suLabel();
+    $("su-alt").textContent = on ? "New here?" : "Already have an account?"; $("su-mode").textContent = on ? "Create a free account" : "Sign in";
+  }
+  function suLabel() { return signIn ? "Sign in & save" : "Create account & save"; }
   function openSignup(next) {
-    pendingNext = next || null;
-    var u = CC.user() || {};
-    $("su-email").value = u.email || ""; $("su-name").value = u.name || card.name || "";
-    $("signup-modal").hidden = false; setTimeout(function () { $("su-email").focus(); }, 50);
+    pendingNext = next || null; suMode(false);
+    var u = CC.user() || {}, mail = "";
+    card.fields.forEach(function (f) { if (!mail && f.type === "email") mail = (f.value || "").trim(); });
+    $("su-email").value = u.email || mail; $("su-name").value = u.name || card.name || ""; $("su-pass").value = "";
+    $("signup-modal").hidden = false; setTimeout(function () { $($("su-email").value ? "su-pass" : "su-email").focus(); }, 50);
   }
-  function closeSignup() { $("signup-modal").hidden = true; }
-  function finishSignup(email, name, via) {
-    if (!email) { toast("Add your email"); return; }
-    CC.signup(email, name, via); closeSignup();
-    var n = pendingNext; pendingNext = null; if (n) n();
-  }
+  function closeSignup() { $("signup-modal").hidden = true; $("su-pass").value = ""; }
   $("signup-close").addEventListener("click", closeSignup);
   $("signup-modal").addEventListener("click", function (e) { if (e.target === $("signup-modal")) closeSignup(); });
-  $("su-form").addEventListener("submit", function (e) { e.preventDefault(); finishSignup($("su-email").value.trim(), $("su-name").value.trim(), "email"); });
-  $("su-google").addEventListener("click", function () {
-    var guess = ((card.name || "you").toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "") || "you") + "@gmail.com";
-    finishSignup($("su-email").value.trim() || guess, $("su-name").value.trim() || card.name, "google");
+  $("su-mode").addEventListener("click", function () { suMode(!signIn); });
+  $("su-form").addEventListener("submit", function (e) {
+    e.preventDefault(); suError("");
+    var btn = $("su-submit"); if (btn.disabled) return;
+    var email = $("su-email").value.trim(), name = $("su-name").value.trim() || card.name, pass = $("su-pass").value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { suError("Type your email address."); $("su-email").focus(); return; }
+    if (pass.length < (signIn ? 1 : 8)) { suError(signIn ? "Type your password." : "The password needs 8 characters or more."); $("su-pass").focus(); return; }
+    btn.disabled = true; btn.textContent = signIn ? "Signing in\u2026" : "Creating account\u2026";
+    var wasNew = !signIn;
+    (signIn ? CCAuth.login(email, pass) : CCAuth.signupAdmin(name, (card.company || "").trim() || name, email, pass, $("su-mkt").checked === true)).then(function (r) {
+      if (r.error) throw r.error;
+      return CCAuth.init();
+    }).then(function (p) {
+      if (!p || !CCAuth.session) throw new Error("");
+      CC.signup(p.email || email, p.full_name || name, "email");
+      closeSignup(); setProUI(); updateProNote();
+      var n = pendingNext; pendingNext = null;
+      /* a Pro customer who only had to sign in keeps the full card */
+      var full = !wasNew && CC.isPro() && proCopy(); if (full) { dropProCopy(); setCard(full); refreshAll(); coverOptions(); }
+      if (n) n();
+    }).catch(function (ex) {
+      var m = String((ex && ex.message) || "");
+      if (wasNew && /already/i.test(m)) { suMode(true); suError("This email already has an account. Type its password to sign in."); $("su-pass").value = ""; $("su-pass").focus(); }
+      else suError(/invalid login/i.test(m) ? "That email and password don't match." : /fetch|network/i.test(m) || !m ? "We couldn't reach the server. Your card is still here, try again." : m);
+    }).then(function () { btn.disabled = false; btn.textContent = suLabel(); });
   });
 
   /* The Pro version of a card that was saved as free, kept in this tab only. */
@@ -680,8 +709,14 @@
   function gatedDeploy(intent, proceed) {
     if (!(card.name || "").trim()) { toast("Add your name first"); $("f-name").focus(); return; }
     if (CC.cardProFeatures(card).length && !CC.isPro()) { openCompare(intent, proceed); return; }
-    if (!CC.isAuthed()) { openSignup(function () { gatedDeploy(intent, proceed); }); return; }
-    proceed();
+    if (!(window.CCAuth && CCAuth.enabled)) { proceed(); return; } /* opened as a plain file: no accounts */
+    var ask = function () {
+      if (CCAuth.session) { proceed(); return; }
+      /* people who "signed up" before 2026-12-23 have a card only in this browser: keep that copy up to date too */
+      if (CC.isAuthed()) CC.save(card);
+      openSignup(function () { gatedDeploy(intent, proceed); });
+    };
+    if (CCAuth.session) proceed(); else CCAuth.init().then(ask, ask);
   }
   function li(ul, text) { var x = document.createElement("li"); x.textContent = text; ul.appendChild(x); }
   function openCompare(intent, proceed) {
@@ -721,7 +756,10 @@
   }
 
   /* save + share */
-  function reallySave() { CC.save(card); toast("Card saved to My cards"); }
+  function reallySave() {
+    var bad = function () { toast("Saved on this device only. Check your connection and save again."); };
+    Promise.resolve(CC.save(card)).then(function (r) { if (r && r.error) bad(); else toast("Card saved to My cards"); }, bad);
+  }
   function doSave() { gatedDeploy("save", reallySave); }
   $("btn-save").addEventListener("click", doSave);
   $("btn-save2").addEventListener("click", doSave);

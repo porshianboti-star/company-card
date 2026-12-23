@@ -455,7 +455,7 @@
     if (!A.enabled || !window.CC) return;
     var save = window.CC.save, remove = window.CC.remove;
     A._localSave = save;
-    window.CC.save = function (card) { save(card); A.pushCard(card); };
+    window.CC.save = function (card) { save(card); return A.pushCard(card); };
     window.CC.remove = function (id) { remove(id); A.deleteCard(id); };
     A.init().then(function (p) { if (p) { syncPlan(p); A.syncLocal(); } });
   });

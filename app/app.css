@@ -615,13 +615,13 @@ body.is-pro .pro-pill, body.is-pro .pro-lock { display:none; }
 .pro-note .pro-pill { flex:0 0 auto; margin-top:1px; }
 
 /* sign-up modal */
-.btn-google { gap:10px; border:1px solid var(--slate-200)!important; background:#fff; color:var(--ink)!important; font-weight:600; }
-.btn-google:hover { background:var(--slate-50); border-color:var(--slate-300)!important; }
 .or { display:flex; align-items:center; gap:12px; margin:16px 0; color:var(--slate-400); font-size:.82rem; }
 .or::before, .or::after { content:""; flex:1; height:1px; background:var(--slate-200); }
-.su-fine { color:var(--slate-400); font-size:.76rem; margin-top:14px; }
+.su-fine { color:var(--slate-500); font-size:.86rem; margin-top:14px; }
 #signup-modal .btn-block, #signup-modal .field { margin-bottom:0; }
-#signup-modal .modal-box { max-width:392px; }
+#signup-modal .modal-box { max-width:392px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto; }
+#su-form { text-align:left; display:grid; gap:13px; margin-top:18px; } #su-form .inp { font-size:16px; } #su-pass-hint { color:var(--slate-400); font-weight:500; } #su-form .bfm-err { margin:0; }
+.su-consent { display:flex; align-items:flex-start; gap:10px; font-size:.86rem; line-height:1.5; color:var(--slate-600); cursor:pointer; } .su-consent input { width:17px; height:17px; margin-top:2px; flex:none; accent-color:var(--indigo-600); }
 
 /* dashboard account chip + upgrade */
 .plan-chip { display:inline-flex; align-items:center; font-family:var(--font-display); font-weight:800; font-size:.66rem; letter-spacing:.08em;
