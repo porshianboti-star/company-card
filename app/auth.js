@@ -184,6 +184,26 @@
     return sb.auth.signInWithPassword({ email: email, password: password });
   };
 
+  /* ---------- password reset (app/reset.html) ----------
+     The email links to reset.html#token_hash=...: the token sits after "#", so no
+     server log or referrer sees it, and it is spent only when the new password is
+     submitted (a mail scanner that opens the link does not use it up). */
+  A.canReset = function () { return MODE === "supabase" && cfg.passwordReset === true; };
+  A.RESET_URL = "https://company-card.com/app/reset.html";
+  A.requestReset = function (email) { return sb.auth.resetPasswordForEmail(email, { redirectTo: A.RESET_URL }); };
+  A.finishReset = function (tokenHash, password) {
+    /* one link = one verify; a second try (say, a refused password) reuses the session it opened */
+    var ready = A._resetHash === tokenHash ? Promise.resolve({}) : sb.auth.verifyOtp({ type: "recovery", token_hash: tokenHash });
+    return ready.then(function (r) {
+      if (r.error) { r.error.stage = "link"; return r; }
+      A._resetHash = tokenHash;
+      return sb.auth.updateUser({ password: password }).then(function (u) {
+        if (u.error) return u;
+        /* whoever knew the old password is signed out everywhere else */
+        return sb.auth.signOut({ scope: "others" }).then(function () { return u; }, function () { return u; });
+      });
+    });
+  };
   A.logout = function () {
     var done = function () { location.href = "login.html"; };
     if (MODE === "local") { call("POST", "/api/logout").then(done, done); return; }

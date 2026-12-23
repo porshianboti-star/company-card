@@ -16,6 +16,11 @@ window.CC_CONFIG = {
   supabaseUrl: "https://ohobtgbyrlczfdztzvqi.supabase.co",
   supabaseAnonKey: "sb_publishable_H3hDKJRE0oOH7dkg7496Rw_trmUMPW9",
 
+  /* "Forgot password?" is shown only while this is true. It needs a mail
+     provider on the Supabase project (Auth > SMTP): the built-in mailer
+     delivers to the project's own team and to nobody else.               */
+  passwordReset: false,
+
   /* --- Real directory import (Google Workspace / Microsoft 365) ------
      Public OAuth Client IDs (safe to expose — no secret). An admin signs
      in and consents, then real users are pulled from the directory.

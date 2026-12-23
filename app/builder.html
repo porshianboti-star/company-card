@@ -263,6 +263,7 @@
       <button class="btn btn-primary btn-block" id="su-submit" type="submit">Create account &amp; save</button>
     </form>
     <p class="su-fine"><span id="su-alt">Already have an account?</span> <button class="linkbtn" id="su-mode" type="button">Sign in</button></p>
+    <p class="su-fine" id="su-forgot" hidden><a href="reset.html" target="_blank" rel="noopener">Forgot password?</a></p>
   </div>
 </div>
 
@@ -309,8 +310,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="auth.js?v=17"></script>
+<script src="config.js?v=18"></script>
+<script src="auth.js?v=18"></script>
 <script src="product.js?v=15"></script>
 <script src="brand.js?v=16"></script>
 <script>
@@ -658,6 +659,7 @@
     $("su-sub").textContent = on ? "This card is saved to your account." : "Your card is kept on it, so you can open and edit it on any device. No credit card needed.";
     $("su-name-f").hidden = $("su-mkt-f").hidden = $("su-pass-hint").hidden = on;
     $("su-pass").setAttribute("autocomplete", on ? "current-password" : "new-password");
+    $("su-forgot").hidden = !(on && CCAuth.canReset());
     $("su-submit").textContent = suLabel();
     $("su-alt").textContent = on ? "New here?" : "Already have an account?"; $("su-mode").textContent = on ? "Create a free account" : "Sign in";
   }

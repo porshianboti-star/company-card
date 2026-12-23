@@ -1,6 +1,7 @@
 /* CompanyCard PWA service worker — cache the app shell for offline + installability.
    (Active only when the app is served over http(s)/localhost or wrapped natively.) */
-const CACHE = "companycard-v20"; /* v20 (2026-12-23): the builder creates a real account (auth.js, app.css) */
+const CACHE = "companycard-v21"; /* v21 (2026-12-24): password reset (auth.js, config.js, reset.html) */
+/* v20 (2026-12-23): the builder creates a real account (auth.js, app.css) */
 /* v19 (2026-12-22): Build it for me, Pro/Free sheet (app.css, builder, signup, login) */
 /* v18 (2026-12-22): pricing-page events, Business price */ /* v17 (2026-12-22): the video background tool has rooms and the person's own logo (background.html, background.js, rooms/) */
 /* v16 (2026-12-22): Home page, own-card analytics, the logo goes Home for signed-in people (auth.js, app.css) */
@@ -42,7 +43,7 @@ self.addEventListener("fetch", function (e) {
   var u; try { u = new URL(e.request.url); } catch (err) { return; }
   if (/(^|\.)supabase\.(co|in)$/.test(u.hostname) || /^\/(rest|auth|storage|functions|realtime)\/v1\//.test(u.pathname) || /^\/api\//.test(u.pathname)) return;
   /* nor the private leads inbox (inbox.html / inbox.js / inbox.css): it is served no-store and must never be replayed from a cache */
-  if (/\/inbox(\.html|\.js|\.css)?\/?$/i.test(u.pathname)) return;
+  if (/\/(inbox(\.html|\.js|\.css)?|reset(\.html)?)\/?$/i.test(u.pathname)) return;
   /* nor is anything fetched with a credential: the Google / Microsoft directory
      import sends a bearer token, and a cached staff list would outlive the sign-out */
   if (e.request.headers.has("authorization") || /^(admin\.googleapis\.com|graph\.microsoft\.com|login\.microsoftonline\.com|oauth2\.googleapis\.com|accounts\.google\.com)$/.test(u.hostname)) return;
