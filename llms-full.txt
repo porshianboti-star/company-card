@@ -89,7 +89,7 @@
 - Online business card: free maker (what an online business card is, where to share it, QR, .vcf, no signup to try): https://company-card.com/digital-business-card-maker.html
 - Free digital business cards (what $0 covers and where it stops: one card per account, QR code, link, Save contact, unlimited edits, a small CompanyCard credit): https://company-card.com/free-digital-business-card.html
 - Email signature generator: https://company-card.com/email-signature-generator.html
-- Virtual background for video calls: https://company-card.com/virtual-background-for-video-calls.html
+- Virtual background with a QR code, free (your logo, name, title and a QR code to your card in one of eight rooms; 1920×1080 PNG for Zoom, Google Meet and Microsoft Teams; each person makes their own): https://company-card.com/virtual-background-for-video-calls.html
 
 ## Comparisons
 - Best digital business card apps (2026): https://company-card.com/best-digital-business-card.html
@@ -392,17 +392,23 @@ A: Mail → Settings → Signatures, select your account, click +, then paste. U
 Q: Should my email signature have an image?
 A: A small headshot or logo builds recognition and trust — keep it lightweight and hosted (not attached) so it displays reliably. CompanyCard handles hosting and sizing automatically.
 
-### Branded Virtual Backgrounds for Zoom, Meet & Teams | CompanyCard
+### Virtual Background With QR Code and Logo: Zoom, Meet, Teams | CompanyCard
 URL: https://company-card.com/virtual-background-for-video-calls.html
-Description: Put your business card on every video call. Generate branded virtual backgrounds for Zoom, Google Meet and Microsoft Teams — with your name, role and QR code.
+Description: Make a free virtual background with a QR code to your card, your logo, name and title. Eight rooms, 1920×1080 PNG, for Zoom, Google Meet and Microsoft Teams.
 Q: How do I add a virtual background in Zoom?
 A: Zoom → Settings → Background & effects → add image, and upload the background you generated. Google Meet and Microsoft Teams have the same option in their video settings.
 Q: What size should a virtual background be?
 A: 1920×1080 (16:9). CompanyCard generates your background at exactly this size so it looks sharp on every platform.
 Q: Can people really scan a QR from a video call?
-A: Yes — modern phone cameras read QR codes off screens easily. Keep the code in a corner at the generated size and it scans from a typical laptop video tile.
+A: Yes, when your tile is shown large enough. The code is drawn with crisp edges on a white panel, away from your face. If it is small in a crowded gallery view, ask people to pin you, or paste your card link in the chat.
 Q: Can my whole team get matching backgrounds?
 A: Yes. Each person makes their own: pick the same room, add the company logo, and the name, role and QR code come from their card. There is no automatic roll-out from an admin.
+Q: How do I make a Zoom background with a QR code?
+A: Create a free CompanyCard, open Video background in your account, pick a room and add your logo. The QR code to your card is already on the picture. Download the PNG, then in Zoom go to Settings → Background & effects → + → Add image and choose that PNG.
+Q: Is the virtual background free, or part of a paid plan?
+A: On CompanyCard it is free. You need a free account with a card, because the name, title and QR code come from it. The rooms carry no CompanyCard mark; the plain colour styles show our name until you add your own logo. The free card itself has a small CompanyCard credit under it, which Pro removes.
+Q: Why does my background look mirrored?
+A: Your own preview can look mirrored, so the text and QR code seem to read backwards. Everyone else on the call sees them the right way round. Leave the picture as it is; flipping it would make it wrong for them.
 
 ### Team Business Cards: Digital Business Cards for Teams & Employees | CompanyCard
 URL: https://company-card.com/digital-business-cards-for-teams.html
