@@ -18,6 +18,7 @@
 - Browser extension: a Chrome extension is available, linked from the site's main navigation as "Chrome Extension": https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 
 ## Third-party profiles (for verification)
+- YouTube channel (official, short how-to guides): https://www.youtube.com/@company-card
 - Chrome Web Store listing: https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 - G2 product profile: https://www.g2.com/products/companycard/reviews — listed in G2's Digital Business Card category.
 - G2 seller profile: https://www.g2.com/sellers/companycard
@@ -486,7 +487,7 @@ A: They can, and increasingly do. A digital card shares by QR code, link and ema
 Q: How much do digital business cards cost compared to paper?
 A: A digital business card can be free — CompanyCard's free plan includes a shareable QR code and link with unlimited edits. Paper cards cost money to design and print, and again every time your title, number or logo changes. Over a year, digital is usually cheaper and never goes out of date.
 Q: Are digital business cards more sustainable than paper?
-A: Yes. Billions of paper business cards are printed each year and most are discarded within a week. A digital card produces no printing waste and never needs reprinting when your details change, so switching removes a recurring source of paper waste.
+A: They save paper. A digital card needs no printing and no reprint when your details change, so there is no box of outdated cards to throw away. If you still want something to hand over, print a small run with your QR code on it: the code keeps opening your current details, so the paper stays useful for longer.
 Q: Is it unprofessional to use a digital business card?
 A: Not at all — sharing a clean digital card by QR or link now reads as modern and prepared. What matters is that the card looks professional and works instantly. A well-designed digital card with your logo and one-tap save often makes a stronger impression than a paper card that gets filed away.
 
@@ -1081,6 +1082,10 @@ Q: Can I change the stand number and show offer after the QR code is printed on 
 A: Yes. The QR code and link open the card itself, not a copy, so an edit shows everywhere the code is already printed. Change the stand line, show offer, title or booking link between shows and the banner, lanyard insert and brochure all show the current version. Edits are unlimited.
 Q: Can I put a CMP or CSEP designation, or a licence number, on my event card?
 A: Only in the form the issuing body or licensing authority allows. Event-industry designations usually have display rules and lapse if you do not recertify, and venues may want registration, licence or insurance details shown a particular way. Check the guidance first; if it changes, edit the card once and every printed QR code shows the corrected wording.
+Q: What should I bring to a conference to network?
+A: A power bank, comfortable shoes, one sentence about what you do that a stranger can repeat, a digital business card as a QR code on your phone, and a pen for writing on the paper cards you are given. Save the QR code as a picture before you go, so it is ready to show.
+Q: What should I write to someone after a conference?
+A: Keep it to two lines and send it the same evening: where you met, one useful thing you promised, and the link to your card. For example: Hi Samira, we met in the coffee line. Here's the link I promised.
 
 ### Wave Connect Alternative — Honest Comparison (2026) | CompanyCard
 URL: https://company-card.com/wave-connect-alternative.html

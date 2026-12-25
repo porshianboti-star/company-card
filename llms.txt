@@ -18,6 +18,7 @@
 - Browser extension: a Chrome extension is available, linked from the site's main navigation as "Chrome Extension": https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 
 ## Third-party profiles (for verification)
+- YouTube channel (official, short how-to guides): https://www.youtube.com/@company-card
 - Chrome Web Store listing: https://chromewebstore.google.com/detail/peohnnklhgcegeppllkgijdmndalahoa
 - G2 product profile: https://www.g2.com/products/companycard/reviews — listed in G2's Digital Business Card category.
 - G2 seller profile: https://www.g2.com/sellers/companycard
