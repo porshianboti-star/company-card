@@ -2,6 +2,35 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-25 — YouTube channel connected, two videos on their topic pages (batch 59)
+
+- OFF-SITE, first social profile: youtube.com/@company-card (public since 12-24) checked today through
+  YouTube oEmbed and the watch pages. Added to Organization.sameAs (index.html), llms.txt, about.html.
+- SHIPPED (b88ee28, live 200 on poll 2, all 8 public files byte-identical to the repo, IndexNow 200): NOT a new
+  page. seo/add_youtube_channel_2026_12_25.py (idempotent). digital-business-card-vs-paper.html: video
+  pilBZZa5ODs + text summary + VideoObject. digital-business-card-for-events.html: video d0SBdHlJvfQ, "What to
+  bring to a conference: five things" as a list, 2 FAQs, VideoObject. Players are lazy-loaded
+  youtube-nocookie iframes; the AI-generated voices are stated on the pages. Titles and H1s unchanged.
+- Honesty fixes: "discarded within a week" / "billions are printed" had no source, removed from the paper page
+  (table, FAQ, schema) and digital-business-card.html (table). View and save counts on the paper page now say Pro.
+- Baseline (GSC 28d, 11-26 to 12-23): paper page 75 @ 22.7; events page 72 @ 30.2 ("digital business card at
+  events" 20 @ 37.6, "digital business card at trade show" 18 @ 32.8); 0 clicks on both.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0 (three sentences reworded, ALLOW untouched);
+  check_vendor_claims 0 stale; FAQ schema 0 mismatches; 1 h1/title/description/canonical; JSON-LD parses;
+  xmllint OK; paper page viewed on desktop, events page at 375 px (no overflow).
+- MEASURED 12-25: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1, robots 1,
+  discovered 6, crawled-not-indexed 2; report 12-21) — flat, no new reason. Performance 28d: impressions 13.4K
+  (13.4K), clicks 56 (55), avg position 24.8 (24.9), 766 query rows (762). By page: owners 24 clicks / 2,338 @
+  6.4, homepage 7 / 1,028 @ 18.6. "cleaning business cards" 65 @ 34.6 (43 @ 34.1), "online business card" 103 @
+  62.5 (125 @ 59.9), "virtual background with qr code" 31 @ 34.7. Realtors page 658 @ 42.7.
+- NEW MEASURE: GSC report "Search generative AI features" (performance/search-analytics/ai), 28d: 21 clicks, 1.2K
+  impressions, CTR 1.7%, 57 pages. Owners page 11 clicks / 702 impressions; free-plan comparison 2 / 52. Whether
+  the Performance totals include these is not stated on the report, so do not add or subtract them. Track it every run.
+- Off-site still missing: Capterra / Product Hunt / AlternativeTo / Trustpilot not found in the owner's records;
+  G2 page returned 403 to a script (12-24 record: unclaimed, 0 reviews).
+- Next: realtors cluster (generic queries @ 47-55, "best" queries @ 28-32); vendor re-verify due ~01-01. When
+  a new CompanyCard video goes public, add it to the page about its topic the same way.
+
 ## 2026-12-23 — Virtual background with QR code, on the video background page (batch 58)
 
 - SHIPPED (115c707, live 200 on poll 2, IndexNow 200): NOT a new page.
