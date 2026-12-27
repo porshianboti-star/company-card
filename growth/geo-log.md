@@ -2,6 +2,35 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-27 — Realtors page: what to write by type of agent; tables fit phones on 15 pages (batch 60)
+
+- SHIPPED (cc8803d, live 200 on poll 3): NOT a new page. digital-business-card-for-realtors.html via
+  seo/improve_realtors_what_to_write_2026_12_27.py (idempotent): new section "Real estate digital business card:
+  what to write, by type of agent" (5 rows: job title, tagline to adapt, what to put first); 2 FAQs (printed
+  cards; new agent with no listings); American spelling ("license", "neighborhood"). Title, H1, description text
+  unchanged. dateModified + sitemap lastmod 12-27; llms.txt line; llms-full rebuilt (73 pages, 434 Q&A).
+- LAYOUT FIX, same deploy: seo/fix_table_scroll_wrapper_2026_12_27.py. 15 pages had <table class="lp-table"> with
+  no wrapper; the realtors page was 425 px wide on a 375 px screen (measured live). All 15 measured after the fix:
+  no overflow at 375. Markup only, so no dates bumped on the other 14. New tables: always
+  <div class="lp-table"><table>.
+- Baseline (GSC 28d, 11-28 to 12-25): realtors page 678 @ 42.7, 0 clicks (previous 28d 424 @ 63.8). "best digital
+  business card for realtors" 162 @ 27.5, "digital business cards for realtors" 101 @ 55.1, "digital business
+  card for realtors" 95 @ 50.8, "real estate digital business card" 94 @ 47.8, "best ... real estate agents"
+  74 @ 31.8. Prior evidence says on-page edits rarely move rank here; read it against the whole-site trend.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0 (one sentence reworded, ALLOW untouched);
+  check_vendor_claims 0 stale; FAQ schema 0 mismatches; 1 h1/title/description/canonical; JSON-LD parses;
+  xmllint OK. IndexNow 200 for the 15 URLs (a whole-sitemap ping also went out once by mistake before the push).
+- MEASURED 12-27: sitemap 73 URLs (read by Google 12-24, 0 errors); GSC indexed 68, not indexed 38 (redirect 26,
+  404 2, noindex 1, robots 1, discovered 6, crawled-not-indexed 2) — flat, no new reason. Performance 28d via the
+  API: 13,520 impressions, 55 clicks, position 24.7, 767 query rows; previous 28d 11,137 / 38 / 30.4. By page:
+  owners 24 clicks / 2,363 @ 6.6, homepage 7 / 1,041 @ 18.5. "cleaning business cards" 86 @ 35.7 (65 @ 34.6),
+  "online business card" 86 @ 62.8 (103 @ 62.5). Generative AI report 28d: 19 clicks (21), 1.19K impressions
+  (1.2K), 56 pages; owners page 11 / 694.
+- Off-site: Product Hunt / Trustpilot / AlternativeTo / G2 all returned 403 to a script, so not resolved either
+  way; no record of the owner creating new listings. sameAs unchanged (YouTube, G2, Chrome Web Store). No new
+  CompanyCard video since 12-24.
+- Next: monthly vendor re-verify of the two comparison pages (due ~01-01).
+
 ## 2026-12-25 — YouTube channel connected, two videos on their topic pages (batch 59)
 
 - OFF-SITE, first social profile: youtube.com/@company-card (public since 12-24) checked today through
