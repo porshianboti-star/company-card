@@ -1,6 +1,7 @@
 /* CompanyCard PWA service worker — cache the app shell for offline + installability.
    (Active only when the app is served over http(s)/localhost or wrapped natively.) */
-const CACHE = "companycard-v21"; /* v21 (2026-12-24): password reset (auth.js, config.js, reset.html) */
+const CACHE = "companycard-v22"; /* v22 (2026-12-27): password reset switched on (config.js) */
+/* v21 (2026-12-24): password reset (auth.js, config.js, reset.html) */
 /* v20 (2026-12-23): the builder creates a real account (auth.js, app.css) */
 /* v19 (2026-12-22): Build it for me, Pro/Free sheet (app.css, builder, signup, login) */
 /* v18 (2026-12-22): pricing-page events, Business price */ /* v17 (2026-12-22): the video background tool has rooms and the person's own logo (background.html, background.js, rooms/) */

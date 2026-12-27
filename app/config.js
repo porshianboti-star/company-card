@@ -19,7 +19,7 @@ window.CC_CONFIG = {
   /* "Forgot password?" is shown only while this is true. It needs a mail
      provider on the Supabase project (Auth > SMTP): the built-in mailer
      delivers to the project's own team and to nobody else.               */
-  passwordReset: false,
+  passwordReset: true,
 
   /* --- Real directory import (Google Workspace / Microsoft 365) ------
      Public OAuth Client IDs (safe to expose — no secret). An admin signs
