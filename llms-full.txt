@@ -47,7 +47,7 @@
 - Digital business card for recruiters (candidates save the recruiter in one tap at career fairs and on calls, sectors placed and where to send a CV, lead capture on Pro, matching agency cards on Business): https://company-card.com/digital-business-card-for-recruiters.html
 
 ## Pages by profession
-- Digital business card for realtors & real estate agents (open houses, brokerage and licence details, a six-point checklist for choosing the best card for an agent): https://company-card.com/digital-business-card-for-realtors.html
+- Digital business card for realtors & real estate agents (what to write by type of agent, open houses, brokerage and license details, a six-point checklist for choosing a card): https://company-card.com/digital-business-card-for-realtors.html
 - Digital business card for property managers (one QR code and link for owners, tenants and contractors, labelled tenant repair link and emergency line, details stay current in every welcome pack): https://company-card.com/digital-business-card-for-property-managers.html
 - Consultant business cards, free (consultants, coaches and consulting firms; where the link, QR code, Book a call link and printed card each go): https://company-card.com/digital-business-card-for-consultants.html
 - QR code business card for contractors, free (contractors, builders and trades; where the QR code, link, printed card and crew cards each go): https://company-card.com/digital-business-card-for-contractors.html
@@ -571,23 +571,27 @@ A: Be aware of the trade-off rather than surprised by it: CompanyCard's free pla
 URL: https://company-card.com/digital-business-card-for-realtors.html
 Description: A digital business card for realtors and real estate agents — share by QR at viewings and open houses, link straight to your listings, and update your details without reprinting anything. Includes a checklist for choosing the best digital business card for a real estate agent.
 Q: What should a realtor's digital business card include?
-A: Your headshot, the brokerage you hang your licence with, a mobile number for calls and texts, a link to your current listings, a booking link for showings, and the areas you work. Add your licence number and brokerage phone if your state's commission requires them on advertising.
+A: Your headshot, the brokerage you hang your license with, a mobile number for calls and texts, a link to your current listings, a booking link for showings, and the areas you work. Add your license number and brokerage phone if your state's commission requires them on advertising.
 Q: How do I use a digital business card at an open house?
 A: Put the QR code on the sign-in table, on a yard-sign rider and on your phone's lock screen. Visitors scan it, the card opens in their browser and they save your number and listings link in one tap, so you are in their phone before they leave.
 Q: What happens to the card when I change brokerage?
-A: You edit the company, logo, office address and licence details once. Every QR code on a rider, postcard or open-house sign, and the link in your email signature, opens the updated card, so nothing you already printed shows the old brokerage.
+A: You edit the company, logo, office address and license details once. Every QR code on a rider, postcard or open-house sign, and the link in your email signature, opens the updated card, so nothing you already printed shows the old brokerage.
 Q: Should a realtor link to a specific listing or to a listings page?
 A: Link to your listings page or brokerage profile, not to one property. A single listing sells or expires and the link goes dead; a listings page stays current. A property-specific link belongs on that house's open-house sign, swapped when the sale closes.
-Q: Do I have to show my licence number and brokerage name on the card?
-A: It depends on your state or province. Many real estate commissions require the brokerage name on all advertising, and some also require the brokerage phone number or your licence number. Check your commission's advertising rule and your association's guidance, then add the required fields so they appear on every share.
+Q: Do I have to show my license number and brokerage name on the card?
+A: It depends on your state or province. Many real estate commissions require the brokerage name on all advertising, and some also require the brokerage phone number or your license number. Check your commission's advertising rule and your association's guidance, then add the required fields so they appear on every share.
 Q: Can open-house visitors leave their details on my card?
 A: Yes, on Pro. Lead capture lets a visitor send their name and contact details back from your card, and they are saved in your account, which replaces the paper sign-in sheet. On the free plan visitors can save your details in one tap, but the card does not collect theirs.
 Q: Can a real estate team give every agent a matching card?
 A: Yes. The Business plan is $2 per user a month with a 10-user minimum, so the smallest team bill is $20 a month. It adds a central admin dashboard and brand and template lock, so every agent's card shows the same brokerage name and logo, and a change to the office details is made once for the whole team.
 Q: What is the best digital business card for realtors?
-A: The best one for a real estate agent is the one that passes six checks: the person receiving it needs no app, the QR code keeps working after you edit the card, edits are unlimited, there is room for your brokerage name and licence number, visitors can send their details back at an open house, and a team can have matching cards. CompanyCard covers the first four on its free plan, which is one card with a small CompanyCard credit under it. Lead capture is on Pro at $4.99 a month, or $3.99 a month billed yearly, and matching team cards are on Business.
+A: The best one for a real estate agent is the one that passes six checks: the person receiving it needs no app, the QR code keeps working after you edit the card, edits are unlimited, there is room for your brokerage name and license number, visitors can send their details back at an open house, and a team can have matching cards. CompanyCard covers the first four on its free plan, which is one card with a small CompanyCard credit under it. Lead capture is on Pro at $4.99 a month, or $3.99 a month billed yearly, and matching team cards are on Business.
 Q: Is a free digital business card enough for a real estate agent?
-A: For many solo agents, yes. The free CompanyCard plan is one card with a QR code and a sharing link, your listings link, brokerage and licence details, and unlimited edits, and the person scanning it needs no app. It carries a small CompanyCard credit under the card. Pro removes the credit and adds custom branding, lead capture for open-house sign-ins and analytics.
+A: For many solo agents, yes. The free CompanyCard plan is one card with a QR code and a sharing link, your listings link, brokerage and license details, and unlimited edits, and the person scanning it needs no app. It carries a small CompanyCard credit under the card. Pro removes the credit and adds custom branding, lead capture for open-house sign-ins and analytics.
+Q: Do realtors still need printed business cards?
+A: Some do, and the two work together. Paper is handy when a phone is not out, and a digital card keeps the details right after you print. Put your card's QR code on the back of the printed card, on sign riders and on open-house flyers: it opens your live card, so a new number or brokerage does not make it wrong. CompanyCard gives you the QR code; it does not print cards or signs.
+Q: What should a new real estate agent put on a card before having any listings?
+A: Put the people and the place first, not past sales: the neighborhoods you are learning street by street, the clients you want, such as first-time buyers, and a link to book a call. Link to your brokerage profile until you have a listings page, then swap the link. The free CompanyCard plan is one card with unlimited edits, so the card can change as your work does.
 
 ### Digital Business Card for Property Managers — Owners & Tenants | CompanyCard
 URL: https://company-card.com/digital-business-card-for-property-managers.html
