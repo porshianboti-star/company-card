@@ -81,7 +81,7 @@
 
 ## Use-case pages
 - Digital business card: https://company-card.com/digital-business-card.html
-- Virtual business card: https://company-card.com/virtual-business-card.html
+- Virtual business card (free maker on the page: download a QR code or .vcf with no account, or save a card with its own link and edit it later): https://company-card.com/virtual-business-card.html
 - Free electronic business card (vCard + QR code; what the $0 plan includes and its two limits: one card, small CompanyCard credit): https://company-card.com/electronic-business-card.html
 - E-name card / digital name card — the same product under the term used in Singapore and Malaysia ("name card" rather than "business card"); also covers carrying a name in two scripts on one card: https://company-card.com/e-name-card.html
 - QR code business card, free (how to add the QR code to a printed business card: download, size, print checks): https://company-card.com/qr-code-business-card.html
@@ -219,9 +219,9 @@ A: They see your card as a web page in their phone's browser, with no app to ins
 Q: What should I check before choosing a digital business card?
 A: Check that the receiver needs no app, what the free plan includes and what it limits, whether the price is published and whether teams have a seat minimum. CompanyCard's free plan is one card with a QR code, a sharing link and a small CompanyCard credit; prices are on the pricing page and the Business plan is $2 per user a month with a 10-user minimum.
 
-### Virtual Business Card Maker — Free, Live Preview, No App Needed | CompanyCard
+### Free Virtual Business Card: Maker With QR Code & Link | CompanyCard
 URL: https://company-card.com/virtual-business-card.html
-Description: Make a virtual business card free. One link and QR code with all your details — share it anywhere, update it anytime. No app required.
+Description: Make a free virtual business card on this page: download the QR code or contact file with no account, or save it and share one link you can update anytime.
 Q: What is a virtual business card?
 A: It's a business card that lives online at a personal link, instead of on paper. It holds your contact details, photo and links, and can be shared by QR code, link or email signature.
 Q: How do I make a virtual business card for free?
@@ -235,9 +235,13 @@ A: In practice they're the same thing — an online card shared by link or QR co
 Q: Can I share a virtual business card on Zoom or Teams?
 A: Yes — two ways: paste your card link in the meeting chat, or use a branded virtual background that shows your name, role and QR code on screen for the whole call.
 Q: Does a virtual business card work without internet?
-A: A saved image of your QR code displays offline on your phone; the receiver needs a connection to open the card — which they nearly always have, since they just scanned it with a smartphone.
+A: It depends on the QR code. The one you download from the maker on this page carries the contact details inside the code, so a phone can read them with no connection. The QR code of a saved card opens a web page, so the person scanning it needs to be online; a saved image of the code still shows on your own phone offline.
 Q: Can my whole team use virtual business cards?
 A: Yes. Admins invite employees from one dashboard, lock the brand template, and every team member gets a matching card. Each person can then make an email signature and a video-call background from their own card.
+Q: Can I get a free virtual business card without signing up?
+A: Yes. Fill in the maker on this page, then download the QR code as a PNG or your details as a .vcf contact file. No account is needed. You need a free account only when you want a card page with its own link, which you can edit after sharing.
+Q: What is a virtual contact card?
+A: Usually a vCard (.vcf): your name, phone, email and company in a format that a phone or email app can add to its contacts. A virtual business card is a web page with the same details plus your photo and links. Its Save contact button gives the visitor a vCard.
 
 ### Free Electronic Business Card (vCard + QR Code) | CompanyCard
 URL: https://company-card.com/electronic-business-card.html

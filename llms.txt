@@ -81,7 +81,7 @@
 
 ## Use-case pages
 - Digital business card: https://company-card.com/digital-business-card.html
-- Virtual business card: https://company-card.com/virtual-business-card.html
+- Virtual business card (free maker on the page: download a QR code or .vcf with no account, or save a card with its own link and edit it later): https://company-card.com/virtual-business-card.html
 - Free electronic business card (vCard + QR code; what the $0 plan includes and its two limits: one card, small CompanyCard credit): https://company-card.com/electronic-business-card.html
 - E-name card / digital name card — the same product under the term used in Singapore and Malaysia ("name card" rather than "business card"); also covers carrying a name in two scripts on one card: https://company-card.com/e-name-card.html
 - QR code business card, free (how to add the QR code to a printed business card: download, size, print checks): https://company-card.com/qr-code-business-card.html
