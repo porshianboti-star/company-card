@@ -2,6 +2,35 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-29 — Virtual business card page: free, two ways to make one (batch 61)
+
+- SHIPPED (497b8d0, live 200 on poll 1, IndexNow 200): NOT a new page. virtual-business-card.html via
+  seo/improve_free_virtual_business_card_2026_12_29.py (idempotent): title -> "Free Virtual Business Card: Maker
+  With QR Code & Link" (H1 unchanged); description; new section + table "two ways to make one here" (download with
+  no account: details inside the QR code, cannot be edited; saved card: own link, editable); 2 FAQs (no sign-up;
+  virtual contact card). dateModified + sitemap lastmod 12-29; llms.txt line; llms-full rebuilt (73 pages, 436 Q&A).
+- Honesty fixes on the page: "thrown away within a week" and "half of professional first impressions now happen on
+  Zoom" had no source, removed; "when someone opens your card, you can see it" removed (the product counts views and
+  saves, Pro only); the offline FAQ now separates the two kinds of QR code.
+- Baseline (GSC 28d, 11-30 to 12-27): page 557 @ 34.7, 2 clicks (previous 28d 156 @ 37.8). "free digital business
+  card" 83 @ 30.0, "free virtual business card" 80 @ 29.1, "virtual business card" 61 @ 55.2, "virtual business card
+  free" 59 @ 28.0, "create a virtual business card" 25 @ 26.3, "virtual contact card" 16 @ 28.8. Watch: "free
+  digital business card" on this page must not fall.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0 (one FAQ reworded, ALLOW untouched); check_vendor_claims 0
+  stale; FAQ schema 0 mismatches; 1 h1/title/description/canonical; JSON-LD parses; xmllint OK; desktop and 375 px
+  viewed, table fits.
+- MEASURED 12-29: sitemap 73 URLs; GSC indexed 68, not indexed 38 (redirect 26, 404 2, noindex 1, robots 1,
+  discovered 6, crawled-not-indexed 2) — flat, no new reason. Performance 28d via the API: 13,778 impressions, 53
+  clicks, position 24.6, 777 query rows; previous 28d 11,339 / 37 / 30.3. By page: owners 23 clicks / 2,376 @ 6.7,
+  homepage 7 / 1,060 @ 18.0. Generative AI report 28d: 19 clicks, 1.18K impressions, 56 pages; owners 11 / 690.
+  Earlier batches: "cleaning business cards" 105 @ 35.9 (86 @ 35.7), "online business card" 76 @ 62.2 (86 @ 62.8),
+  "virtual background with qr code" 35 @ 35.4, realtors page 682 @ 42.4. best-virtual-business-card.html 556 @ 28.3
+  (previous 28d 125 @ 30.3).
+- Off-site: one web search found no CompanyCard listing on Product Hunt, Trustpilot, Capterra or AlternativeTo (a
+  search, not proof of absence). sameAs unchanged.
+- Next: monthly vendor re-verify (due ~01-01), including best-virtual-business-card.html, whose stamps still say
+  September 2026.
+
 ## 2026-12-27 — Realtors page: what to write by type of agent; tables fit phones on 15 pages (batch 60)
 
 - SHIPPED (cc8803d, live 200 on poll 3): NOT a new page. digital-business-card-for-realtors.html via
