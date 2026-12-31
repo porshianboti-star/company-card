@@ -2,6 +2,38 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2026-12-31 — Monthly vendor re-verify; best virtual business card page refreshed (batch 62)
+
+- SHIPPED (8e63efa, live 200 on poll 2, IndexNow 200 for 3 URLs): NOT a new page.
+  seo/refresh_verified_dec31_2026.py (idempotent). All six vendors re-read today from their own pages: Blinq, HiHello,
+  Wave Connect, Popl, Mobilo, Uniqode. No price, free card count or seat minimum changed since 12-01.
+- best-virtual-business-card.html (stamps were still September): new table of four products (free plan, one-person
+  price, smallest team bill), 2 FAQs (cheapest for a small team; virtual business card vs virtual credit card),
+  December stamps. Title and H1 unchanged. The table stacks into rows under 640 px (class lp-stack).
+- Corrections on that page: it said a free card has your own brand colour; an exact brand colour is Pro
+  (app/product.js customColor). It now says plainly that we have no wallet pass and that our team plan has a 10-user floor.
+- free-digital-business-card-comparison: Wave free plan is 1 card (its pricing FAQ says so; we said "not stated");
+  "Popl has no free plan at all" -> "Popl's pricing page lists no free plan" (it links to a separate individual
+  sign-up we did not read). Both comparison pages stamped 31 December. The "1 December 2026" Uniqode dates on
+  uniqode-alternative, popl-vs-uniqode, cost and llms.txt were left: still true, dated statements.
+- Baseline (GSC 28d, 12-02 to 12-29): page 635 @ 27.7, 1 click (previous 28d 134 @ 30.4). "virtual business card"
+  244 @ 26.5, "virtual business cards" 123 @ 21.9, "best virtual business card" 52 @ 21.8. The page also draws
+  credit-card searches ("business virtual card", "virtual cards for business"), hence the second FAQ.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0 (wording changed, ALLOW lists untouched);
+  check_vendor_claims 0 stale; FAQ schema 0 mismatches; 1 h1/title/description/canonical; JSON-LD parses; xmllint OK;
+  table viewed at desktop and 375 px, no overflow.
+- MEASURED 12-31: sitemap 73 URLs. GSC (report dated 12-28) indexed 67 (68), not indexed 39 (38): redirect 26, 404 2,
+  noindex 1, robots 1, discovered 6, crawled-not-indexed 2, and "Duplicate without user-selected canonical" 1. That
+  one is /app/login (first detected 8-05, last crawled 8-31), an app screen, not a content page. Performance 28d via
+  the API: 13,842 impressions, 53 clicks, position 24.4, 780 query rows; previous 28d 11,543 / 36 / 30.0. Owners page
+  22 clicks / 2,413 @ 6.7. virtual-business-card 638 @ 35.2 (batch 61, too early to read). Generative AI report 28d:
+  18 clicks (19), 1.18K impressions (1.19K), 56 pages; owners page 11 / 682.
+- Off-site: one web search found the G2 page (0 reviews) and the Chrome Web Store listing, nothing on Capterra, Product
+  Hunt, AlternativeTo or Trustpilot (a search, not proof of absence). sameAs unchanged. That search's summary still
+  repeated our old wallet-pass, $4.99 Business and "no seat minimum" wording, all removed from the site this month.
+- Next: vendor re-verify due ~01-31; read this page and virtual-business-card around 01-26 for overlap on "virtual
+  business card".
+
 ## 2026-12-29 — Virtual business card page: free, two ways to make one (batch 61)
 
 - SHIPPED (497b8d0, live 200 on poll 1, IndexNow 200): NOT a new page. virtual-business-card.html via
