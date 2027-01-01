@@ -2,6 +2,32 @@
 
 Measured state, appended each time work ships. Numbers only — no claims.
 
+## 2027-01-01 — Insurance agents page: what a business card must disclose (batch 63)
+
+- SHIPPED (21d7849, live 200 on poll 1): NOT a new page. digital-business-card-for-insurance-agents.html via
+  seo/improve_insurance_card_disclosures_2027_01_01.py (idempotent): the regulators section is now "What disclosures
+  does an insurance agent's business card need?" with a sourced table (California Insurance Code 1725.5, Texas 28 TAC
+  21.104, 42 CFR 422.2267), 2 FAQs, US spelling. Title and H1 wording unchanged. Sitemap lastmod, llms.txt, llms-full.
+- Corrections: "a business card counts as advertising in most jurisdictions" and "many states expect your licence
+  number" had no source, removed. The page told agents to use a "custom field"; the builder has no row by that name
+  ("Custom link" takes a link or text), so it now says tagline. The electricians page still says "custom field" (3x).
+- Sources read today: California from the state's own site, Texas from the Cornell copy, Medicare from the eCFR API
+  (text as of 2026-12-01). Neither the Texas nor the Medicare text names business cards; the page says so for Texas and
+  sends Medicare agents to the plan's compliance team. Re-read the three rules if the page is restamped.
+- Baseline (GSC 28d, 12-03 to 12-30): page 206 @ 23.9, 1 click (previous 28d 157 @ 26.3, 1). "digital business cards for
+  insurance professionals" 53 @ 28.3, "insurance professionals digital business cards" 48 @ 27.9, "insurance sales
+  digital business cards" 33 @ 26.6, "what are typical insurance agent disclosures for business card" 4 @ 14.5.
+- Checks: check_no_wallet_claim 0; check_unbuilt_claims 0; check_vendor_claims 0 stale; FAQ schema 0 mismatches; 1
+  h1/title/description/canonical; JSON-LD parses; xmllint OK; table viewed at 1024 and 375 px, no overflow.
+  IndexNow not sent this run.
+- MEASURED 01-01: sitemap 73 URLs. GSC indexed 67 (67), not indexed 39 (39), no new reason: redirect 26, 404 2, noindex
+  1, duplicate 1, robots 1, discovered 6, crawled-not-indexed 2. Performance 28d via the API: 13,819 impressions, 54
+  clicks, position 24.3, 775 query rows; previous 28d 11,681 / 35 / 29.9. Owners page 22 clicks / 2,440 @ 6.8; homepage
+  7 / 1,120 @ 17.0. Generative AI report 28d: 19 clicks (18), 1.18K impressions, 56 pages; owners page 11 / 681.
+- Off-site: one web search found no CompanyCard page on Capterra, Product Hunt, AlternativeTo or Trustpilot (a search,
+  not proof of absence). sameAs unchanged.
+- Next: same "custom field" wording on the electricians page; read the virtual card pages ~01-26; vendor re-verify ~01-31.
+
 ## 2026-12-31 — Monthly vendor re-verify; best virtual business card page refreshed (batch 62)
 
 - SHIPPED (8e63efa, live 200 on poll 2, IndexNow 200 for 3 URLs): NOT a new page.
